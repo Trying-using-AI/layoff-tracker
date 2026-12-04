@@ -15,6 +15,111 @@
     ]
   },
   {
+    "company": "ASML",
+    "date": "2026-12-04",
+    "number": 441,
+    "roles": "Technology department",
+    "id": 1796373417602,
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPc0FzMjlmYVdNQkhQYmRkRElwRlRHelRQUV81R2lWZWNOdkpXR0ZDT3V0WGVwcW5Xam5qSUNMTnlXYlZnNVVUbHVDRjNUWnRMUVNiZXRSUmlDbEdGSGtMbVNQakJrYVZYOEVuSWFaXzQxcW8yVFk2NTczVDZmOU9pck9ENWVVSG9WbXNqSlhkRnZnTnJrTTJLWkwxMVFPa3Ex?oc=5",
+    "source": "NL Times",
+    "links": [
+      {
+        "source": "NL Times",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPc0FzMjlmYVdNQkhQYmRkRElwRlRHelRQUV81R2lWZWNOdkpXR0ZDT3V0WGVwcW5Xam5qSUNMTnlXYlZnNVVUbHVDRjNUWnRMUVNiZXRSUmlDbEdGSGtMbVNQakJrYVZYOEVuSWFaXzQxcW8yVFk2NTczVDZmOU9pck9ENWVVSG9WbXNqSlhkRnZnTnJrTTJLWkwxMVFPa3Ex?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Amazon, Oracle, Meta, Microsoft",
+    "date": "2026-12-03",
+    "number": 150000,
+    "roles": "tech employees",
+    "id": 1796373279734,
+    "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxOZTZzQTRySFZPMmhJVHQ4UXVqNmV3MFJ3cmEwem9YaEZqcnF3c1pRVm84QUJSS3l4VmxkWE9PaWVHZkFTbVFCY0VMQ2pZbjAxaW9Qd2laNW9HUUZFRGhXTElpTU5hckJVVk5OU2lzakNvMFRRcEVNWXFuaTBSZHRHTVZ2NnRwQm5EZTFzYVRiQnR2ZXhDUHpoZnQybEJaR0hfTERxVlhoMlExZWUzSk90ODRySFlNTEdIV29MZE5mYkRydEFtc09sdTdrUDhzd0pmZnAtTFlxS3pQN3pwRlUzTlcwQkFFejVCR2VENXlDT3VBUFdJNHRucGRhcmVhTmlURVZBWVNoRUtweFBpbGJnTm54RW8tMUJpeWc0bFpXMmVuQzlyNDgxNlo2LXoxLVB3cEo5c1k2ODhlbnhyb3dPX1dhZFZmYzhz0gHOAkFVX3lxTE5ETXBTa0JqUVlMbkhIWlVXSnU3WTIza1F6YkJMR0loMGJJUFRlTVRDcFRMY2NTbTB6TDlub05iMG1QcXM3YVF0cWZWWjRMMmpTWmxIN1BkY0VuQ1cwVHJsS2F6cmJjYnZjNHRUdXNfVXZTS0daVlVVYkxBajlYYXZkc2tZYUtGTjR3NGRKeHU4LVg5eko5bjI2N3EyT2Q1eGRPU0h1WVNmYXJwWTJnSnV1Qmh5SEJDLU82Y3VKWWRGWW1RQ1F1VjZUOXlNQ0hOYUdONTBHZEd4QmFOQW1FVlpURXAzU1ROVkd4ZkZhT05WMU1Qby1hNlhmcnNCMGNJNmVKVWUycUZQeXZZLUZGejZpenkwV0Mtb0phNnFBUEVIcFhXdVJwN211c1NDeHI2NUpjbXhndmZNcTZ0cXRxVmh4YWVYS3lOQkI2eGlMTUE?oc=5",
+    "source": "The Times of India",
+    "links": [
+      {
+        "source": "The Times of India",
+        "url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxOZTZzQTRySFZPMmhJVHQ4UXVqNmV3MFJ3cmEwem9YaEZqcnF3c1pRVm84QUJSS3l4VmxkWE9PaWVHZkFTbVFCY0VMQ2pZbjAxaW9Qd2laNW9HUUZFRGhXTElpTU5hckJVVk5OU2lzakNvMFRRcEVNWXFuaTBSZHRHTVZ2NnRwQm5EZTFzYVRiQnR2ZXhDUHpoZnQybEJaR0hfTERxVlhoMlExZWUzSk90ODRySFlNTEdIV29MZE5mYkRydEFtc09sdTdrUDhzd0pmZnAtTFlxS3pQN3pwRlUzTlcwQkFFejVCR2VENXlDT3VBUFdJNHRucGRhcmVhTmlURVZBWVNoRUtweFBpbGJnTm54RW8tMUJpeWc0bFpXMmVuQzlyNDgxNlo2LXoxLVB3cEo5c1k2ODhlbnhyb3dPX1dhZFZmYzhz0gHOAkFVX3lxTE5ETXBTa0JqUVlMbkhIWlVXSnU3WTIza1F6YkJMR0loMGJJUFRlTVRDcFRMY2NTbTB6TDlub05iMG1QcXM3YVF0cWZWWjRMMmpTWmxIN1BkY0VuQ1cwVHJsS2F6cmJjYnZjNHRUdXNfVXZTS0daVlVVYkxBajlYYXZkc2tZYUtGTjR3NGRKeHU4LVg5eko5bjI2N3EyT2Q1eGRPU0h1WVNmYXJwWTJnSnV1Qmh5SEJDLU82Y3VKWWRGWW1RQ1F1VjZUOXlNQ0hOYUdONTBHZEd4QmFOQW1FVlpURXAzU1ROVkd4ZkZhT05WMU1Qby1hNlhmcnNCMGNJNmVKVWUycUZQeXZZLUZGejZpenkwV0Mtb0phNnFBUEVIcFhXdVJwN211c1NDeHI2NUpjbXhndmZNcTZ0cXRxVmh4YWVYS3lOQkI2eGlMTUE?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Goldman Sachs",
+    "date": "2026-12-03",
+    "number": 208000,
+    "roles": "Unknown",
+    "id": 1796373442125,
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVy1pWENQdXh2SnVYbjRrUHBZZEZ3MGk5R09MZHgyT3l3TzNFVXlSYk02bVdKanZFZXN1ZFdNRkxLeE1kRUdmQnZSZ2NZdTMxRmQ2eEhVcU54Yjg5eDdHdnFLcld3TU12NUswR2dSem9BM0tEMElVWE9xMFo4RG5hNWNWZ3lwR0tnTF9sUVBwV2NxeVJTTnc?oc=5",
+    "source": "MLQ.ai",
+    "links": [
+      {
+        "source": "MLQ.ai",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVy1pWENQdXh2SnVYbjRrUHBZZEZ3MGk5R09MZHgyT3l3TzNFVXlSYk02bVdKanZFZXN1ZFdNRkxLeE1kRUdmQnZSZ2NZdTMxRmQ2eEhVcU54Yjg5eDdHdnFLcld3TU12NUswR2dSem9BM0tEMElVWE9xMFo4RG5hNWNWZ3lwR0tnTF9sUVBwV2NxeVJTTnc?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "LinkedIn / Cisco",
+    "date": "2026-12-03",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373493883,
+    "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQUkNVdHBER05FX3c3Tm9VbjRRUzJ3T2Q0eXc0SGV3LWs1Y1JPNDJTcFFKaXduVjE0ZUl3RVhPQlZKWFFyb1VaeGhlX3Zzazd6MjZNamZlTGlQNGdHYlZka250MnlCUUZtcURSekk2VjBsWTlkeFBVOEljbnMtZFhXT01IbG9ZVDdoVWVoSUtVWTZKanZ0VFFKcWtqaU5TSjRsQUE3VXB6bm40RThUWlAwWENKbWV3MjRhbVVjVUtPNm83SjdId1dFSy01dFJFd0FGZ0VnMWoxc1dMcFU5U0FlT2hNVDFxSklLNGM3dS04UVdad9IB9wFBVV95cUxPd2NxVlA1c295c2U3N0NoTGNhMGlTTXJKc1ZXcDBsQ21qTEt4ZFBUcGp6OG1UNW4xSzRwM2w2Nk9NLXFCakZwUFYxaUVTMDUzS2Y3RTdSVW10VG81NDBpMFNScGR0Zmd5X09EV3Vsd0VVOVVqcUEtU1dEWVhuamtsWnhOeW1tMlNzcE9wYXZ6SkpGcjd2b1VFcndDM0d2NGYyNDZKZDNtcXdQN2l5TjhGb1BaWnBiZ3VRMkh2bUR3ZUxOV3ZJbkQwZDFOdEJBTmhqblpxQmVyYUdsTDRoOXV3YzJOOWlMZ2R0dTBOMnZUdFZjVF93SXg4?oc=5",
+    "source": "Firstpost",
+    "links": [
+      {
+        "source": "Firstpost",
+        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQUkNVdHBER05FX3c3Tm9VbjRRUzJ3T2Q0eXc0SGV3LWs1Y1JPNDJTcFFKaXduVjE0ZUl3RVhPQlZKWFFyb1VaeGhlX3Zzazd6MjZNamZlTGlQNGdHYlZka250MnlCUUZtcURSekk2VjBsWTlkeFBVOEljbnMtZFhXT01IbG9ZVDdoVWVoSUtVWTZKanZ0VFFKcWtqaU5TSjRsQUE3VXB6bm40RThUWlAwWENKbWV3MjRhbVVjVUtPNm83SjdId1dFSy01dFJFd0FGZ0VnMWoxc1dMcFU5U0FlT2hNVDFxSklLNGM3dS04UVdad9IB9wFBVV95cUxPd2NxVlA1c295c2U3N0NoTGNhMGlTTXJKc1ZXcDBsQ21qTEt4ZFBUcGp6OG1UNW4xSzRwM2w2Nk9NLXFCakZwUFYxaUVTMDUzS2Y3RTdSVW10VG81NDBpMFNScGR0Zmd5X09EV3Vsd0VVOVVqcUEtU1dEWVhuamtsWnhOeW1tMlNzcE9wYXZ6SkpGcjd2b1VFcndDM0d2NGYyNDZKZDNtcXdQN2l5TjhGb1BaWnBiZ3VRMkh2bUR3ZUxOV3ZJbkQwZDFOdEJBTmhqblpxQmVyYUdsTDRoOXV3YzJOOWlMZ2R0dTBOMnZUdFZjVF93SXg4?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Skydance",
+    "date": "2026-12-03",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373666296,
+    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOV1J3ZnJUalliOXNKNEc1aUR0ZlVfcGswMlp4Rjl2cGxEWFl2VzJTbWlXeXNRanE2NS1IZFVjTXJ2RkE1akZHNHJ4eW9UZm90U1RhM193NDhOaXV4V0w1SmVDSEY5dXUtcERUUEdQaFI5UlV5TG8xWDVHQTBERVFVNTczWFpKQURxSHZLek92MnlUOGxVa1BKMHpvZFVvXzhyTHBmaG9sUzA2WFRyVUt1ZFN6ZlMyNlhJbVdnZjJxR3h4WUdJaElzZzNoVQ?oc=5",
+    "source": "Los Angeles Times",
+    "links": [
+      {
+        "source": "Los Angeles Times",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOV1J3ZnJUalliOXNKNEc1aUR0ZlVfcGswMlp4Rjl2cGxEWFl2VzJTbWlXeXNRanE2NS1IZFVjTXJ2RkE1akZHNHJ4eW9UZm90U1RhM193NDhOaXV4V0w1SmVDSEY5dXUtcERUUEdQaFI5UlV5TG8xWDVHQTBERVFVNTczWFpKQURxSHZLek92MnlUOGxVa1BKMHpvZFVvXzhyTHBmaG9sUzA2WFRyVUt1ZFN6ZlMyNlhJbVdnZjJxR3h4WUdJaElzZzNoVQ?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Warner Bros.",
+    "date": "2026-12-03",
+    "number": 8000,
+    "roles": "Unknown",
+    "id": 1796373830198,
+    "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQzB0NTJndWxONEZmTjdVdnBuTUFzRXkweUwwVVlJQkxVREdXeGVzandYLU9XMXBBazZGVndOMmotSGxZMlFLZzBGRU52WmpYTElTUlA2VHZTN3VaWkZ6YVY5SlU0QV93T29aMnJOSlpERHI4QUhjbXVxMzllY0pNSEdiX0d1OFRHR0t3cXhlYVdmT3lWNTVUbWlPSTNyaWVjcEZyZlltNTRlaU80ZmdDSTJaMGc5QnA3UU5XaDVDQm14Z3ExVW8yMzFSeEdVRWkxWDNXVmx4TlY?oc=5",
+    "source": "Inven Global",
+    "links": [
+      {
+        "source": "Inven Global",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQzB0NTJndWxONEZmTjdVdnBuTUFzRXkweUwwVVlJQkxVREdXeGVzandYLU9XMXBBazZGVndOMmotSGxZMlFLZzBGRU52WmpYTElTUlA2VHZTN3VaWkZ6YVY5SlU0QV93T29aMnJOSlpERHI4QUhjbXVxMzllY0pNSEdiX0d1OFRHR0t3cXhlYVdmT3lWNTVUbWlPSTNyaWVjcEZyZlltNTRlaU80ZmdDSTJaMGc5QnA3UU5XaDVDQm14Z3ExVW8yMzFSeEdVRWkxWDNXVmx4TlY?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Betfred",
+    "date": "2026-12-03",
+    "number": 150,
+    "roles": "head office jobs",
+    "id": 1796373849441,
+    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4tVmhxd1l0a3VWLVd6MFh2TDNGVEdJcFlDVVpJam9FTjkyLUJKMDl0OWZpR1BnTE5hMklCUzhDV3RIa1ZhNnk3ZjJ5eE1oWkwwMXFnQ3pmb1ZtaFlyeEE?oc=5",
+    "source": "Focus Gaming News",
+    "links": [
+      {
+        "source": "Focus Gaming News",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4tVmhxd1l0a3VWLVd6MFh2TDNGVEdJcFlDVVpJam9FTjkyLUJKMDl0OWZpR1BnTE5hMklCUzhDV3RIa1ZhNnk3ZjJ5eE1oWkwwMXFnQ3pmb1ZtaFlyeEE?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Amazon",
     "date": "2026-12-02",
     "number": 16000,
@@ -53,6 +158,67 @@
     ]
   },
   {
+    "company": "Flock",
+    "date": "2026-12-02",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373173777,
+    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5EWkhoTkFMMjlWRVlzX25MSTdlWFZzY09rSGlSUHVlWEQ4VVRzbnh5RkhLcEtjdVpXYW4ybzhlWi1uc0hsbThUMXItTDRWTGFXTHRHVHhqSGVtZjlOWE9yMTBjYw?oc=5",
+    "source": "Axios",
+    "links": [
+      {
+        "source": "Axios",
+        "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5EWkhoTkFMMjlWRVlzX25MSTdlWFZzY09rSGlSUHVlWEQ4VVRzbnh5RkhLcEtjdVpXYW4ybzhlWi1uc0hsbThUMXItTDRWTGFXTHRHVHhqSGVtZjlOWE9yMTBjYw?oc=5"
+      },
+      {
+        "source": "TechCrunch",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPR1RlazdTWmVLUURaVWZ6QUhRS2VtWG9xZlA5XzFIWnV3UUVMMXVPUVdHRjRLRzVPODlBUmVCR3BYdUZCcU1LWFYycUFMMnJhX0VrRzd1ODRYWDBhREpDVDlHRzBPTHhzUkNlTHJWRHFQMWhaVWp0UW9famtCT1hDZQ?oc=5"
+      },
+      {
+        "source": "The Times of India",
+        "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPbGtRa21SR21jdVp5aVhwb3dKZVRibVk5a0R6S3Q4VWx0SUxWUXlkUTBCY2FCaVc4elRobV84MzdhLTlTUXlWYmZwLU9BRmEzQlZGTVdGenctZ014NVJlZ1JIbWJaV2dQZDNJMmRrNmtRay0tc2VpcmtvMzkxREJfQlpXQ1NDZjRFaEU1bnVsczR3b0dtMTUxaGQxOEJjRUI4d1o4Y2JVQWlGSUwwaWVjdmduN0dWRGsyXzNFRWFaREhCOTk0ZE9qV19jMVJZYnZxdlZWTU44dGk3ZnJKZWJ1RWU2MVc2c1dTa1JBcXhaeTc5eDJzT2NZSlBfZzlxRXVlTDhjUDNyRm1CeVlOdmRIM0VaUGlaeUVGSzJvMnV2UW1iRmxW0gGqAkFVX3lxTE1TMzl2RDRnVmlhMmE1LXJZd01wZnVjYksxV2VKTmVrT2JFd3pwZUJCRFFYTWJHWDlhbUNUbWplUm1Ldmh0TzVuWTd5YmZ5OVdNa3VQbUN5bHNUNHRrSXpNcnNzbERXYWU3YTVHeXhySWVUd2c4aEZpU1l4amF3TUZEUXhtWU43WGMybFNVQUZvc0pIRVVGWkdXRFhzdVhOM3hGT20zQzd3T192ckJORUpaOVNzc1VoVUM4QUNMeUxUaXJkdkdYSUFiN09ndEU2LUt4cmpieG5tV09uSWlwZEVVRDlQbGFXckR1dHVfVWZEWXM5cTVlVnUwNHJpM2FyY3U4eTl3T3RVbTFDcXl1NTJzSjJEc0tGUFl3RndGeDZDVWY2WkhmQlNsZXc?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Flock Safety",
+    "date": "2026-12-02",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373370447,
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBTeTdOSS1POGNPQW04Qk10RXBmWTBNcmlnVFZkcTltTmdHRXZFb3NLWWVMaXBkT1dZQk4yTmFibm9KSGZ5bFVrZ3VweEF4dlUwMFp2VU9MdWswc05vZHNkT3ZTOWJVLU9oZHhCOG9OOXRjN0x3NzBpaDhmOA?oc=5",
+    "source": "WSJ",
+    "links": [
+      {
+        "source": "WSJ",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBTeTdOSS1POGNPQW04Qk10RXBmWTBNcmlnVFZkcTltTmdHRXZFb3NLWWVMaXBkT1dZQk4yTmFibm9KSGZ5bFVrZ3VweEF4dlUwMFp2VU9MdWswc05vZHNkT3ZTOWJVLU9oZHhCOG9OOXRjN0x3NzBpaDhmOA?oc=5"
+      },
+      {
+        "source": "The Atlanta Journal-Constitution",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1MZ3JiSXY4SGgzUVNTX0ljOFZQZ0I2b2tDeGVnZnhOYlJIcjB2VGRZWWlMQ3VRUmg1RGU2NHI0MGZqRlM1bkdpb2RLQWl4TFVheTJOWVNJdDlRZDdxRnhRd2pFNmRjSHhpX2c?oc=5"
+      },
+      {
+        "source": "Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZFVXSlBfdllHYVJhUmc5UlRjWDFYR2FxdExBZGtrTy1tZkFyR21TNG5xN1hhZGJZQTRoMUJETEQ4VkEtZnlydVA3M25RYl9XOHZVTzJtQUlMck1rSUluVWdfb2xTTkU2SzR3V3RZVXV2TFRlRTc5ZlNNN0tWRW1PNGpoVFNjT3FyWHRPTVVKYXpBcHdNR1E?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Business Insider",
+    "date": "2026-12-02",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373637945,
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSll6a2dtQW1HTEExUHFyUUZVMkExM3U5ZFhaSzhOQ050NVdLUmdTM0RLLUlUWWZBeEFEaWV2VmNOLWJSS1FsUkR4OWMycnlmVWxIUHptdldFR3B1TlQ1bEN6dTZubkN4MTduMzd4WWtlR19nbE9MbWJMWVpvbVhHa0hfMXBHZU1kZDVLZm5KeXphX0RubEI0bGxiSFJ4Q2FvcGdsY2xxcGk0VmNaSkE3MXNR?oc=5",
+    "source": "Reuters",
+    "links": [
+      {
+        "source": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSll6a2dtQW1HTEExUHFyUUZVMkExM3U5ZFhaSzhOQ050NVdLUmdTM0RLLUlUWWZBeEFEaWV2VmNOLWJSS1FsUkR4OWMycnlmVWxIUHptdldFR3B1TlQ1bEN6dTZubkN4MTduMzd4WWtlR19nbE9MbWJMWVpvbVhHa0hfMXBHZU1kZDVLZm5KeXphX0RubEI0bGxiSFJ4Q2FvcGdsY2xxcGk0VmNaSkE3MXNR?oc=5"
+      }
+    ]
+  },
+  {
     "company": "ServiceNow",
     "date": "2026-12-01",
     "number": null,
@@ -79,6 +245,21 @@
       {
         "source": "TradingView",
         "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ2l5QXZwV0kxeXdvOHZFTTdZUlV1WjIyamFzaXMweWpPSF9SY19KNVh4MGxVNG92clBfTzJfLWRsNkhHUVM2TC1neHRiT2duRUx1RGJCOXZyRDNGc29iMFRHdUZKeGF4N2dMa085Rzg5VE9OR2s4QV95MXVrNVlKenJRXzNWTnNHQ0htMy1VQk45dW5yem5Bb1BGM0FTZWczZ1FYZUY0c3BaXzdaU1Ffd3ZB?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Automattic",
+    "date": "2026-11-30",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373354658,
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUnRWZS1DX3lEWFRHeFFLWHhSS3dtaW9TeEJBWWljNkpuMHdmeER1dmMtZVBvb29tdG85SGJ1YnVZQVV3Z0ZSaTMtNVVOamVHUXBLbVduTUdPRDhfVEVGMUgtZ0RSdGYtX3RNUzBGcGU4RFdDNG1sN050T2FQbXRKS3lOY0xjVHNZTjE5bDhpdHo2YjdfZy1SS2JB?oc=5",
+    "source": "TechCrunch",
+    "links": [
+      {
+        "source": "TechCrunch",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUnRWZS1DX3lEWFRHeFFLWHhSS3dtaW9TeEJBWWljNkpuMHdmeER1dmMtZVBvb29tdG85SGJ1YnVZQVV3Z0ZSaTMtNVVOamVHUXBLbVduTUdPRDhfVEVGMUgtZ0RSdGYtX3RNUzBGcGU4RFdDNG1sN050T2FQbXRKS3lOY0xjVHNZTjE5bDhpdHo2YjdfZy1SS2JB?oc=5"
       }
     ]
   },
@@ -494,6 +675,10 @@
       {
         "source": "Startup Fortune",
         "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYXFyby1FRXpjaDgxQUwtMmdzcGZoSEZERGt0WHVidUptSWNORDlLWW05OTcxZHV4RmdHRU5JQzlPNTVMMVduUlJvM3BTVHBtLWRoQnhuYlZxcGJKMmVCSkNTUWUzZ2pZdXJZaVJDUmVPRlpEdURubnRIWW4zRkxlSTZkMUNmaVFhQWd0Slk5NHBvV1owRV9B?oc=5"
+      },
+      {
+        "source": "Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQVkZrNGhVb2ltdFY2Tm80eC1rbGFFRWhtWkV1SXd2ZmhMWHBnTThLTnRuZnJNSV9nVmhpN1ZCQXVOcGl2LUJjVnVMY0I1SFVWOEVqOWFQQm9rM1JqRDRSM0lFb3FTb3J4c0haWDRhYktVSzVaQ1pHRHA2ZDVZNUFIdE84N1VlclZZQjJkbmlnRVNWMEZBZ3lvYmFNeUc?oc=5"
       }
     ]
   },
@@ -583,7 +768,7 @@
   {
     "company": "Amazon",
     "date": "2026-10-23",
-    "number": 95,
+    "number": 30000,
     "roles": "Unknown",
     "id": 1793134622546,
     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRl9PRXVZRmhCb1VrcDZlbTFRTVJjRllMMU1pZzBfSGhjZ2oteS1YNlo0NHllbkk3cjY0RmpBYWFpT0E5RzlPbmdDTC15REpwcF9wSmhNajRTaDdrTXFvVDF0NlZwUnVySDR5b1FGdXcwRkJJcDRxcUpQUEhDUkVlaTJ3cWJlQlpUR09v?oc=5",
@@ -895,6 +1080,36 @@
     ]
   },
   {
+    "company": "Nike",
+    "date": "2026-10-01",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373655469,
+    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaDJBRjFoX1BnNVZxdEVRcEF3VFpqVTlCZTQzMjY0YTVIVnJyQlljZ0c0ZXY2TV90b1E0TG9QNnRVMzRtaHpBdFIyc2xHNm01THQ0dlZxYXBTbkJEb1VIenhVYVBmVHdBMnlVbmNkUTl0X3ZCWEFuMGoxSWU4TlZJaDVDZ1BITnRsQWJDSzhuRUxNZ9IBlwFBVV95cUxQTldJUkgwNHlQUkduTTRTYkFUaEFkV3RNbXFFNmdnWTdqZDBKVjF4dGJlNFUwdVVDT3RBdDgyX1MzbG5wX253cGgxLV9pZGdteTZ5TWlkQU02anZMalBuRTQwYWF2NFRFczV6dmVfUHNzWnJpSnZJNGxFd1h2cE1LZjYzcVlveUgyeWtBbWIxT2NJQ0NjRDFZ?oc=5",
+    "source": "Fox Business",
+    "links": [
+      {
+        "source": "Fox Business",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaDJBRjFoX1BnNVZxdEVRcEF3VFpqVTlCZTQzMjY0YTVIVnJyQlljZ0c0ZXY2TV90b1E0TG9QNnRVMzRtaHpBdFIyc2xHNm01THQ0dlZxYXBTbkJEb1VIenhVYVBmVHdBMnlVbmNkUTl0X3ZCWEFuMGoxSWU4TlZJaDVDZ1BITnRsQWJDSzhuRUxNZ9IBlwFBVV95cUxQTldJUkgwNHlQUkduTTRTYkFUaEFkV3RNbXFFNmdnWTdqZDBKVjF4dGJlNFUwdVVDT3RBdDgyX1MzbG5wX253cGgxLV9pZGdteTZ5TWlkQU02anZMalBuRTQwYWF2NFRFczV6dmVfUHNzWnJpSnZJNGxFd1h2cE1LZjYzcVlveUgyeWtBbWIxT2NJQ0NjRDFZ?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Goldman Sachs",
+    "date": "2026-10-01",
+    "number": 208000,
+    "roles": "Unknown",
+    "id": 1796373797005,
+    "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPOFp1R2FZRC01aVJRLVMwM0xXRjhjbzQySzVYbEdXVnpWdGFhWGY3NlRtOFdYb0JJS3g2Vms1a1RxOVYzUWtZYmZndUxqUzJhV2YzbjMzellPRmtHZldUd2h1SE5NNWF0Qy1XOGlUR05QNjNPbGtDZTVTbi01QTNabkFTR3FnUXZGYVZfTHhTQXd2SGdoRXNUaEZOVXptWVNpa3FNbzZEazlpZHVlYXQxVjJqeWFsS19kd18wTWVBci0xaDJsR2VZbDJhLW8xZ3dEdl9fRnFPbnoxU3doVEZZ?oc=5",
+    "source": "People Matters Global",
+    "links": [
+      {
+        "source": "People Matters Global",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPOFp1R2FZRC01aVJRLVMwM0xXRjhjbzQySzVYbEdXVnpWdGFhWGY3NlRtOFdYb0JJS3g2Vms1a1RxOVYzUWtZYmZndUxqUzJhV2YzbjMzellPRmtHZldUd2h1SE5NNWF0Qy1XOGlUR05QNjNPbGtDZTVTbi01QTNabkFTR3FnUXZGYVZfTHhTQXd2SGdoRXNUaEZOVXptWVNpa3FNbzZEazlpZHVlYXQxVjJqeWFsS19kd18wTWVBci0xaDJsR2VZbDJhLW8xZ3dEdl9fRnFPbnoxU3doVEZZ?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Walt Disney",
     "date": "2026-09-30",
     "number": 300,
@@ -978,6 +1193,21 @@
     ]
   },
   {
+    "company": "L&G",
+    "date": "2026-09-23",
+    "number": 1000,
+    "roles": "Unknown",
+    "id": 1796373731698,
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTXFLMmNEU29nUW5BYUdXbHZRSmp2dzEwaVZ6MXF0QlJRNGZDYUJRck8yMmFRcXMtbnNFNWZ3Uks4QVZDQk1lZ2tDYUtDX0tTMFgxWHF4R1JtajA3U3RGRGhKRVV0S0tKTjNFWmwwS3l3bmZMallCeTJjSkZCblJ4QVBmLUtXOXduQXFRdzlacXdBSVJMd0FiSmEwR2lBSU9wMnNXSTJER2gyWTdLSWItdElQRQ?oc=5",
+    "source": "Reuters",
+    "links": [
+      {
+        "source": "Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTXFLMmNEU29nUW5BYUdXbHZRSmp2dzEwaVZ6MXF0QlJRNGZDYUJRck8yMmFRcXMtbnNFNWZ3Uks4QVZDQk1lZ2tDYUtDX0tTMFgxWHF4R1JtajA3U3RGRGhKRVV0S0tKTjNFWmwwS3l3bmZMallCeTJjSkZCblJ4QVBmLUtXOXduQXFRdzlacXdBSVJMd0FiSmEwR2lBSU9wMnNXSTJER2gyWTdLSWItdElQRQ?oc=5"
+      }
+    ]
+  },
+  {
     "company": "CarMax",
     "date": "2026-09-22",
     "number": null,
@@ -989,6 +1219,21 @@
       {
         "source": "Quartz",
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1rVGhvalZ4dV9xajd6SlZuZ1pnLVRXeEZLWVdjdkhPbEdnTVVUTjFRelpubEY5VmRBdDBSQldYaEt2LW5rd0JtNFJ3TDY3azFBX19TT09HSUVCZkNqOUYwMUFCVG9CaHNqaktyS1A1OEozUkVOLUE?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "date": "2026-09-22",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796373736120,
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNLWxydkYxRFh2Yk1BQmZVWDNWTU82NFhiMjRNcGFBbGNuWGh4UnlqZmxMVGFHQzRpdUZmcGxWTFhIMkw2eDY2RnpwOFpmUVgwNDlEVEZjcmUxVWlxeGxNaTNDUGlMUVlXcWtqeW11WEp6ZkQ5U2VkR0hONGlmSDRRUHIxSFRMZw?oc=5",
+    "source": "Business Insider",
+    "links": [
+      {
+        "source": "Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNLWxydkYxRFh2Yk1BQmZVWDNWTU82NFhiMjRNcGFBbGNuWGh4UnlqZmxMVGFHQzRpdUZmcGxWTFhIMkw2eDY2RnpwOFpmUVgwNDlEVEZjcmUxVWlxeGxNaTNDUGlMUVlXcWtqeW11WEp6ZkQ5U2VkR0hONGlmSDRRUHIxSFRMZw?oc=5"
       }
     ]
   },
@@ -1423,6 +1668,21 @@
       {
         "source": "The Business Journals",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTWo5SkttMHhUYUtITjRHdU9OeUZSSVZfcmcwck9qYW53RUZ5dzhkY19FSTcySWRBNkpCWml3LUNDSHdNMXVLRXBjWGVSUm96WnFtTEkxSElGYUg3YksyTVMyOVhhU25lZDUtUDQ4LXNtczhhcVhIeDFTdkJzY1RwSTFjMEFrUjdrVjFSZmtVNHlCelF5V2lxZFFJOWpyYjN4OTdOcjZHOA?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Intel",
+    "date": "2026-07-27",
+    "number": null,
+    "roles": "Data Center Workers",
+    "id": 1796373534906,
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRVNUYS0tQ3hNd2FOUFFTRE92QzlFVWR1S0JRdi02eGFXSDBWQmtkX1gtME10WGgxdnNJbkhGYWNCMzhPaEZ4d01objZfYTVJbzFPdjExXzJBU3pHaFl4eERkYk8wWHdWdGkySFlPLWo2cTBjOTE4MldHdXg4ekpEaUtYOF9WUkdsZkZZTl9qUEVjY0FlWlRoOWRUdUxMYkR4UkMyZGJBdWpNb3YwTTJSTDFRZFBETHp0eW45Z3N3?oc=5",
+    "source": "Data Center Knowledge",
+    "links": [
+      {
+        "source": "Data Center Knowledge",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRVNUYS0tQ3hNd2FOUFFTRE92QzlFVWR1S0JRdi02eGFXSDBWQmtkX1gtME10WGgxdnNJbkhGYWNCMzhPaEZ4d01objZfYTVJbzFPdjExXzJBU3pHaFl4eERkYk8wWHdWdGkySFlPLWo2cTBjOTE4MldHdXg4ekpEaUtYOF9WUkdsZkZZTl9qUEVjY0FlWlRoOWRUdUxMYkR4UkMyZGJBdWpNb3YwTTJSTDFRZFBETHp0eW45Z3N3?oc=5"
       }
     ]
   },
