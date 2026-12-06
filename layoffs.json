@@ -234,6 +234,21 @@
     ]
   },
   {
+    "company": "Amazon, Intel, Disney, Microsoft, Apple, Meta",
+    "date": "2026-12-02",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796515009826,
+    "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOSkI4RF9JUUFHaEV1bkE4WkdGWWRSVkpKYmxxOEZOYjk0QXNadGxIV0pFbGJ5SFF1SDBDVnNuWUlqUkF1SWxMSS1qWXozSWh4Mm1BdFROQ2xMSmEyQ0ZPNTV6MnhnMy1MdzREM21lcFM3VXRKNnktZ3ZSWlUwakF3VkdtOHdEeGdIV1JUOXVKc185V2F6UExBUUJYWS0xV3lRalBQbFVfMDVPcUUzSExJMXV5YkE1WnQtRUJwbnJheWpUU3VGazZtUEtYanFaS2V6WUdCcFo5SkdkelhQTVViY2pTemNBdldHamFrNnk5YU13VnZ3NGIwbXdMVFA?oc=5",
+    "source": "Yahoo Tech",
+    "links": [
+      {
+        "source": "Yahoo Tech",
+        "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOSkI4RF9JUUFHaEV1bkE4WkdGWWRSVkpKYmxxOEZOYjk0QXNadGxIV0pFbGJ5SFF1SDBDVnNuWUlqUkF1SWxMSS1qWXozSWh4Mm1BdFROQ2xMSmEyQ0ZPNTV6MnhnMy1MdzREM21lcFM3VXRKNnktZ3ZSWlUwakF3VkdtOHdEeGdIV1JUOXVKc185V2F6UExBUUJYWS0xV3lRalBQbFVfMDVPcUUzSExJMXV5YkE1WnQtRUJwbnJheWpUU3VGazZtUEtYanFaS2V6WUdCcFo5SkdkelhQTVViY2pTemNBdldHamFrNnk5YU13VnZ3NGIwbXdMVFA?oc=5"
+      }
+    ]
+  },
+  {
     "company": "ServiceNow",
     "date": "2026-12-01",
     "number": null,
@@ -294,6 +309,10 @@
       {
         "source": "Instagram",
         "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1xMHZoUWpkckY2WFJHVDEzUzM0Z1RWdVhjLWI5a25FOGtVQXZkT0dyNXAybVVyU2NwcERzZFZoLUtzQTVpcjdrS0g3eHhpSnhpWFE?oc=5"
+      },
+      {
+        "source": "Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbU5FdmFENXBNZFUzVDF1WlZTUjNLMXUtZWhBSjBhcGxXYlY3c3VEbzkzRHpNUDVnQU1ucE9HNE5zUFkyb1BxZzhjRTdQbU9zN0pQWG5JU1l4UkY1RHBiZERrckZwcFJZYzZrRGJRWGJscE5UVzNEcEJkdlI5UEwxOGZod2ZkMWVtaC1uVnNFcU0yV0FyR1JZU25odFZuNGJkUXRrejF6eHNrUHktMHZ2WA?oc=5"
       }
     ]
   },
@@ -1377,6 +1396,21 @@
       {
         "source": "Startup Fortune",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQUJlTWZ3VEdIU2dfb3RYM2Z5b1N0dHVqVW9yQTFMai1BUUdYQV9pV0ZvS2t6LXJQdkNVeVMxUnBSay1TRGUzamNNdFNhWmtwVlp2QnVrQkNjdGVqRHlGZk9Ea0RDeC1OZnNsQmdXSHVxMVZCRUxoYVIyTEx3bkZYYXFoUzVkZVZod0FqaVdVMkFHVDlZeXFmOVl2Tkl4NVhK?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Full Sail, IIT and Johns Hopkins",
+    "date": "2026-09-10",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796515326146,
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd2hhcHU0Q0hGaWRSbDlmTUtMVlBqdU9OVF91ZzdQVlBUaGFVUWo1dUcxYVFIUDU1U3NtZXZNcXc5RDI3SXZrckYwUXdZWUJpN2NUZG5pVGJaSTdqOEtDYVpLRlFfMDlTVlJrMFktajg4VGt3LXhWbi1Zc0FGMnRRMEhJekhlcFZlb3JZUUV0RTgxTFlvX1VNR2djME94NnA4SmRRU1dn?oc=5",
+    "source": "Higher Ed Dive",
+    "links": [
+      {
+        "source": "Higher Ed Dive",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd2hhcHU0Q0hGaWRSbDlmTUtMVlBqdU9OVF91ZzdQVlBUaGFVUWo1dUcxYVFIUDU1U3NtZXZNcXc5RDI3SXZrckYwUXdZWUJpN2NUZG5pVGJaSTdqOEtDYVpLRlFfMDlTVlJrMFktajg4VGt3LXhWbi1Zc0FGMnRRMEhJekhlcFZlb3JZUUV0RTgxTFlvX1VNR2djME94NnA4SmRRU1dn?oc=5"
       }
     ]
   },
