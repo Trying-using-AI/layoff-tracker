@@ -249,6 +249,21 @@
     ]
   },
   {
+    "company": "Bay Area tech giants",
+    "date": "2026-12-02",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796574784142,
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcUl1UEV1ekVsUS13OVdteGc2QzZQbjRQU3FDQjZqMnVPMUZqYkp1MHRJOFF6WTFuQkNxcjA4emFQek5PbFk1ZzNMM3NYeEtDZlI3MjJubmRSSFZST1pBbWNXYjNxZVh3eDNrZVA3Tzhvb0VmUUI1Q2VvWkc0cXF4SmJDbXJCNE1qdWxiUmxIQ2tBSk5OUWdiV3hza1BLZw?oc=5",
+    "source": "New York Post",
+    "links": [
+      {
+        "source": "New York Post",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcUl1UEV1ekVsUS13OVdteGc2QzZQbjRQU3FDQjZqMnVPMUZqYkp1MHRJOFF6WTFuQkNxcjA4emFQek5PbFk1ZzNMM3NYeEtDZlI3MjJubmRSSFZST1pBbWNXYjNxZVh3eDNrZVA3Tzhvb0VmUUI1Q2VvWkc0cXF4SmJDbXJCNE1qdWxiUmxIQ2tBSk5OUWdiV3hza1BLZw?oc=5"
+      }
+    ]
+  },
+  {
     "company": "ServiceNow",
     "date": "2026-12-01",
     "number": null,
@@ -456,6 +471,21 @@
       {
         "source": "APAC Media",
         "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMlp6OThpOXRCRy1KNi1KOFpMUS1tVUFqTjhid01lR3VDUl9YNDVLaldGRnpiOTNGQWZpUjRCbWtFOWMyZUtNNGpxNWZzSHljTGtSRTRvRHEybEtsUklxV1hhR0xieHNmQ0VWM2lRdk9CWXdtbHpzWTBNTzgyLUt6VXZOYXB2SEJWV2Zfa29ET2ZQSnBONHNkSm1qU3lQVm1FODJrdVJwRGh1QQ?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Rockstar Games",
+    "date": "2026-11-19",
+    "number": 30,
+    "roles": "Unknown",
+    "id": 1796575171699,
+    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVmhsTDFwVUgwTDJGY0ZPODNBOGVFWXpoRFQ1OHVhRFlwYWhUNFhodnBZVU9fVHVRVlpmOXc5TVowd2dfSmxwdzZZM0ZXcDREaTBLWV94S2Nwd0VvWWZkNlZpOVZxSTIwamhHd3N3Y0k5aXh4Ny14OVB6RWtYQk93QzcwOHpoVGM?oc=5",
+    "source": "shattered.io",
+    "links": [
+      {
+        "source": "shattered.io",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVmhsTDFwVUgwTDJGY0ZPODNBOGVFWXpoRFQ1OHVhRFlwYWhUNFhodnBZVU9fVHVRVlpmOXc5TVowd2dfSmxwdzZZM0ZXcDREaTBLWV94S2Nwd0VvWWZkNlZpOVZxSTIwamhHd3N3Y0k5aXh4Ny14OVB6RWtYQk93QzcwOHpoVGM?oc=5"
       }
     ]
   },
@@ -1784,6 +1814,21 @@
       {
         "source": "KOMO",
         "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNUVd2TE0tSTRIVnpsRWVrRVl4ejVQenhPSXhEM3MtakZTTG9jOG9BZ1l1Wk80UTBnMThUZWstX1NnN3N4amV3UVFLYXJZdUNwdnpJYlkyQm1lazZ4UEJvbnZuTFI4dkFHcGh0Sll1M09aekNuSUNIV1E5OHVVRkZVeTQxbEN2bUU1ZWN4V0RUWXdYR0NkS0FPalRaekRWYTJCUWVuV0V1d2lrYUVHelczck9KUEJZTENlN2pjS3dkazU1Sm1UaHdmdnFBNC1jYXZxSzhza2haeE1Ta3RUUzRJYW5zTGxUMDA1cm1QMFBCNWVQQmRId25OWkpOQTBZUEhxMTRYUlVwYnU1bjZRLTJmSkZfWVFxeUVsQ255dGZGMGdOWVNqclBFWEE3WGlHTzg0OUNEZkVYcw?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "80 Acres",
+    "date": "2026-08-05",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796575245992,
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWkFIRHl5WUNpczdDbFhMSW94eTl2UGszV19UV1RwM1VqbENGYnpKQXRzOURGRDA4NGJXVUVtcDZqQi1FSFhFLXlJMGkzZF9RdDBqTGFQZ3E3VDhULTF5MlpvbGlTQ0g2VkpPYm1JMkg2MHhleGUzZEdsU2pBbXp1bjVtSXNsdmFVVUtzQVpweEU3OVJqSE9SSkVMTnNWaDhZQ2EtdEVoemI?oc=5",
+    "source": "The Business Journals",
+    "links": [
+      {
+        "source": "The Business Journals",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWkFIRHl5WUNpczdDbFhMSW94eTl2UGszV19UV1RwM1VqbENGYnpKQXRzOURGRDA4NGJXVUVtcDZqQi1FSFhFLXlJMGkzZF9RdDBqTGFQZ3E3VDhULTF5MlpvbGlTQ0g2VkpPYm1JMkg2MHhleGUzZEdsU2pBbXp1bjVtSXNsdmFVVUtzQVpweEU3OVJqSE9SSkVMTnNWaDhZQ2EtdEVoemI?oc=5"
       }
     ]
   },
