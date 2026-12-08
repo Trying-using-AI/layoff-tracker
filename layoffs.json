@@ -15,6 +15,25 @@
     ]
   },
   {
+    "company": "Magic Leap",
+    "date": "2026-12-07",
+    "number": 350,
+    "roles": "Unknown",
+    "id": 1796708364897,
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTVMwV1FaRW5SX3dZM0xBS1Q0NGZGenhjcktnNElxUE1BVmhqVEVqVkR0TGM1SktxSUw0YlZtTU5nSG9WZVJzcVp2NFRNS2x3SzMzczVXMEdNYjZJalRjZG1fT0EyNWk5eFF2d1pHSUE0eHhjQnBfQm1tZVpPeEF3cDB1cXJXWnNhSDFDX2RROFoxMVdaak9wSmIxeUxKQQ?oc=5",
+    "source": "Startup Fortune",
+    "links": [
+      {
+        "source": "Startup Fortune",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTVMwV1FaRW5SX3dZM0xBS1Q0NGZGenhjcktnNElxUE1BVmhqVEVqVkR0TGM1SktxSUw0YlZtTU5nSG9WZVJzcVp2NFRNS2x3SzMzczVXMEdNYjZJalRjZG1fT0EyNWk5eFF2d1pHSUE0eHhjQnBfQm1tZVpPeEF3cDB1cXJXWnNhSDFDX2RROFoxMVdaak9wSmIxeUxKQQ?oc=5"
+      },
+      {
+        "source": "Startup Fortune",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA2OTBYeWhBRUI0Yjg5ekNtbjY4VG1sSXloNHNjQXA5YzhkSlQ3cC1ZazNzQ05UM3NYX2pNNXpCOEk4WVkxQjZwaHM4bXIyQVFuS0JXVV9XSHBCSTk5dDg1Njd4aDE1NTZVNVRFMGh0X045eGd2cm1SdnlEWQ?oc=5"
+      }
+    ]
+  },
+  {
     "company": "ASML",
     "date": "2026-12-04",
     "number": 441,
@@ -1219,6 +1238,21 @@
     ]
   },
   {
+    "company": "80 Acres Farms",
+    "date": "2026-10-07",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796708335817,
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN1F6UHg5LVdzVm92THF2SHl4cWNCT05TdGlZRnNpOWRYTm1xanRtdGNVMW1PME9fVldHU1A4WjJhMnNvcnJoVE41aG9aOWZsRE1OV1ZLdkpMcVdGOWEwOWptbUxRbVJYRVBOdGVXQzBFclRkMWtjcFZHLU02MzEwQ1VKalNHelEyYUJCQkJlekktbF9GZ0pmOUNrSGlDT0FPQjEzZWhqdmxZSU81?oc=5",
+    "source": "The Business Journals",
+    "links": [
+      {
+        "source": "The Business Journals",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN1F6UHg5LVdzVm92THF2SHl4cWNCT05TdGlZRnNpOWRYTm1xanRtdGNVMW1PME9fVldHU1A4WjJhMnNvcnJoVE41aG9aOWZsRE1OV1ZLdkpMcVdGOWEwOWptbUxRbVJYRVBOdGVXQzBFclRkMWtjcFZHLU02MzEwQ1VKalNHelEyYUJCQkJlekktbF9GZ0pmOUNrSGlDT0FPQjEzZWhqdmxZSU81?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Klaviyo",
     "date": "2026-10-01",
     "number": null,
@@ -1671,6 +1705,10 @@
       {
         "source": "BioPharma Dive",
         "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRnhmam05azZaN2UzVEtKTUthM3VXeEU3dnZtaVJIVzQ3ekhfNTVfaGhsTHBPQWRQQUh3VmpCV2F0NWhRRzZ4aDIyVFhMSkF5ZWdHMlNGNERXU2ZsMlA1MGJhQ1Z1ekhVN3YzS3k1dmxpRzVCMWR3Z2lUdWxoWC1JZlIxaEhZMFdrNFIyVHNwNA?oc=5"
+      },
+      {
+        "source": "NJBIZ",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5vSEtMRHhpRHRuN3A0ZUthMURaRnphMWw1U0FFenBlVnZsc2tBV2pMT1BYSHZwUjBZZmFxcW45WE1CT3V3OWtteWtLbWxxaUNBV3NqdDc1YWxpb2hmeXRUNXpFRno5S2tCeUE?oc=5"
       }
     ]
   },
