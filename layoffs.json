@@ -747,6 +747,21 @@
     ]
   },
   {
+    "company": "Bria",
+    "date": "2026-11-05",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796750844835,
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwUjNzT3hnazFGeGtIelhmbDBxa3dqclRuSEhObDlNdFEyZjk0V2o4LWhwMjhoUXdOTEVYcDhuNThnOVNaZHhJT1h3SnBiLWIzMktuaFJQY001aXJodkpJQnJ1Ty1kSE0?oc=5",
+    "source": "CTech",
+    "links": [
+      {
+        "source": "CTech",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwUjNzT3hnazFGeGtIelhmbDBxa3dqclRuSEhObDlNdFEyZjk0V2o4LWhwMjhoUXdOTEVYcDhuNThnOVNaZHhJT1h3SnBiLWIzMktuaFJQY001aXJodkpJQnJ1Ty1kSE0?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Front",
     "date": "2026-11-03",
     "number": null,
@@ -1656,6 +1671,10 @@
       {
         "source": "KRON4",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYkxmRlpUVFM2V01RVUo2SktHTnpJNUZ0MlMzaWtCUHBkZWxfMzdCZmpSWExSSEhSVHFjTERHMjlWZ2lENDFfV0dFRWlQc09aalBtV1gzZElZWG9GVUppbmthZjlFNm5hY01GY2YxVFhiLVNDOTlxWXJQWnV5S3pPeUF5R01Qdzl4NnZDQk16VlluX1g5QkxBajhMMjBLUy1jbWfSAacBQVVfeXFMTW5ZYlFHZFZnX3hTVTNqT2l6YXhtVWpDOXp6NFNPUFB6LW5rOVZDcW0tZ0d0SHhoRDZpOTdoZm5TdUNQNVktWDJYUUJpRFo2Wm9wN3g4OWYzc0NpWTUxNW1fU1hCaDRMOGp4Q1ZNa2ktUFBUS0k2Y2U3Ri1zemlOSm8wdkdGenpfZnM0elk2VU4zdmtkMjktTGpqUU4yOXJBT0gtZDNWMzA?oc=5"
+      },
+      {
+        "source": "Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPR3ZvSWpUUnM3RlpfeDVxU0h6MEFObnJPUWFUZmdmNkhTVWhEdVhYaHlVYnBQeFBNbVlqOW9rUU1ya3YzLVNMYkFCY3loSlIxVEVjTGFETlI1SHkwUGNuVkxTNUFmbzBpN0laNTV5eGhPMzZzQUpFaXdQTVRTcXFjWHNaUV9SWTc5TkQyY2Mwbw?oc=5"
       }
     ]
   },
