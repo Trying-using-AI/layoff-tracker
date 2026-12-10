@@ -30,6 +30,21 @@
     ]
   },
   {
+    "company": "Magic",
+    "date": "2026-12-10",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796945387836,
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSHU5cHFiWDJkTzN6X0kya1pNWW1fMUtNenF3ZFgwa196TVlzUVA0OWVreXhjRVF2UTlVZlpYelYxSjdaTHZRMURwWFdPVnJETGk3R09yNUdQWWVmQ284blkwdlVNSWgyWTQtYUNOeWtaR0FIdlRFUEdwV2JCMDNLQzVR?oc=5",
+    "source": "Business Insider",
+    "links": [
+      {
+        "source": "Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSHU5cHFiWDJkTzN6X0kya1pNWW1fMUtNenF3ZFgwa196TVlzUVA0OWVreXhjRVF2UTlVZlpYelYxSjdaTHZRMURwWFdPVnJETGk3R09yNUdQWWVmQ284blkwdlVNSWgyWTQtYUNOeWtaR0FIdlRFUEdwV2JCMDNLQzVR?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Spotify",
     "date": "2026-12-09",
     "number": null,
@@ -2052,6 +2067,10 @@
       {
         "source": "HR Executive",
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPendFeHpPeXN5aTdSRi1XeTZ2MjQzY2VJWmlkaGpxTXdJcWFnUGNtb1F4NWk1b25IS3k2akY3MDM3SFJFM3dkdHNZYkRkV3dHSGtXQmY1UkZ5MW5KV19JNGVzN0ZHMGh5NV8yemI5eno0ZkZOUWVTLXZCamZRTGJDdTF3WVRwTEpmSm50YmFqd1Zsc3JtNXc?oc=5"
+      },
+      {
+        "source": "KQED",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZVBVZm5oeEdFMHExYW04TkRBY1ZWQ3Nocnc5RU5ZcGZJSm5HTUVFdTQ2TGlUZzdTMWZqVjNtUTJwS0VWVVNfQVJNekhEbzREQkdpOWJ3WGpwdVNMMW01d25iZjdvdTRzc3dHVGtxWEJkSWU5NUNRRXRCWEJDZ2pCMElyV1BMQzZMcGpNN0FwUmpLRTJLMmFHelVndGZlejg?oc=5"
       }
     ]
   },
