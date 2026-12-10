@@ -15,6 +15,36 @@
     ]
   },
   {
+    "company": "Spotify, Amazon, Intel, Disney, Apple, Meta",
+    "date": "2026-12-10",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796883779979,
+    "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNcVJEa2JleV9rQ1ZDako5UnotNXJkYlJySjVBLWFuWHBBaHN0NV9UN2NrbWk5QWJPbVR3aVM1a0xPMlNjSEEyaHNyMTV1MGw0UmxzSGdndVlPWkdVb05TVVdyczFlVGpRVGx1UmhNSVJqSFRsb21peVh2OUNOY2Y1WU05dTd3LTJHRzQxZE52MFNwd0FGMFdYS19SanFWSkFxb2pJQU4zYXpQR1VmMTZXYlZma1BtVFJWRXBNdFlCcFVZNXFQVzZabG95YjF0ZjR1OWJaMl9GSlRaWkhJWENxSTBacUs1eW5zT2VuTlpNcExwZU9sclJqUWRENm1zZw?oc=5",
+    "source": "Yahoo Tech",
+    "links": [
+      {
+        "source": "Yahoo Tech",
+        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNcVJEa2JleV9rQ1ZDako5UnotNXJkYlJySjVBLWFuWHBBaHN0NV9UN2NrbWk5QWJPbVR3aVM1a0xPMlNjSEEyaHNyMTV1MGw0UmxzSGdndVlPWkdVb05TVVdyczFlVGpRVGx1UmhNSVJqSFRsb21peVh2OUNOY2Y1WU05dTd3LTJHRzQxZE52MFNwd0FGMFdYS19SanFWSkFxb2pJQU4zYXpQR1VmMTZXYlZma1BtVFJWRXBNdFlCcFVZNXFQVzZabG95YjF0ZjR1OWJaMl9GSlRaWkhJWENxSTBacUs1eW5zT2VuTlpNcExwZU9sclJqUWRENm1zZw?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Spotify",
+    "date": "2026-12-09",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796884042248,
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWDZncjdYWVQxQUtjem9SV1pBREJKWWFyUk1oakNMcEpFeklVYWRaR0FfUGlGeExVdUhYeW11NjRaWTJnTzNKd2VFcGtjX0tvVlpKWjZWRHphWEFZc2YtdnNZRVVkY3JUdi1kcWxaMzUwdEZBTDBheS1DM1hVYWFma2ZncWctcDRyX3kzUTJLbUtCTFd0Yk5RdkJLVzNJZDJ1azlLdFBn0gGrAUFVX3lxTE1hRXJrWUp1QWdzMFhsQjg1MGVTRk5CcktuYUJwUnZUTG1lRkpBbDhObUljUjlWMm9JbTRsenNGcVFjTlA3MWFydGJmZlFnX1J2YXZ3WnBrRUJSck1nMXdYM0ktaWxlUjZxRVF6QjZKdmhZT0huT1FuMEZoeWtjMlF1OG5ZWHBGd0FGNXZpWU1tcW94U3dOdE5pa19ZM1BBR3dtc09xRDFaRnc5cw?oc=5",
+    "source": "KRON4",
+    "links": [
+      {
+        "source": "KRON4",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWDZncjdYWVQxQUtjem9SV1pBREJKWWFyUk1oakNMcEpFeklVYWRaR0FfUGlGeExVdUhYeW11NjRaWTJnTzNKd2VFcGtjX0tvVlpKWjZWRHphWEFZc2YtdnNZRVVkY3JUdi1kcWxaMzUwdEZBTDBheS1DM1hVYWFma2ZncWctcDRyX3kzUTJLbUtCTFd0Yk5RdkJLVzNJZDJ1azlLdFBn0gGrAUFVX3lxTE1hRXJrWUp1QWdzMFhsQjg1MGVTRk5CcktuYUJwUnZUTG1lRkpBbDhObUljUjlWMm9JbTRsenNGcVFjTlA3MWFydGJmZlFnX1J2YXZ3WnBrRUJSck1nMXdYM0ktaWxlUjZxRVF6QjZKdmhZT0huT1FuMEZoeWtjMlF1OG5ZWHBGd0FGNXZpWU1tcW94U3dOdE5pa19ZM1BBR3dtc09xRDFaRnc5cw?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Magic Leap",
     "date": "2026-12-07",
     "number": 350,
@@ -588,6 +618,21 @@
       {
         "source": "Crowdfund Insider",
         "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSktwZWp4WG9xQU84WnFOcnNnTmJXX3lZS0d6ZTloNW1ZRXEtNDVPSFVTc2dlZVhUX3lUNzNWUEpoVHpIOElrTnpTemM4dDM3RHR5VG50bm9OM0p3M3pHZWVndDZwR01MZlQxY0UtVHhnWnppNVZxemxhUGJwMGt4ZnJ0aEdwTWp1c3B1elc3QUc1OTZsUEpNdDZfd1hSYkpqaUNxQTNfajJ4UDVnSnpWTTRUcFZSOGN1eDZpQXp5anBCUUl0UHhqR3JPdDhqSFdrREZIYVBNYw?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "date": "2026-11-13",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1796884119740,
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVnVZS3BidTV5eFVIMmpnbUtlLVNKekwyUmowcmstODhFVnNkS213VE8wcl9lY2xDUU9LVmdYR2JhaHF1cFYybThQNjZmdHMzSUpJdEpfWmE5NjRZT251bmRMRi1fUEF6NVpQU2JGenYtTml3ZmJrNVR6eVJaNDNsY1h5MENxRzBiWTh2d29sYnJ2TldEam9GbFZEclF6ZGF3eGtLNExHbw?oc=5",
+    "source": "Fast Company",
+    "links": [
+      {
+        "source": "Fast Company",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVnVZS3BidTV5eFVIMmpnbUtlLVNKekwyUmowcmstODhFVnNkS213VE8wcl9lY2xDUU9LVmdYR2JhaHF1cFYybThQNjZmdHMzSUpJdEpfWmE5NjRZT251bmRMRi1fUEF6NVpQU2JGenYtTml3ZmJrNVR6eVJaNDNsY1h5MENxRzBiWTh2d29sYnJ2TldEam9GbFZEclF6ZGF3eGtLNExHbw?oc=5"
       }
     ]
   },
