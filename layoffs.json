@@ -41,6 +41,10 @@
       {
         "source": "Business Insider",
         "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSHU5cHFiWDJkTzN6X0kya1pNWW1fMUtNenF3ZFgwa196TVlzUVA0OWVreXhjRVF2UTlVZlpYelYxSjdaTHZRMURwWFdPVnJETGk3R09yNUdQWWVmQ284blkwdlVNSWgyWTQtYUNOeWtaR0FIdlRFUEdwV2JCMDNLQzVR?oc=5"
+      },
+      {
+        "source": "Startup Fortune",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWlJxZVRKaDk0LW02cWQ3eFFyanJXeWVKc0VzUG0yaU94WFJEcUxyVTJJX1BENWU2SU5mcHVXbjNtNFpxSkpQMFRSOVY0cFpud1Q0dnJUWkswZ1NFdElKeTJZZTB5TmcwNlY2NjR1STNQb2FRNGNqOUtXdkJ3cVZHZW13?oc=5"
       }
     ]
   },
@@ -56,6 +60,25 @@
       {
         "source": "KRON4",
         "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWDZncjdYWVQxQUtjem9SV1pBREJKWWFyUk1oakNMcEpFeklVYWRaR0FfUGlGeExVdUhYeW11NjRaWTJnTzNKd2VFcGtjX0tvVlpKWjZWRHphWEFZc2YtdnNZRVVkY3JUdi1kcWxaMzUwdEZBTDBheS1DM1hVYWFma2ZncWctcDRyX3kzUTJLbUtCTFd0Yk5RdkJLVzNJZDJ1azlLdFBn0gGrAUFVX3lxTE1hRXJrWUp1QWdzMFhsQjg1MGVTRk5CcktuYUJwUnZUTG1lRkpBbDhObUljUjlWMm9JbTRsenNGcVFjTlA3MWFydGJmZlFnX1J2YXZ3WnBrRUJSck1nMXdYM0ktaWxlUjZxRVF6QjZKdmhZT0huT1FuMEZoeWtjMlF1OG5ZWHBGd0FGNXZpWU1tcW94U3dOdE5pa19ZM1BBR3dtc09xRDFaRnc5cw?oc=5"
+      },
+      {
+        "source": "Startup Fortune",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQkVraEZrRHpVeXNQYzludkhBQTRLWktoVVYtUXFHbVdReVYxQnBBNFg0V1VySGp5UDNIaVNvUlplN3pTd2U1aURjQkl2ekI5MUgwVVU2dGUzWnRIVzRyUUY2UVlKLWFCZUJyTm4ycGtRODBvelUxRm1jUXFpaU9xaDFB?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Canva",
+    "date": "2026-12-08",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1797055808955,
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY2RVS09CajNiSDBSOS1IRGZKVVgyMDQwZ1NwNFE3NDlRcUZOZUhobERlVVhmdk0tZXhJRUtQMjVHOUxVdHZEMnBSTy1WRWo4WXFPYzYtYkZYck5FZU1EQ1IzZkJQUzdCcXZianl2MmFXMnZYbFI5ZGQxTW9BQWlkWlJJOHljMnE3WmFucWpaYVA3VlB2SU9WN0hvbGVhRjhjZHlHN3l3ZUFOUQ?oc=5",
+    "source": "TechCrunch",
+    "links": [
+      {
+        "source": "TechCrunch",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY2RVS09CajNiSDBSOS1IRGZKVVgyMDQwZ1NwNFE3NDlRcUZOZUhobERlVVhmdk0tZXhJRUtQMjVHOUxVdHZEMnBSTy1WRWo4WXFPYzYtYkZYck5FZU1EQ1IzZkJQUzdCcXZianl2MmFXMnZYbFI5ZGQxTW9BQWlkWlJJOHljMnE3WmFucWpaYVA3VlB2SU9WN0hvbGVhRjhjZHlHN3l3ZUFOUQ?oc=5"
       }
     ]
   },
@@ -737,7 +760,7 @@
   {
     "company": "Canva",
     "date": "2026-11-06",
-    "number": null,
+    "number": 1200,
     "roles": "Unknown",
     "id": 1793958617098,
     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTnN1ZC13WFlSWkF0QV9qT0N1TVFITFppdVlWcHVnaHhmU2RzcTVPNlNBMWgtZWx6Q09HLU9pQ2pWN0EtUEhyMFQxbzlfUEw4T214emlvdm9Cc2hNZUh5MkNVZEV0bFJ4MWVtNzdQUXZ4cHV1bHhLY044bmhNRTFqMDdiUWZqeGhueWRDbm5IUUw?oc=5",
