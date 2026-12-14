@@ -389,6 +389,21 @@
     ]
   },
   {
+    "company": "LinkedIn",
+    "date": "2026-12-01",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1797268759426,
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOXZOVlZ1end5UjdBOHBNc2hiSjBFVVpleU1VSEMwRG1XWmZxTXdkY0xQWndPNjBWSVZfM0hBdmxiakdNeTUxRmZaUmYyNWJfQnZUMnViX21kYm50THRxUk1xZTZGOUxhaFN2QVJDZzd5ZUMtYXlYWGkwQkhOVXlUa0hMWTdmR2lkcmxXMnNxRndoY0MzWHZEUw?oc=5",
+    "source": "Yahoo Finance",
+    "links": [
+      {
+        "source": "Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOXZOVlZ1end5UjdBOHBNc2hiSjBFVVpleU1VSEMwRG1XWmZxTXdkY0xQWndPNjBWSVZfM0hBdmxiakdNeTUxRmZaUmYyNWJfQnZUMnViX21kYm50THRxUk1xZTZGOUxhaFN2QVJDZzd5ZUMtYXlYWGkwQkhOVXlUa0hMWTdmR2lkcmxXMnNxRndoY0MzWHZEUw?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Automattic",
     "date": "2026-11-30",
     "number": null,
