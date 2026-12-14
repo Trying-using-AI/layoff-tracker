@@ -45,6 +45,10 @@
       {
         "source": "Startup Fortune",
         "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWlJxZVRKaDk0LW02cWQ3eFFyanJXeWVKc0VzUG0yaU94WFJEcUxyVTJJX1BENWU2SU5mcHVXbjNtNFpxSkpQMFRSOVY0cFpud1Q0dnJUWkswZ1NFdElKeTJZZTB5TmcwNlY2NjR1STNQb2FRNGNqOUtXdkJ3cVZHZW13?oc=5"
+      },
+      {
+        "source": "Metaintro",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1rcl90SHpXdUZyTWJKSnQzdnBjWlFiNGF4SWExM1FicTM4MHJrT09zUXI3eUZqbGJ0T3VmektCX0I3X2dNMDBZejIzZmRnY3NnTXVra3g1MVY5eXJtQ012RFdiN0cwS3dEcGstbThpNWpOdw?oc=5"
       }
     ]
   },
@@ -256,6 +260,10 @@
       {
         "source": "KRON4",
         "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMmtKZFF6Z3FjYWE5Ujl4ME8wdmdJLUtIQjlJeDNrcDZGZTBPZEQ0b1ZFblBHX2NodDZxczRZbWMtZE4yb2pKa1hMd25OSVRCemNKZU00LVhBNW5KV2NoZkxpY2xGejJfeTVIMUdzeGNrNkg0bWNLaUYwOW9URDVNMzNaU1RIN3JXZGQwU2ttbG1QOXFlQ20yTHZQd2RDd9IBowFBVV95cUxPLVl3T0JobzN1MjAyWHJhVkltV1BaUjJRMEdxYkRWZDRpWUo3alFLbnFtZ051WXFDT3VLbnhHRFhJejI3ZmFxbjZrWEtRUE1qeWIwWkl5ZUg3ckRrNndnNVZIQnR1T2tGOGQ3OUJGUWNwUTR2MjhqVTZ0ZHEtN3F2SzRtLTBHLUNGYmJSaTNBY1RmREtfRWxRbzFTUmZ6TjRLWmhJ?oc=5"
+      },
+      {
+        "source": "Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOXZOVlZ1end5UjdBOHBNc2hiSjBFVVpleU1VSEMwRG1XWmZxTXdkY0xQWndPNjBWSVZfM0hBdmxiakdNeTUxRmZaUmYyNWJfQnZUMnViX21kYm50THRxUk1xZTZGOUxhaFN2QVJDZzd5ZUMtYXlYWGkwQkhOVXlUa0hMWTdmR2lkcmxXMnNxRndoY0MzWHZEUw?oc=5"
       }
     ]
   },
@@ -886,6 +894,21 @@
       {
         "source": "TechCrunch",
         "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZVZPSWR1N0FvQzIyV0pBanpqaE1TVjRHTTZLQ2FxdXR2TFNMUmJvblZkZVUxMG9CTElRRlpwZUg2OVRiekNCekVQVzc0S3o4SEtxNHZrOXJPTng0N0loTXRJNUo3dWtjYThlN3NrdTFOTl9LcmwtSFNMMXBkQ0llWDhXZHcwZHJTRXFfcA?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Disney",
+    "date": "2026-11-02",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1797212632675,
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQkpQc0R6TlgtZXBVR0tYaEdfMVlqMWxUTTlHWUJxU2xuTDBtdldOeHhQMGtfSXBrZ3dReHB4SHdJUEdPVDBjV1dxVFRiUDZ3aFBMSGQxS2FJUmI0NWNrSXhHdFRHalZjNzlTbFJMZG9WZC1DVHo1cmgxUkxRVEQzc2xGWGRVZ3p2WjN4Ml81MXl0TlVvS0J1UTZHX2l0bGpCLTJrbHhQa09JWllKS0MwalhuSQ?oc=5",
+    "source": "Bloomberg.com",
+    "links": [
+      {
+        "source": "Bloomberg.com",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQkpQc0R6TlgtZXBVR0tYaEdfMVlqMWxUTTlHWUJxU2xuTDBtdldOeHhQMGtfSXBrZ3dReHB4SHdJUEdPVDBjV1dxVFRiUDZ3aFBMSGQxS2FJUmI0NWNrSXhHdFRHalZjNzlTbFJMZG9WZC1DVHo1cmgxUkxRVEQzc2xGWGRVZ3p2WjN4Ml81MXl0TlVvS0J1UTZHX2l0bGpCLTJrbHhQa09JWllKS0MwalhuSQ?oc=5"
       }
     ]
   },
@@ -1841,6 +1864,10 @@
       {
         "source": "Business Insider",
         "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaGtvSjUwV1hXS2NPbVcyYkJWcWw3Z2V6cm93bHpnOWhmM3RIcUpaZWwwVnF5Ukl6TGJLemxES3VBMG5TTkZrVndHQ1Byem5leS14MjBxY2FvajhPOEo5eFAxdjdTVmhGdEg2SXlWbTQ4QlYwbDJIWGRYYlNPQVBaZXFic3J2c0NFSjVR?oc=5"
+      },
+      {
+        "source": "The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOZVE4S0VWQzcwUDRDUlN1cnJBOXM4aHdGQ3pycFRvVEFWcktRLWgycmlCZk42a3NObG10ZG05WVRwaERVV2gxNl8xb0J1Tm50a3VrajJIZF9lblBvM0EzaXBXX0YzcUttY1lTaXVlVkNtelRuT0dWLXFtWE9JQW5IUXdDeVIxLWduaC1OZ0I4Z01jMy1FNno5bWM5Y1FVWjhMVk1aam13LVE2c3NucFduZjh2N0RabVdCb0ZvQ19JbV83a28wNmp2U2Vad3Z4cjZJajd0Q3U4VXBuc29VR2Z3MFlNUWdMX25zVDRnTlN1YkVTS1hzLVR5UGdOOG9TcFMxSTlCZktYM1lVTHFBbkZRM1haY2JXWDl3RjNDNHUybFRXdlBRQXNwYjNzQ0d5Y2pqdlR0SU9QRDE1ZFozd2ZDNXJGMTFYWWN1WTQtdW9JVdIB1AJBVV95cUxQbmoxU1lRNGFjdGhodVdLQ2pvc0Q3cG9BeDRadVlkVE9vaVBSX3lLdkJqd2RLMzFyUmYyT2RDSzBrRk1YU2NCd3o1LXRfR2ZZQm5qRWxFZHdfRkhCUzhabGc1S2haMGFPeEhKLTM2OEt3aFFJQlIzcDhXVURpUDhFNG9XNm5iSTZNalpid3RWcUw5WmZwWnhLVTlObHdHcERCcXpLdzJ3S0FpQnEtZ0hVdW03MUxOanB4R3dhQndQNWJWa3FRYWhZdHVRMzUyZXp4eWFSamJNSy04U3oyRDVWY1c0M2Q0bmt5Skg4NWVaaVNnQ0NVNXc2cWd3V3RrMHIwNXVaazBzQUNTZ25zZXRvWHlvNzAzTjlKWFdSS3loNm9ldzJ4WnBCU0xkVGlaNW95MkNhcUhkcmNlTjQ2czJZMExXWWQ0U0JaRkZwejh5OHJKQ2Ja?oc=5"
       }
     ]
   },
