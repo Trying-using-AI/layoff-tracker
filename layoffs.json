@@ -72,6 +72,21 @@
     ]
   },
   {
+    "company": "Artsy and Artnet",
+    "date": "2026-12-15",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1797558488974,
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOY18xNFNXS2dUaGQyMTYzaU5Uc2VoX0ZnWjFXT2JkWnl0bjh3Y0dqZ3Fwa0hDeVpVS3dHRmdET2E0WGlzaVBJUVBscGxmbjV0blBlZzZSRkR5YW1QVHdzS3VBOFppQlBjS1hZYnBuYmZ4eDBFRklGbHY3QlMtcFZMcUNpcTRTSUxkeWJRNHFGTQ?oc=5",
+    "source": "Hyperallergic",
+    "links": [
+      {
+        "source": "Hyperallergic",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOY18xNFNXS2dUaGQyMTYzaU5Uc2VoX0ZnWjFXT2JkWnl0bjh3Y0dqZ3Fwa0hDeVpVS3dHRmdET2E0WGlzaVBJUVBscGxmbjV0blBlZzZSRkR5YW1QVHdzS3VBOFppQlBjS1hZYnBuYmZ4eDBFRklGbHY3QlMtcFZMcUNpcTRTSUxkeWJRNHFGTQ?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Spotify, Amazon, Intel, Disney, Apple, Meta",
     "date": "2026-12-10",
     "number": null,
@@ -941,6 +956,21 @@
       {
         "source": "CNBC",
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9KejhLQ3hPVC1TRDVDWVhnZUFHYnpTYVBJQjk3ME9DT2JxaUIzN2p5b2RxVkp4QlJJR1dEc00zVFh6ak1jaDVvS1lid0Jpd2tPUk94cjkwUWlKTS1hSnZVZEJZaDFzdG9rUTU5Y2RqbTA1blE5T3fSAXtBVV95cUxOQllzdkZ3ODI3blJtYVFqZ3kwRndWdGlCZmhzSWpSMUpsWjV5cWJnaHdvV1EtNHlndmpPTTZLVE9vY0lpMENtQWxYekVvUExxTkpJLTFON3c2Wk1nTGhEMWI5bFhzd1FHOVZzZHFnb3plWWRlZzZIWThoT2c?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Tastewise",
+    "date": "2026-11-09",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1797558551449,
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBVTW5TM09KcFotTm15TERDc216WWp6Z3NnaG5SOU1TVU00MWhWbkU3UTFzX2pFUVBlRy1rOEdsOHphVFZoOHBrVGJ4UXRkVHNKenRQZU9lb3M2RmVRbTBlR2VLX0xJX3c?oc=5",
+    "source": "CTech",
+    "links": [
+      {
+        "source": "CTech",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBVTW5TM09KcFotTm15TERDc216WWp6Z3NnaG5SOU1TVU00MWhWbkU3UTFzX2pFUVBlRy1rOEdsOHphVFZoOHBrVGJ4UXRkVHNKenRQZU9lb3M2RmVRbTBlR2VLX0xJX3c?oc=5"
       }
     ]
   },
@@ -2395,6 +2425,10 @@
       {
         "source": "HR Executive",
         "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1oV2k5NTEyVEQ4NV9JNWwzeE5CM2RTeVh4a2FIT2VnRklNVDdQR3BTbnBETTdUWDF4NWcwNW5GOXpYOE1CMFlzbXBoUmR5M1hSdjU5ODlzQ0pva2tqRlM3ajNZdVUzUGM2TFVSbml3Xy1UOWFyVzZoMkhZRTlwRVU?oc=5"
+      },
+      {
+        "source": "Fast Company",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ0Fod3JyRGtkVG8wTFMxV2Y3WU9UZTFHMHQ2ODY5OTB4bllQcEhlUUZzQkhMQ2xnRXE2YVlPTENDTVFRUmtUSDFNelhpdUtKQ0lIc0VRTmZMME84d2l4WDNvRE9UejREdC1BdG54UFQ3Nk5IT0VBbC1ncjVyY3ZVYjBsbDVTMFVuakJWQnBFWWlMR1pLeVU4Vw?oc=5"
       }
     ]
   },
