@@ -1213,6 +1213,10 @@
       {
         "source": "TVTechnology",
         "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1JRHpTRl9rcm0yOWNyLXpLbDdKY1ozRUJQRW5HaWlMTTNVa29WR3IyQV9iQ0twOE5hb2JaMHFncll2VGlQNFNobUpvRmZqZ2VndUZfeUg2eml3TWpMU2lRMDBaVGdXcGZTWDBDV0RoelROQUVFUm5B?oc=5"
+      },
+      {
+        "source": "TheDesk.net",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQWxVcDQ5Ml9fc0E2ZDFHRFJsSWpMaDNPWDVacXpvcWd6cC1hZW5YSWgzNUVRMHBkQVZzWjR5OXd2SkpSMzlZOWg1Y2tnU3RpNS1meVBrRHlUYlZOdGYzZ3EwS3BhbXl3R2JwYlVJMERSOXoxX1NidGNfWGk5YW1VbmlfT1dhWV96UUMyV0JIejMzOU55NkJZdTNoYWhtVFo4R1UtczhwTkI1Zw?oc=5"
       }
     ]
   },
@@ -1247,6 +1251,21 @@
       {
         "source": "BBC",
         "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9WazBfQWdQSG83ZVRWVzdsQ0pfOXFqWGFJbFM2alFtbFJ2cTE0X25fZnNqSC1peFg3dE8zbHppLUl6Zk5hY0E4NEtTSkFMcUN4TktNX19QOUR3WlE?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "SolarEdge",
+    "date": "2026-10-26",
+    "number": 200,
+    "roles": "Unknown",
+    "id": 1797581007534,
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1vWDdrYUNnbzF0Mm9TR2ExN0xNaXVVZDV3M2ZzRUNaektQN05jWnhFYkVia0tqUU15SlFlVk1GZ1R2OG5XRG1fQ3ptMW1YZFE5NjdQRDhLdHZGdDNXZ2ZtNzZZeGFSM00?oc=5",
+    "source": "CTech",
+    "links": [
+      {
+        "source": "CTech",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1vWDdrYUNnbzF0Mm9TR2ExN0xNaXVVZDV3M2ZzRUNaektQN05jWnhFYkVia0tqUU15SlFlVk1GZ1R2OG5XRG1fQ3ptMW1YZFE5NjdQRDhLdHZGdDNXZ2ZtNzZZeGFSM00?oc=5"
       }
     ]
   },
@@ -1330,6 +1349,21 @@
       {
         "source": "Eurasia Business News",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLWtPY3ZrUzRqdGUwbjR1eWxhUlB5RUdibkY5WDNwYmpWa0g0aWgtR09ELVhsNnJKOUE5eEs1SGprY01RdVViQUVvVkZjdXB4eGk0NElLbGRraFp1emNTejQ0TEYzaVFDR3Q0QVpMSUQ3OGVlS1dNVmZlQzBzUkxfTlBnVzRPV2MwQVlocERfaFoyWTRfMF9jZGFkU0tJUkQ0a1hUMnRIQUM?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Cisco",
+    "date": "2026-10-23",
+    "number": 4000,
+    "roles": "Unknown",
+    "id": 1797581119095,
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWE11X08yYzh5U2NMYzQ4SC1LTXdUZEdPdVN0WFpvWHRrdzRNdG00S3RVMHlISWswM1J3SFlmcDRjMTFGZUtjc01scGZxWVZYLVlXUHd4WlB6b3E4Wjl3NVF6U3p1QTlNVl9EeU5TRnFsWWRHM1ZiZkp0MWJWaTVYdVhJQ3dEOTNza215VUhMc3VDM1BJUGdNRU1YUlduQmNR?oc=5",
+    "source": "Startup Fortune",
+    "links": [
+      {
+        "source": "Startup Fortune",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPWE11X08yYzh5U2NMYzQ4SC1LTXdUZEdPdVN0WFpvWHRrdzRNdG00S3RVMHlISWswM1J3SFlmcDRjMTFGZUtjc01scGZxWVZYLVlXUHd4WlB6b3E4Wjl3NVF6U3p1QTlNVl9EeU5TRnFsWWRHM1ZiZkp0MWJWaTVYdVhJQ3dEOTNza215VUhMc3VDM1BJUGdNRU1YUlduQmNR?oc=5"
       }
     ]
   },
