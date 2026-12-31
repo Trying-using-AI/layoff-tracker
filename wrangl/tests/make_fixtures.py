@@ -196,4 +196,27 @@ rr = PdfReader(P('risky-base.pdf')); wr = PdfWriter()
 for pg in rr.pages: wr.add_page(pg)
 wr.add_js("app.alert('hello');"); wr.add_attachment('secret.txt', b'top secret')
 wr.add_metadata({'/Author': 'Jane Doe', '/Creator': 'Word', '/Producer': 'Acme Writer', '/Title': 'Quarterly notes'}); wr.write(P('risky.pdf')); os.remove(P('risky-base.pdf'))
+
+# ---- Edit PDF: text that cannot be removed from the file's own text (falls back to a cover and says so) ----
+# (1) text drawn inside a Form XObject, shared like a page header
+c = _cv.Canvas(P('form-text.pdf'), pagesize=(595, 842))
+c.beginForm('hdr'); c.setFont('Helvetica', 14); c.drawString(72, 760, 'Header text inside a form'); c.endForm(); c.doForm('hdr')
+c.setFont('Helvetica', 12); c.drawString(72, 700, 'Normal body line stays'); c.save()
+# (2) a scan that has been through OCR: the picture shows the words, the real text is invisible (render mode 3)
+from PIL import Image as _Im, ImageDraw as _ID, ImageFont as _IF
+img = _Im.new('RGB', (900, 160), 'white'); dr = _ID.Draw(img)
+try: f = _IF.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 44)
+except Exception: f = _IF.load_default()
+dr.text((20, 40), 'Scanned invoice 12345', fill='black', font=f); img.save(P('_ocr.png'))
+c = _cv.Canvas(P('ocr-like.pdf'), pagesize=(595, 842)); c.drawImage(P('_ocr.png'), 72, 600, width=450, height=80)
+t = c.beginText(72 + 450 * 20 / 900, 600 + 80 * (160 - 40 - 36) / 160); t.setTextRenderMode(3); t.setFont('Helvetica', 22); t.textLine('Scanned invoice 12345'); c.drawText(t); c.save(); os.remove(P('_ocr.png'))
+
+# (3) the same words also live in the title, a bookmark and an embedded page thumbnail (the old text must be reported / dropped, not silently kept)
+c = _cv.Canvas(P('_meta.pdf'), pagesize=(595, 842)); c.setTitle('Business plan 2026'); c.setAuthor('A. Person'); c.setFont('Helvetica', 16); c.drawString(72, 760, 'Confidential Business Overview')
+c.bookmarkPage('p1'); c.addOutlineEntry('Business Overview', 'p1'); c.setFont('Helvetica', 12); c.drawString(72, 720, 'Second line that stays'); c.save()
+from pypdf import PdfReader as _R, PdfWriter as _W
+from pypdf.generic import DecodedStreamObject as _DS, NameObject as _N, NumberObject as _Nu
+_w = _W(clone_from=P('_meta.pdf')); _st = _DS(); _st.set_data(bytes([200]) * 64)
+_st.update({_N('/Width'): _Nu(8), _N('/Height'): _Nu(8), _N('/ColorSpace'): _N('/DeviceGray'), _N('/BitsPerComponent'): _Nu(8)})
+_w.pages[0][_N('/Thumb')] = _w._add_object(_st); _w.write(P('meta-trace.pdf')); os.remove(P('_meta.pdf'))
 print('fixtures ready:', sorted(os.listdir(D)))

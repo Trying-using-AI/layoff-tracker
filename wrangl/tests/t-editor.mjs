@@ -21,10 +21,12 @@ await T('edit: text, shapes, edit existing, save', async () => {
   // highlight
   await page.click('.ed-tool[data-tool=highlight]'); await page.mouse.move(b.x + 72, b.y + 700); await page.mouse.down(); await page.mouse.move(b.x + 300, b.y + 725, { steps: 4 }); await page.mouse.up();
   // edit existing text
-  await page.click('.ed-tool[data-tool=edittext]'); await page.waitForSelector('.etr');
-  const runs = await page.$$('.etr'); console.log('   text runs on first pages:', runs.length);
-  // click the first run (title)
-  await page.locator('.ep').nth(0).locator('.etr').first().click(); await page.waitForTimeout(150);
+  await page.click('.ed-tool[data-tool=edittext]'); await page.waitForSelector('.ep[data-p="0"] .tl > span');
+  const nspans = await page.locator('.ep[data-p="0"] .tl > span').count(); console.log('   selectable text pieces on page 1:', nspans);
+  // click a word of the title (the first piece of text on page 1)
+  const tb = await page.evaluate(() => { const sp = document.querySelector('.ep[data-p="0"] .tl > span'); sp.scrollIntoView({ block: 'center' }); const r = sp.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  await page.waitForTimeout(250); const tb2 = await page.evaluate(() => { const sp = document.querySelector('.ep[data-p="0"] .tl > span'); const r = sp.getBoundingClientRect(); return { x: r.left + 8, y: r.top + r.height / 2 }; });
+  await page.mouse.click(tb2.x, tb2.y); await page.waitForTimeout(450);
   await page.keyboard.press('Control+a'); await page.keyboard.type('EDITED TITLE'); await page.keyboard.press('Escape'); await page.waitForTimeout(200);
   await page.screenshot({ path: OUT + '/editor.png' });
   const nobj = await page.evaluate(() => 0);

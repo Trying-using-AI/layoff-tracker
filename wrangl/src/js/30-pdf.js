@@ -147,7 +147,9 @@ P.text = async function (item, { pages, onProgress } = {}) {
       const st = tc.styles[t.fontName] || {}; const fam = (st.fontFamily || '') + ' ' + (t.fontName || '');
       let name = t.fontName || ''; try { const f = page.commonObjs.has(name) ? page.commonObjs.get(name) : null; if (f && f.name) name = f.name; } catch { }
       const fl = (name + ' ' + fam).toLowerCase();
-      items.push({ str: t.str, x: tr[4], y: vp.height - tr[5], w: t.width, h: t.height || size, size, eol: !!t.hasEOL, font: name,
+      // viewport-space position and angle (handles /Rotate pages and rotated text): used by the editor's text layer
+      const vt = vp.transform, m = [vt[0] * tr[0] + vt[2] * tr[1], vt[1] * tr[0] + vt[3] * tr[1], vt[0] * tr[2] + vt[2] * tr[3], vt[1] * tr[2] + vt[3] * tr[3], vt[0] * tr[4] + vt[2] * tr[5] + vt[4], vt[1] * tr[4] + vt[3] * tr[5] + vt[5]];
+      items.push({ str: t.str, ex: m[4], ey: m[5], ang: Math.atan2(m[1], m[0]), x: tr[4], y: vp.height - tr[5], w: t.width, h: t.height || size, size, eol: !!t.hasEOL, font: name,
         bold: /bold|black|heavy|semibold|demi/.test(fl), italic: /italic|oblique/.test(fl), mono: /mono|courier|consolas|typewriter/.test(fl) || /monospace/.test(fam), serif: /serif|times|georgia|garamond|minion|cambria/.test(fl) && !/sans/.test(fl) });
     }
     out.push({ index: i, w: vp.width, h: vp.height, items });

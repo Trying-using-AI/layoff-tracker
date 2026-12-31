@@ -55,12 +55,12 @@
       this.pagesEl = h('div.ed-pages', { tabindex: '0', onpointerleave: () => { if (this.ghost) this.ghost.style.display = 'none'; } });
       this.root = h('div.ed', { dataset: { tool: this.tool } }, this.toolbar, this.propsEl, this.extra, this.pagesEl);
       this.host.appendChild(this.root);
-      this.keyHandler = (e) => this.onKey(e); document.addEventListener('keydown', this.keyHandler);
+      this.keyHandler = (e) => this.onKey(e); document.addEventListener('keydown', this.keyHandler); this.initText && this.initText();
       this.io = new IntersectionObserver((es) => es.forEach((en) => { const pg = en.target._pg; if (!pg) return; if (en.isIntersecting) this.renderPage(pg); else this.unrenderPage(pg); }), { root: null, rootMargin: '700px 0px' });
       this.vis = new IntersectionObserver((es) => { es.forEach((en) => { en.target._pg.visible = en.intersectionRatio; }); this.updatePageLabel(); }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
       this.syncTools(); this.renderProps();
     }
-    destroy() { this.disarm(); document.removeEventListener('keydown', this.keyHandler); this.io.disconnect(); this.vis.disconnect(); if (this.pdfjs) this.pdfjs.destroy && this.pdfjs.destroy(); this.root.remove(); }
+    destroy() { this.disarm(); this.destroyText && this.destroyText(); document.removeEventListener('keydown', this.keyHandler); this.io.disconnect(); this.vis.disconnect(); if (this.pdfjs) this.pdfjs.destroy && this.pdfjs.destroy(); this.root.remove(); }
 
     // ---------- loading ----------
     async load(item) {
@@ -75,9 +75,9 @@
     }
     addPageEl(i) {
       const [w, hgt] = this.sizes[i];
-      const canvas = h('canvas.ep-cv'), et = h('div.et'), svg = svgEl('svg', { class: 'eo-svg', viewBox: `0 0 ${w} ${hgt}`, preserveAspectRatio: 'none' }), html = h('div.eo-html'), sel = h('div.eo-sel');
-      const el = h('div.ep', { dataset: { p: i }, style: { width: w * this.k + 'px', height: hgt * this.k + 'px' } }, canvas, et, svg, html, sel, h('div.ep-n', String(i + 1)));
-      const pg = { i, w, h: hgt, el, canvas, et, svg, html, sel, rendered: false, visible: 0 };
+      const canvas = h('canvas.ep-cv'), tl = h('div.tl'), et = h('div.et'), svg = svgEl('svg', { class: 'eo-svg', viewBox: `0 0 ${w} ${hgt}`, preserveAspectRatio: 'none' }), html = h('div.eo-html'), sel = h('div.eo-sel');
+      const el = h('div.ep', { dataset: { p: i }, style: { width: w * this.k + 'px', height: hgt * this.k + 'px' } }, canvas, tl, et, svg, html, sel, h('div.ep-n', String(i + 1)));
+      const pg = { i, w, h: hgt, el, canvas, tl, et, svg, html, sel, rendered: false, visible: 0 };
       el._pg = pg; this.pages.push(pg); this.pagesEl.appendChild(el); this.io.observe(el); this.vis.observe(el);
       el.addEventListener('pointerdown', (e) => this.onDown(e, pg)); el.addEventListener('pointermove', (e) => this.onMove(e, pg)); el.addEventListener('pointerup', (e) => this.onUp(e, pg)); el.addEventListener('pointercancel', (e) => this.onUp(e, pg));
       el.addEventListener('dblclick', (e) => this.onDbl(e, pg));
@@ -92,13 +92,13 @@
         await page.render({ canvasContext: ctx, viewport: vp, background: '#ffffff' }).promise;
         pg.rendered = true; pg.scale = scale;
         this.objs.filter((o) => o.page === pg.i).forEach((o) => this.draw(o));
-        if (this.mode === 'edit' || this.mode === 'sign') this.buildRuns(pg, page);
+        if (this.mode === 'edit') this.buildText(pg);
       } catch (e) { console.warn('render failed', e); } finally { pg.rendering = false; }
     }
     unrenderPage(pg) { if (!pg.rendered) return; pg.canvas.width = pg.canvas.height = 1; pg.rendered = false; }
     zoom(f) { this.k = U.clamp(this.k * f, 0.4, 3); this.relayout(); }
     relayout() {
-      this.pages.forEach((pg) => { pg.el.style.width = pg.w * this.k + 'px'; pg.el.style.height = pg.h * this.k + 'px'; pg.rendered = false; pg.canvas.width = pg.canvas.height = 1; pg.et.innerHTML = ''; pg.runsBuilt = false; });
+      this.pages.forEach((pg) => { pg.el.style.width = pg.w * this.k + 'px'; pg.el.style.height = pg.h * this.k + 'px'; pg.rendered = false; pg.canvas.width = pg.canvas.height = 1; pg.et.innerHTML = ''; pg.tl.innerHTML = ''; pg.textBuilt = false; pg.spans = null; pg.gone = null; });
       this.pages.forEach((pg) => { const r = pg.el.getBoundingClientRect(); if (r.bottom > -700 && r.top < innerHeight + 700) this.renderPage(pg); });
       this.objs.forEach((o) => this.draw(o)); this.drawSel(); this.updateZoomLbl();
     }
@@ -113,7 +113,7 @@
       if (t === 'sign' && this.onSign) { this.onSign(); }
       if (t === 'stamp') { this.openStamps(); return; }
       this.tool = t; this.root.dataset.tool = t; this.select(null); this.syncTools(); this.renderProps();
-      if (t === 'edittext') this.pages.forEach((pg) => pg.rendered && !pg.runsBuilt && this.pdfjs.getPage(pg.i + 1).then((p) => this.buildRuns(pg, p)));
+      if (this.mode === 'edit') this.pages.forEach((pg) => pg.rendered && !pg.textBuilt && this.buildText(pg));
     }
     syncTools() { $$('.ed-tool', this.toolbar).forEach((b) => b.classList.toggle('on', b.dataset.tool === this.tool)); this.undoBtn.disabled = this.hpos <= 0; this.redoBtn.disabled = this.hpos >= this.hist.length - 1; }
     async pickImage() {
@@ -227,7 +227,6 @@
     onDown(e, pg) {
       if (e.button && e.button !== 0) return;
       const tgt = e.target;
-      if (tgt.closest && tgt.closest('.etr')) return; // handled by click on text runs
       const editing = tgt.isContentEditable; if (editing) return;
       const [x, y] = this.pt(e, pg);
       const handle = tgt.closest && tgt.closest('[data-h]');
@@ -325,21 +324,22 @@
       hs.forEach((n) => box.appendChild(h('i.hd.hd-' + n, { dataset: { h: n } }))); pg.sel.appendChild(box);
     }
     commit(initial) {
+      this.syncGone && this.syncGone();
       const snap = JSON.stringify(this.objs.map((o) => { const c = Object.assign({}, o); delete c.node; return c; }));
       if (this.hist[this.hpos] === snap) { this.syncTools(); return; }
       this.hist.length = this.hpos + 1; this.hist.push(snap); if (this.hist.length > 100) this.hist.shift(); this.hpos = this.hist.length - 1; this.syncTools(); this.onChange && this.onChange();
     }
     restore(s) {
-      this.pages.forEach((p) => { p.svg.innerHTML = ''; p.html.innerHTML = ''; }); this.objs = JSON.parse(s); this.sel = null; this.objs.forEach((o) => this.draw(o)); this.drawSel(); this.renderProps(); this.syncTools(); this.onChange && this.onChange();
+      this.pages.forEach((p) => { p.svg.innerHTML = ''; p.html.innerHTML = ''; }); this.objs = JSON.parse(s); this.sel = null; this.objs.forEach((o) => this.draw(o)); this.syncGone && this.syncGone(); this.drawSel(); this.renderProps(); this.syncTools(); this.onChange && this.onChange();
     }
     undo() { if (this.hpos > 0) { this.hpos--; this.restore(this.hist[this.hpos]); } }
     redo() { if (this.hpos < this.hist.length - 1) { this.hpos++; this.restore(this.hist[this.hpos]); } }
-    removeObj(id, silent) {
-      const o = this.get(id); if (!o) return; const gone = [o]; if (o.cover) { const c = this.get(o.cover); c && gone.push(c); }
+    removeObj(id, silent, keepCover) {
+      const o = this.get(id); if (!o) return; const gone = [o]; if (o.cover && !keepCover) { const c = this.get(o.cover); c && gone.push(c); }
       gone.forEach((g) => { g.node && g.node.remove(); g.hit && g.hit.remove(); this.objs.splice(this.objs.indexOf(g), 1); });
-      if (this.sel === id) this.sel = null; this.drawSel(); this.renderProps(); if (!silent) this.commit(); else this.syncTools();
+      if (this.sel === id) this.sel = null; this.syncGone && this.syncGone(); this.drawSel(); this.renderProps(); if (!silent) this.commit(); else this.syncTools();
     }
-    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); if (c.sig && W.store.get('sigVary', false)) this.revary(c); }
+    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; delete c.gone; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); if (c.sig && W.store.get('sigVary', false)) this.revary(c); }
 
     // ---------- drawing objects to DOM ----------
     draw(o) {
@@ -376,9 +376,13 @@
         case 'text': {
           const n = o.node && o.node.isConnected ? o.node : h('div.eo-t', { spellcheck: 'false' });
           if (!n._editing && n.textContent !== o.text) n.textContent = o.text;
+          n.style.transformOrigin = '0 0'; n.style.transform = o.sx && o.sx !== 1 ? `scaleX(${o.sx})` : '';
           Object.assign(n.style, { left: o.x * k + 'px', top: o.y * k + 'px', fontSize: o.size * k + 'px', fontFamily: CSSFONT[o.family], fontWeight: o.bold ? '700' : '400', fontStyle: o.italic ? 'italic' : 'normal', textDecoration: o.underline ? 'underline' : 'none', color: o.color, textAlign: o.align, opacity: o.opacity, width: o.w ? o.w * k + 'px' : 'auto', whiteSpace: o.w ? 'pre-wrap' : 'pre', lineHeight: LH });
           n.classList.toggle('boxed', !!o.box); if (o.box) n.style.borderColor = o.color;
-          if (!n._wired) { n._wired = true; n.addEventListener('input', () => { o.text = n.innerText.replace(/\n$/, ''); this.drawSel(); }); n.addEventListener('blur', () => { n._editing = false; n.contentEditable = 'false'; const t = n.innerText.replace(/\n$/, ''); o.text = t; if (!t.trim()) { this.removeObj(o.id); } else this.commit(); }); n.addEventListener('keydown', (e) => { if (e.key === 'Escape') n.blur(); e.stopPropagation(); }); }
+          if (!n._wired) { n._wired = true; n.addEventListener('input', () => { o.text = n.innerText.replace(/\n$/, ''); this.drawSel(); }); n.addEventListener('blur', () => { n._editing = false; n.contentEditable = 'false'; const t = n.innerText.replace(/\n$/, ''); o.text = t; if (!t.trim()) { this.removeObj(o.id, false, !!o.cover); } else this.commit(); });   // an emptied edit means "delete this text": keep its cover so the original does not come back n.addEventListener('keydown', (e) => { if (e.key === 'Escape') n.blur(); e.stopPropagation(); });
+            // text stays plain: no Ctrl+B/I rich formatting, pasted text loses its own fonts
+            n.addEventListener('beforeinput', (e) => { if (/^format/.test(e.inputType)) e.preventDefault(); });
+            n.addEventListener('paste', (e) => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); }); }
           place(n, pg.html); break;
         }
       }
@@ -388,41 +392,7 @@
       const r = document.createRange(); r.selectNodeContents(n); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); this.drawSel();
     }
 
-    // ---------- existing-text editing ----------
-    async buildRuns(pg, page) {
-      if (pg.runsBuilt) return; pg.runsBuilt = true; pg.et.innerHTML = '';
-      let data = this.runs.get(pg.i); if (!data) { data = (await P.text(this.item, { pages: [pg.i] }))[0]; this.runs.set(pg.i, data); }
-      // group fragments into runs per baseline
-      const items = data.items.filter((t) => t.str.trim()).sort((a, b) => (Math.abs(a.y - b.y) < Math.min(a.size, b.size) * 0.4 ? a.x - b.x : a.y - b.y)); const runs = [];
-      for (const t of items) {
-        const L = runs[runs.length - 1];
-        if (L && Math.abs(L.y - t.y) < Math.max(L.size, t.size) * 0.4 && t.x - L.x2 < Math.max(L.size, t.size) * 0.9) { const gap = t.x - L.x2; L.text += (gap > t.size * 0.15 && !/\s$/.test(L.text) && !/^\s/.test(t.str) ? ' ' : '') + t.str; L.x2 = Math.max(L.x2, t.x + t.w); L.size = Math.max(L.size, t.size); L.items.push(t); }
-        else runs.push({ x: t.x, y: t.y, x2: t.x + t.w, size: t.size, text: t.str, items: [t], bold: t.bold, italic: t.italic, mono: t.mono, serif: t.serif });
-      }
-      const k = this.k;
-      runs.forEach((r) => {
-        const used = this.objs.some((o) => o.edits && o.edits === pg.i + ':' + r.x.toFixed(1) + ':' + r.y.toFixed(1)); if (used) return;
-        const top = (r.y - r.size * 0.85) * k, hh = r.size * 1.05 * k;
-        const d = h('div.etr', { title: 'Click to edit this text', style: { left: (r.x - 1) * k + 'px', top: top + 'px', width: (r.x2 - r.x + 2) * k + 'px', height: hh + 'px' }, onclick: (e) => { e.stopPropagation(); this.editRun(pg, r, d); } });
-        pg.et.appendChild(d);
-      });
-    }
-    sampleColors(pg, r) {
-      const cv = pg.canvas; if (!pg.rendered || cv.width < 10) return { bg: '#ffffff', fg: '#000000' };
-      const s = pg.scale, g = cv.getContext('2d'); const x0 = Math.max(0, Math.floor((r.x - 2) * s)), y0 = Math.max(0, Math.floor((r.y - r.size * 0.95) * s)), w = Math.max(2, Math.ceil((r.x2 - r.x + 4) * s)), hh = Math.max(2, Math.ceil(r.size * 1.25 * s));
-      let img; try { img = g.getImageData(x0, y0, Math.min(w, cv.width - x0), Math.min(hh, cv.height - y0)).data; } catch { return { bg: '#ffffff', fg: '#000000' }; }
-      const counts = new Map(); let dark = null, dl = 999;
-      for (let i = 0; i < img.length; i += 4) { const key = ((img[i] >> 4) << 8) | ((img[i + 1] >> 4) << 4) | (img[i + 2] >> 4); counts.set(key, (counts.get(key) || 0) + 1); const l = img[i] * 0.3 + img[i + 1] * 0.59 + img[i + 2] * 0.11; if (l < dl) { dl = l; dark = [img[i], img[i + 1], img[i + 2]]; } }
-      let bestK = 0, bc = -1; counts.forEach((c, kk) => { if (c > bc) { bc = c; bestK = kk; } });
-      const bgc = [((bestK >> 8) & 15) * 17, ((bestK >> 4) & 15) * 17, (bestK & 15) * 17]; const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
-      return { bg: hex(bgc), fg: hex(dark || [0, 0, 0]) };
-    }
-    editRun(pg, r, node) {
-      const col = this.sampleColors(pg, r); const fam = r.mono ? 'Courier' : r.serif ? 'Times' : 'Helvetica';
-      const cover = { id: U.uid(), type: 'whiteout', page: pg.i, x: r.x - 1.5, y: r.y - r.size * 0.92, w: r.x2 - r.x + 3, h: r.size * 1.2, fill: col.bg, locked: true };
-      const o = { id: U.uid(), type: 'text', page: pg.i, x: r.x, y: r.y - baseOff(fam, r.size), w: null, text: r.text, size: Math.round(r.size * 10) / 10, family: fam, bold: r.bold, italic: r.italic, underline: false, color: col.fg, align: 'left', opacity: 1, cover: cover.id, edits: pg.i + ':' + r.x.toFixed(1) + ':' + r.y.toFixed(1) };
-      this.objs.push(cover, o); this.draw(cover); this.draw(o); node.remove(); this.commit(); this.setTool('select'); this.select(o.id); this.editText(o.id);
-    }
+    // existing-text editing (text layer, selection toolbar, surgical edits) lives in 63-editor-text.js
 
     // ---------- properties bar ----------
     renderProps() {
@@ -445,8 +415,8 @@
       else if (t === 'whiteout') items.push(color('Cover colour', 'fill', (tgt && tgt.fill) || S.whiteFill, {}), h('span.muted.small', 'Covers content visually. To remove it for good, use Redact PDF.'));
       else if (t === 'image') items.push(num('Opacity %', 'opacity', Math.round((tgt ? tgt.opacity : 1) * 100), 5, 100, 5));
       else if (t === 'redact') items.push(h('span.muted.small', 'Drag over anything to mark it. Marked areas are blacked out and removed when you apply.'));
-      else if (t === 'select' && !tgt) items.push(h('span.muted.small', 'Click an object to select it · drag to move · double-click text to edit · Delete removes.'));
-      if (this.tool === 'edittext' && !tgt) items.push(h('span.muted.small', 'Click any text on the page to change it.'));
+      else if (t === 'select' && !tgt) items.push(h('span.muted.small', 'Drag across page text to select it, then Copy, Edit, Highlight or Delete · click an object to move it.'));
+      if (this.tool === 'edittext' && !tgt) items.push(h('span.muted.small', 'Click a word to edit it · drag across text to pick a phrase. Only what you pick changes; the rest of the page stays untouched.'));
       if (tgt) items.push(h('span.og-sep'), h('button.btn.sm', { onclick: () => this.duplicate(), html: ic('copy', 14) + '<span>Duplicate</span>' }), h('button.btn.sm.danger-o', { onclick: () => this.removeObj(this.sel), html: ic('trash-2', 14) + '<span>Delete</span>' }));
       items.filter(Boolean).forEach((i) => el.appendChild(i)); el.hidden = !el.children.length;
     }
@@ -457,6 +427,7 @@
       const doc = await P.load(this.item); const { degrees, rgb, BlendMode, pushGraphicsState, popGraphicsState, concatTransformationMatrix } = PDFLib;
       const byPage = new Map(); this.objs.forEach((o) => { (byPage.get(o.page) || byPage.set(o.page, []).get(o.page)).push(o); });
       const pagesIdx = [...byPage.keys()].sort((a, b) => a - b); let done = 0; const imgCache = new Map();
+      const rm = this.txRemoveOriginals ? await this.txRemoveOriginals(doc, byPage) : new Map();   // replaced/deleted text is removed from the page content itself
       for (const pi of pagesIdx) {
         const page = doc.getPage(pi); const info = P.viewInfo(page); const [vw, vh] = [info.w, info.h];
         const inv = invAff(info.m); page.pushOperators(pushGraphicsState(), concatTransformationMatrix(...inv));
@@ -464,7 +435,8 @@
         for (const o of byPage.get(pi)) {
           const op = o.opacity == null ? 1 : o.opacity;
           switch (o.type) {
-            case 'whiteout': page.drawRectangle({ x: o.x, y: Y(o.y, o.h), width: o.w, height: o.h, color: await P.rgb(o.fill || '#ffffff') }); break;
+            case 'whiteout': if (rm.has(o.id)) break;   // the text under it is really gone, so no box is needed
+              page.drawRectangle({ x: o.x, y: Y(o.y, o.h), width: o.w, height: o.h, color: await P.rgb(o.fill || '#ffffff') }); break;
             case 'rect': page.drawRectangle({ x: o.x, y: Y(o.y, o.h), width: o.w, height: o.h, color: o.fill ? await P.rgb(o.fill) : undefined, borderColor: o.stroke ? await P.rgb(o.stroke) : undefined, borderWidth: o.stroke ? o.sw : 0, opacity: op, borderOpacity: op }); break;
             case 'ellipse': page.drawEllipse({ x: o.x + o.w / 2, y: Y(o.y, o.h) + o.h / 2, xScale: o.w / 2, yScale: o.h / 2, color: o.fill ? await P.rgb(o.fill) : undefined, borderColor: o.stroke ? await P.rgb(o.stroke) : undefined, borderWidth: o.stroke ? o.sw : 0, opacity: op, borderOpacity: op }); break;
             case 'highlight': page.drawRectangle({ x: o.x, y: Y(o.y, o.h), width: o.w, height: o.h, color: await P.rgb(o.color), opacity: o.opacity, blendMode: BlendMode.Multiply }); break;
@@ -503,5 +475,5 @@
     }
   }
   const invAff = (m) => { const [a, b, c, d, e, f] = m; const det = a * d - b * c; return [d / det, -b / det, -c / det, a / det, (c * f - d * e) / det, (b * e - a * f) / det]; };
-  W.Editor = Editor; W.EDITOR_TOOLS = TOOLS; W.invAff = invAff;
+  W.Editor = Editor; W.Editor.H = { baseOff, CSSFONT, clone, LH, ASC, DESC }; W.EDITOR_TOOLS = TOOLS; W.invAff = invAff;
 }
