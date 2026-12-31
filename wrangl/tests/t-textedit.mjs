@@ -175,6 +175,8 @@ await T('the old words are also reported where they live elsewhere in the file',
 
 await T('scanned pages explain why nothing can be selected', async () => {
   await open('scan.pdf'); await sleep(800); check('a hint points to OCR', toasts.some((t) => /OCR/.test(t)), toasts.join('|'));
+  const hint = await page.locator('.ed-props').textContent(); check('and the line under the toolbar says the file is a picture, not "drag across text"', /picture/.test(hint) && /OCR/.test(hint) && !/Drag across page text/.test(hint), hint);
+  await page.click('.ed-tool[data-tool="edittext"]'); await sleep(200); check('the Edit text tool says so too', /picture/.test(await page.locator('.ed-props').textContent()));
 });
 
 check('no page errors during the whole run', errors.length === 0, errors.slice(0, 3).join(' || '));

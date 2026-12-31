@@ -64,7 +64,7 @@
 
     // ---------- loading ----------
     async load(item) {
-      this.item = item; this.pdfjs = await P.doc(item); this.pagesEl.innerHTML = ''; this.pages = []; this.objs = []; this.sel = null; this.runs.clear(); this.hist = []; this.hpos = -1;
+      this.item = item; this.picturePages = this.textPages = 0; this.picturePdf = false; this.pdfjs = await P.doc(item); this.pagesEl.innerHTML = ''; this.pages = []; this.objs = []; this.sel = null; this.runs.clear(); this.hist = []; this.hpos = -1;
       const n = this.pdfjs.numPages; const sizes = [];
       for (let i = 0; i < n; i += 25) { const part = await Promise.all(Array.from({ length: Math.min(25, n - i) }, (_, j) => this.pdfjs.getPage(i + j + 1))); part.forEach((p) => { const vp = p.getViewport({ scale: 1 }); sizes.push([vp.width, vp.height]); }); }
       this.sizes = sizes;
@@ -420,8 +420,8 @@
       else if (t === 'whiteout') items.push(color('Cover colour', 'fill', (tgt && tgt.fill) || S.whiteFill, {}), h('span.muted.small', 'Covers content visually. To remove it for good, use Redact PDF.'));
       else if (t === 'image') items.push(num('Opacity %', 'opacity', Math.round((tgt ? tgt.opacity : 1) * 100), 5, 100, 5));
       else if (t === 'redact') items.push(h('span.muted.small', 'Drag over anything to mark it. Marked areas are blacked out and removed when you apply.'));
-      else if (t === 'select' && !tgt) items.push(h('span.muted.small', 'Drag across page text to select it, then Copy, Edit, Highlight or Delete · click an object to move it.'));
-      if (this.tool === 'edittext' && !tgt) items.push(h('span.muted.small', 'Click a word to edit it · drag across text to pick a phrase. Only what you pick changes; the rest of the page stays untouched.'));
+      else if (t === 'select' && !tgt) items.push(h('span.muted.small', this.picturePdf ? 'This file is a picture (a scan or screenshot), so there is no text in it to select. Run “OCR PDF” first and its words become selectable and copyable.' : 'Drag across page text to select it, then Copy, Edit, Highlight or Delete · click an object to move it.'));
+      if (this.tool === 'edittext' && !tgt) items.push(h('span.muted.small', this.picturePdf ? 'This file is a picture (a scan or screenshot), so there is no text in it to select. Run “OCR PDF” first and its words become selectable and copyable.' : 'Click a word to edit it · drag across text to pick a phrase. Only what you pick changes; the rest of the page stays untouched.'));
       if (tgt) items.push(h('span.og-sep'), h('button.btn.sm', { onclick: () => this.duplicate(), html: ic('copy', 14) + '<span>Duplicate</span>' }), h('button.btn.sm.danger-o', { onclick: () => this.removeObj(this.sel), html: ic('trash-2', 14) + '<span>Delete</span>' }));
       items.filter(Boolean).forEach((i) => el.appendChild(i)); el.hidden = !el.children.length;
     }
