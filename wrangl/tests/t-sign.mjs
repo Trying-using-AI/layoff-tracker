@@ -1,0 +1,228 @@
+// Sign PDF: click-to-place on any page, dragging across pages, page-range signing, pen styles, typed finishes, "vary each time"
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { launch, openTool, addFiles, runAndDownload, check, summary, OUT, FIX, sleep } from './lib.mjs';
+const FIXPHOTO = path.join(FIX, 'photo.jpg');
+const { browser, page, errors } = await launch({ width: 1360, height: 900 });
+const ONLY = process.argv[2];
+const T = async (n, f) => { if (ONLY && !n.toLowerCase().includes(ONLY.toLowerCase())) return; console.log('\n# ' + n); try { await f(); } catch (e) { check(n + ' (threw)', false, e.message.split('\n')[0]); } };
+const perPage = () => page.$$eval('.ep', (eps) => eps.map((e) => e.querySelectorAll('.eo-html img.eo-img').length));
+const imgSrcs = () => page.$$eval('.ep .eo-html img.eo-img', (is) => is.map((i) => i.getAttribute('src')));
+const naturalSize = (src) => page.evaluate((s) => new Promise((r) => { const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.src = s; }), src);
+
+/** a signature-ish flourish, drawn at varying speed so the pen has something to react to */
+async function scribble(cv, { dx = 0, dy = 0 } = {}) {
+  const b = await cv.boundingBox();
+  const pts = []; for (let i = 0; i <= 40; i++) pts.push([b.x + 70 + i * 11 + dx, b.y + 105 + dy + Math.sin(i / 2.4) * 42 * Math.cos(i / 17)]);
+  await page.mouse.move(...pts[0]); await page.mouse.down();
+  for (let i = 1; i < pts.length; i++) { await page.mouse.move(...pts[i], { steps: 2 }); if (i % 9 === 0) await sleep(40); }
+  await page.mouse.up();
+  await page.mouse.move(b.x + 120 + dx, b.y + 150 + dy); await page.mouse.down(); await page.mouse.move(b.x + 420 + dx, b.y + 148 + dy, { steps: 6 }); await page.mouse.up();
+}
+const open = async (file = 'report10.pdf') => {
+  await openTool(page, 'sign'); await addFiles(page, file);
+  await page.waitForSelector('.sigp'); await page.waitForSelector('.ep canvas.ep-cv'); await sleep(500);
+};
+const showPanel = async () => { await page.locator('.ed-tool[data-tool="sign"]').click(); await sleep(250); };
+const useIt = async () => { await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint'); await sleep(150); };
+/** click page n (0-based) at fractions of its size, scrolling it into view and keeping the pointer below the sticky toolbar */
+async function clickPage(n, fx = 0.5, fy = 0.5) {
+  const ep = page.locator(`.ep[data-p="${n}"]`); await ep.scrollIntoViewIfNeeded(); await sleep(250);
+  const b = await ep.boundingBox(); const y = Math.max(250, Math.min(b.y + b.height * fy, 860)), x = b.x + b.width * fx;
+  if (y < b.y || y > b.y + b.height) throw new Error(`click point (${x | 0},${y | 0}) is outside page ${n + 1}`);
+  await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.up(); await sleep(450);
+}
+/** use the "Several pages…" row of the hint bar */
+async function placePages(spec, pos) {
+  await page.click('.ed-hint button:has-text("Several pages")');
+  await page.fill('.ed-hint input[aria-label="Pages to sign"]', spec); if (pos) await page.selectOption('.ed-hint select', pos);
+  await page.click('.ed-hint .eh-pg button:has-text("Place")');
+}
+
+await T('the bug: sign panel is at the top, user is reading page 3', async () => {
+  await open();
+  await page.locator('.ep[data-p="2"]').scrollIntoViewIfNeeded(); await sleep(300);
+  const cv = page.locator('.sig-cv'); await cv.scrollIntoViewIfNeeded(); await scribble(cv);
+  await useIt();
+  check('placement is armed (hint shown, panel collapsed)', (await page.locator('.ed-hint').count()) === 1 && (await page.locator('.sig-card').isHidden()));
+  check('nothing is dropped on page 1 any more', (await perPage()).every((n) => n === 0));
+  await clickPage(2);
+  let pp = await perPage(); check('click on page 3 puts it on page 3 only', JSON.stringify(pp) === JSON.stringify([0, 0, 1, 0, 0, 0, 0, 0, 0, 0]), JSON.stringify(pp));
+  check('placing ends the armed state', (await page.locator('.ed-hint').count()) === 0);
+  const o = await page.evaluate(() => { const i = document.querySelector('.ep[data-p="2"] .eo-img').getBoundingClientRect(), p = document.querySelector('.ep[data-p="2"]').getBoundingClientRect(); return { cx: (i.left + i.width / 2 - p.left) / p.width, cy: (i.top + i.height / 2 - p.top) / p.height }; });
+  check('it lands where you clicked (centre of the page)', Math.abs(o.cx - 0.5) < 0.03 && Math.abs(o.cy - 0.5) < 0.03, JSON.stringify(o));
+  await page.screenshot({ path: OUT + '/sign-p3.png' });
+});
+
+await T('every page 1..10 can be signed by clicking', async () => {
+  await showPanel();
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
+  await page.locator('.ed-hint label:has-text("Keep placing") .chk-box').click();
+  for (const n of [0, 1, 3, 9]) await clickPage(n, 0.7, 0.8);
+  const pp = await perPage(); check('pages 1, 2, 3, 4 and 10 signed (keep placing)', JSON.stringify(pp) === JSON.stringify([1, 1, 1, 1, 0, 0, 0, 0, 0, 1]), JSON.stringify(pp));
+  check('still armed while "keep placing" is on', (await page.locator('.ed-hint').count()) === 1);
+  await page.keyboard.press('Escape'); await sleep(150);
+  check('Esc stops placing', (await page.locator('.ed-hint').count()) === 0);
+  await clickPage(5); check('after Esc a click on a page places nothing', (await perPage())[5] === 0);
+});
+
+await T('a placed signature can be dragged onto the next page', async () => {
+  await open();
+  await scribble(page.locator('.sig-cv')); await useIt();
+  // page 4's top edge sits at y≈520, so the bottom of page 3 and the top of page 4 are both on screen
+  await page.locator('.ep[data-p="3"]').scrollIntoViewIfNeeded(); await sleep(200);
+  const top4 = (await page.locator('.ep[data-p="3"]').boundingBox()).y; await page.mouse.wheel(0, top4 - 520); await sleep(500);
+  const p3 = await page.locator('.ep[data-p="2"]').boundingBox(), p4 = await page.locator('.ep[data-p="3"]').boundingBox();
+  await page.mouse.move(p3.x + p3.width * 0.5, 440); await page.mouse.down(); await page.mouse.up(); await sleep(500);
+  let pp = await perPage(); check('placed on page 3 near its bottom', pp[2] === 1 && pp[3] === 0, JSON.stringify(pp));
+  const im = await page.locator('.ep[data-p="2"] .eo-img').boundingBox();
+  const sx = im.x + im.width / 2, sy = im.y + im.height / 2, ty = p4.y + 200;
+  await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.move(sx + 30, (sy + ty) / 2, { steps: 8 }); await page.mouse.move(sx + 60, ty, { steps: 12 }); await page.mouse.up(); await sleep(400);
+  pp = await perPage(); check('dragging onto page 4 moves it to page 4', pp[2] === 0 && pp[3] === 1, JSON.stringify(pp));
+  const inside = await page.evaluate(() => { const i = document.querySelector('.ep[data-p="3"] .eo-img').getBoundingClientRect(), p = document.querySelector('.ep[data-p="3"]').getBoundingClientRect(); return i.top >= p.top - 1 && i.bottom <= p.bottom + 1 && i.left >= p.left - 1; });
+  check('and it sits fully inside page 4', inside);
+  await page.keyboard.press('Control+z'); await sleep(300);
+  pp = await perPage(); check('undo puts it back on page 3', pp[2] === 1 && pp[3] === 0, JSON.stringify(pp));
+});
+
+await T('"Place on these pages" signs a whole range', async () => {
+  await open();
+  await scribble(page.locator('.sig-cv')); await useIt();
+  await placePages('2-4, 9', 'br'); await sleep(700);
+  const pp = await perPage(); check('pages 2,3,4,9 have one signature', JSON.stringify(pp) === JSON.stringify([0, 1, 1, 1, 0, 0, 0, 0, 1, 0]), JSON.stringify(pp));
+  const pos = await page.evaluate(() => { const i = document.querySelector('.ep[data-p="2"] .eo-img').getBoundingClientRect(), p = document.querySelector('.ep[data-p="2"]').getBoundingClientRect(); return { x: (i.right - p.left) / p.width, y: (i.bottom - p.top) / p.height }; });
+  check('bottom-right corner preset', pos.x > 0.8 && pos.x < 0.97 && pos.y > 0.88 && pos.y < 0.98, JSON.stringify(pos));
+  const [o] = await runAndDownload(page, '.ed-save .btn.primary');
+  const list = execFileSync('pdfimages', ['-list', o], { encoding: 'utf8' }).split('\n').slice(2).filter(Boolean).map((l) => l.trim().split(/\s+/)).filter((c) => c[2] === 'image').map((c) => +c[0]);
+  check('exported PDF: images on pages 2,3,4,9 only', JSON.stringify([...new Set(list)]) === JSON.stringify([2, 3, 4, 9]), JSON.stringify(list));
+  execFileSync('pdftoppm', ['-r', '40', '-png', '-f', '3', '-l', '3', o, OUT + '/signed-range']);
+});
+
+await T('bad page ranges are rejected, not silently ignored', async () => {
+  await open(); await scribble(page.locator('.sig-cv')); await useIt();
+  await placePages('40'); await sleep(400);
+  check('nothing placed for page 40', (await perPage()).every((n) => n === 0));
+  check('still armed so the user can fix it', (await page.locator('.ed-hint').count()) === 1);
+});
+
+await T('vary slightly each time', async () => {
+  await open(); await scribble(page.locator('.sig-cv'));
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
+  // off by default: copies are byte-identical
+  await placePages('1-4'); await sleep(700);
+  let s = await imgSrcs(); check('without the tick all copies are identical', s.length === 4 && new Set(s).size === 1, `${s.length} imgs, ${new Set(s).size} distinct`);
+  await page.keyboard.press('Control+z'); await sleep(200);
+  // on
+  await showPanel();
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
+  await page.locator('.ed-hint label:has-text("Vary slightly") .chk-box').click();
+  await placePages('1-4'); await sleep(1500);
+  s = await imgSrcs(); check('with the tick every copy is different', s.length === 4 && new Set(s).size === 4, `${s.length} imgs, ${new Set(s).size} distinct`);
+  const sizes = []; for (const u of s) sizes.push(await naturalSize(u));
+  const ws = sizes.map((z) => z[0]), hs = sizes.map((z) => z[1]), asp = sizes.map((z) => z[0] / z[1]);
+  const spread = (a) => (Math.max(...a) - Math.min(...a)) / (a.reduce((x, y) => x + y) / a.length);
+  console.log('    sizes', JSON.stringify(sizes), 'aspect spread', spread(asp).toFixed(3));
+  check('but only slightly (aspect within ~12 %)', spread(asp) < 0.12 && asp.every((a) => a > 0), spread(asp).toFixed(3));
+  const rect = await page.evaluate(() => [...document.querySelectorAll('.ep .eo-img')].map((i) => Math.round(i.getBoundingClientRect().width)));
+  console.log('    on-page widths (px)', JSON.stringify(rect));
+  // the setting is remembered
+  await page.reload(); await page.waitForSelector('#toolbody'); await sleep(300);
+  check('"vary" is remembered on this device', await page.evaluate(() => { try { return JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => /sigVary/.test(k)))) === true; } catch { return false; } }));
+});
+
+await T('duplicating a varied signature gives it its own look', async () => {
+  await open(); await scribble(page.locator('.sig-cv'));
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
+  if (!(await page.locator('.ed-hint label:has-text("Vary slightly") input').isChecked())) await page.locator('.ed-hint label:has-text("Vary slightly") .chk-box').click();
+  await clickPage(0); await sleep(900);
+  await page.keyboard.press('Control+d'); await sleep(1500);
+  const s = await imgSrcs(); check('two signatures after Ctrl+D', s.length === 2, String(s.length));
+  check('they are not the same pixels', new Set(s).size === 2);
+  await page.evaluate(() => localStorage.clear());
+});
+
+await T('pens: every pen writes ink, and speed/pressure change the line', async () => {
+  await open();
+  const pens = await page.$$eval('.sigp .seg:nth-of-type(1) .seg-b, .sigp-body .seg .seg-b', (bs) => bs.map((b) => b.textContent));
+  console.log('    pen buttons:', pens.join(' | '));
+  const keys = ['ballpoint', 'fountain', 'felt', 'brush', 'pencil'];
+  const stats = {};
+  for (const k of keys) {
+    await page.locator(`.sigp-body .seg-b[data-k="${k}"]`).click(); await page.locator('.sigp-body button:has-text("Clear")').click();
+    await scribble(page.locator('.sig-cv')); await sleep(250);
+    stats[k] = await page.$eval('.sig-cv', (c) => { const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let on = 0, part = 0; for (let i = 3; i < d.length; i += 4) { if (d[i] > 20) on++; if (d[i] > 20 && d[i] < 235) part++; } return { on, part }; });
+    await (await page.locator('.sig-pad').elementHandle()).screenshot({ path: OUT + `/pen-${k}.png` });
+  }
+  console.log('    ink pixels', JSON.stringify(Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, v.on]))));
+  check('each pen leaves ink', keys.every((k) => stats[k].on > 1500), JSON.stringify(stats));
+  check('pens differ from one another (felt > ballpoint, brush > pencil)', stats.felt.on > stats.ballpoint.on * 1.3 && stats.brush.on > stats.pencil.on * 1.5);
+  check('edges are soft/irregular (anti-aliased ink, not a flat stamp)', keys.every((k) => stats[k].part > stats[k].on * 0.04));
+  // slow stroke must come out thicker than a fast one with the same pen
+  await page.locator('.sigp-body .seg-b[data-k="fountain"]').click(); await page.locator('.sigp-body button:has-text("Clear")').click();
+  const b = await page.locator('.sig-cv').boundingBox();
+  await page.mouse.move(b.x + 60, b.y + 60); await page.mouse.down(); for (let i = 1; i <= 24; i++) { await page.mouse.move(b.x + 60 + i * 10, b.y + 60); await sleep(35); } await page.mouse.up();
+  await page.mouse.move(b.x + 60, b.y + 150); await page.mouse.down(); await page.mouse.move(b.x + 300, b.y + 150, { steps: 3 }); await page.mouse.up(); await sleep(250);
+  const th = await page.$eval('.sig-cv', (c, bb) => { const g = c.getContext('2d'), sc = c.width / bb; const col = (x, y0, y1) => { let n = 0; const d = g.getImageData(Math.round(x * sc), Math.round(y0 * sc), 1, Math.round((y1 - y0) * sc)).data; for (let i = 3; i < d.length; i += 4) n += d[i] / 255; return n; }; return { slow: col(190, 40, 80), fast: col(190, 130, 170) }; }, b.width);
+  console.log('    thickness slow vs fast', JSON.stringify(th));
+  check('slow stroke is thicker than fast one', th.slow > th.fast * 1.12 && th.fast > 0, JSON.stringify(th));
+});
+
+await T('typed signatures: finishes + initials', async () => {
+  await open();
+  await page.locator('.sigp .seg-b[data-t="type"]').click(); await sleep(200);
+  await page.fill('.sigp-body input.in', 'Amelia Rose Carter'); await sleep(900);
+  const read = () => page.$eval('canvas.sig-prev', (c) => { const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let on = 0, part = 0; for (let i = 3; i < d.length; i += 4) { if (d[i] > 10) on++; if (d[i] > 10 && d[i] < 245) part++; } return { w: c.width, h: c.height, on, part }; });
+  const res = {};
+  for (const k of ['clean', 'ink', 'ballpoint', 'marker']) {
+    await page.locator(`.sigp-body .seg-b[data-k="${k}"]`).click(); await sleep(600); res[k] = await read();
+    await (await page.locator('.sig-pad.typed').elementHandle()).screenshot({ path: OUT + `/type-${k}.png` });
+  }
+  console.log('    ', JSON.stringify(res));
+  check('all four finishes render', Object.values(res).every((r) => r.on > 2000));
+  check('finishes change the pixels (ink ≠ clean)', res.ink.on !== res.clean.on && res.marker.on !== res.ballpoint.on);
+  const w0 = res.ink.w;
+  await page.locator('.sigp-body label:has-text("Initials only") .chk-box').click(); await sleep(700);
+  const ini = await read(); check('"Initials only" makes it much narrower (ARC)', ini.w < w0 * 0.5 && ini.on > 500, `${ini.w} vs ${w0}`);
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint'); await clickPage(1, 0.4, 0.4);
+  const sz = await page.$eval('.ep[data-p="1"] .eo-img', (i) => i.getBoundingClientRect().width); check('initials are placed (smaller than a full signature)', sz > 20 && sz < 180, String(sz));
+});
+
+await T('saved signatures arm placement too', async () => {
+  await open();
+  const n = await page.locator('.sig-chip').count();
+  check('saved chips exist from the earlier tests', n >= 1, String(n));
+  await page.locator('.sig-chip .sig-use').first().click(); await page.waitForSelector('.ed-hint'); await clickPage(4, 0.3, 0.3);
+  check('click on page 5 places the saved signature there', (await perPage())[4] === 1, JSON.stringify(await perPage()));
+});
+
+await T('export puts each signature on the page it is on', async () => {
+  await open();
+  await scribble(page.locator('.sig-cv')); await useIt(); await clickPage(2, 0.6, 0.7);
+  await showPanel();
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint'); await clickPage(3, 0.2, 0.2);
+  const [o] = await runAndDownload(page, '.ed-save .btn.primary');
+  const rows = execFileSync('pdfimages', ['-list', o], { encoding: 'utf8' }).split('\n').slice(2).filter(Boolean).map((l) => l.trim().split(/\s+/)).filter((c) => c[2] === 'image').map((c) => +c[0]);
+  check('image on page 3 and page 4 only', JSON.stringify([...new Set(rows)]) === JSON.stringify([3, 4]), JSON.stringify(rows));
+});
+
+await T('Edit PDF still inserts images and drags shapes across pages', async () => {
+  await openTool(page, 'edit'); await addFiles(page, 'report10.pdf'); await page.waitForSelector('.ep canvas.ep-cv'); await sleep(600);
+  const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.click('.ed-tool[data-tool="image"]')]);
+  await fc.setFiles(FIXPHOTO); await sleep(900);
+  let pp = await perPage(); check('image tool adds one image on the first page in view', pp.reduce((a, b) => a + b) === 1 && pp[0] === 1, JSON.stringify(pp));
+  await page.keyboard.press('Delete'); await sleep(200);
+  // a rectangle drawn at the bottom of page 1, dragged onto page 2
+  await page.click('.ed-tool[data-tool="rect"]');
+  await page.locator('.ep[data-p="1"]').scrollIntoViewIfNeeded(); const top2 = (await page.locator('.ep[data-p="1"]').boundingBox()).y; await page.mouse.wheel(0, top2 - 560); await sleep(500);
+  const p1 = await page.locator('.ep[data-p="0"]').boundingBox(), p2 = await page.locator('.ep[data-p="1"]').boundingBox();
+  const x = p1.x + 200; await page.mouse.move(x, 400); await page.mouse.down(); await page.mouse.move(x + 120, 470, { steps: 6 }); await page.mouse.up(); await sleep(300);
+  const rects = () => page.$$eval('.ep', (eps) => eps.map((e) => e.querySelectorAll('.eo-svg rect, .eo-svg [data-oid]').length));
+  const r0 = await rects(); check('rectangle drawn on page 1', r0[0] >= 1 && r0[1] === 0, JSON.stringify(r0));
+  await page.mouse.move(x + 60, 435); await page.mouse.down(); await page.mouse.move(x + 60, 600, { steps: 10 }); await page.mouse.move(x + 60, p2.y + 160, { steps: 10 }); await page.mouse.up(); await sleep(300);
+  const r1 = await rects(); check('dragged onto page 2 → it belongs to page 2 now', r1[0] === 0 && r1[1] >= 1, JSON.stringify(r1));
+  const [o] = await runAndDownload(page, '.ed-save .btn.primary'); check('edit still saves', o && execFileSync('python3', ['-I', '-c', 'import sys;from pypdf import PdfReader;print(len(PdfReader(sys.argv[1]).pages))', o], { encoding: 'utf8' }).trim() === '10');
+});
+
+check('no page errors during the whole run', errors.length === 0, errors.slice(0, 3).join(' || '));
+await browser.close();
+process.exit(summary() ? 1 : 0);

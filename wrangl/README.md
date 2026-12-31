@@ -31,6 +31,7 @@ The site is served from `https://<owner>.github.io/<repo>/`.
 |---|---|
 | `W.simpleTool({...})` | Declarative tool: file list → options form → `run(items, opts, ctx)` → results card. Also what the Workflow builder chains. |
 | `W.Editor` | Visual PDF editor used by **Edit**, **Sign**, **Redact** and **Auto-redact**. |
+| `W.pens` | Signature pens (ballpoint, fountain, felt, brush, pencil — width follows speed and stylus pressure), ink finishing for typed signatures, and the "vary slightly each time" re-signing effect (`src/js/62-pens.js`). |
 | `W.htmlToPdf` | Lays HTML out with the browser, then replays it as *vector* PDF (selectable text, links, page breaks). Powers Word/Excel/PowerPoint/EPUB/Markdown/HTML/CSV/resume/invoice/receipt conversions. |
 | `W.pdf.structure` | Reading-order analysis (headings, paragraphs, lists, tables) behind PDF → Word/HTML/Excel/EPUB. |
 | `W.ocr` | Tesseract.js running from an inlined worker blob (no network for English). |

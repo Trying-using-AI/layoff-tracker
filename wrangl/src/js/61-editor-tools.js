@@ -52,9 +52,10 @@
   };
   W.trimCanvas = trim;
   const INKS = [['#111111', 'Black'], ['#1a3a8f', 'Blue'], ['#0b5b2e', 'Green'], ['#b3261e', 'Red']];
+  const initialsOf = (s) => s.split(/[\s.,_-]+/).filter(Boolean).map((w) => Array.from(w)[0].toUpperCase()).join('');
   /** signature maker panel. onUse(dataUrl, canvas) */
   W.sigPanel = function ({ onUse, title = 'Your signature', allowSave = true }) {
-    const st = { tab: 'draw', ink: '#1a3a8f', font: 'caveat', text: '', upload: null, sensitivity: 60, removeBg: true };
+    const st = { tab: 'draw', ink: '#1a3a8f', pen: 'ballpoint', thick: 1, font: 'caveat', text: '', initials: false, finish: 'ink', upload: null, sensitivity: 60, removeBg: true };
     const wrap = h('div.sigp');
     const tabs = h('div.seg'); const body = h('div.sigp-body'); const savedRow = h('div.sig-saved'); const inkRow = h('div.sig-ink');
     ['draw', 'type', 'upload'].forEach((t) => tabs.appendChild(h('button.seg-b' + (t === st.tab ? '.on' : ''), { dataset: { t }, onclick: () => { st.tab = t; $$('.seg-b', tabs).forEach((b) => b.classList.toggle('on', b.dataset.t === t)); renderBody(); } }, { draw: 'Draw', type: 'Type', upload: 'Upload' }[t])));
@@ -67,28 +68,43 @@
       savedRow.appendChild(h('span.lbl', 'Saved on this device'));
       const r = h('div.row.gap.wrap'); s.forEach((x) => r.appendChild(h('div.sig-chip', h('button.sig-use', { title: 'Place this signature', onclick: () => onUse(x.url, null) }, h('img', { src: x.url, alt: 'Saved signature' })), h('button.icon-btn', { title: 'Delete', 'aria-label': 'Delete saved signature', html: ic('x', 12), onclick: () => { W.store.set('sigs', W.store.get('sigs', []).filter((y) => y.id !== x.id)); renderSaved(); } })))); savedRow.appendChild(r);
     }
+    /** a row of one-of-many buttons that stays in sync with st[key] */
+    const choice = (key, options, after) => { const row = h('div.seg'); Object.entries(options).forEach(([k, label]) => row.appendChild(h('button.seg-b' + (k === st[key] ? '.on' : ''), { type: 'button', dataset: { k }, onclick: () => { st[key] = k; $$('.seg-b', row).forEach((b) => b.classList.toggle('on', b.dataset.k === k)); after(); } }, label))); return row; };
     function renderBody(keep) {
       if (st.tab === 'draw') {
         if (keep && body._pad) { redrawPad(); return; }
-        body.innerHTML = ''; const cv = h('canvas.sig-cv'); const dpr = 2; const cw = 640, ch = 200; cv.width = cw * dpr; cv.height = ch * dpr;
-        const g = cv.getContext('2d'); g.scale(dpr, dpr); g.lineCap = 'round'; g.lineJoin = 'round'; let strokes = [], cur = null;
-        const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cw, (e.clientY - r.top) / r.height * ch]; };
-        const redraw = () => { g.clearRect(0, 0, cw, ch); g.strokeStyle = st.ink; g.fillStyle = st.ink; for (const s of strokes) { if (s.length === 1) { g.beginPath(); g.arc(s[0][0], s[0][1], 1.6, 0, 7); g.fill(); continue; } g.lineWidth = 3; g.beginPath(); g.moveTo(s[0][0], s[0][1]); for (let i = 1; i < s.length - 1; i++) { const mx = (s[i][0] + s[i + 1][0]) / 2, my = (s[i][1] + s[i + 1][1]) / 2; g.quadraticCurveTo(s[i][0], s[i][1], mx, my); } const l = s[s.length - 1]; g.lineTo(l[0], l[1]); g.stroke(); } };
-        redrawPad = redraw; body._pad = true;
-        cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); redraw(); e.preventDefault(); });
-        cv.addEventListener('pointermove', (e) => { if (!cur) return; cur.push(pos(e)); redraw(); });
-        const end = () => { cur = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-        body.append(h('div.sig-pad', cv, h('div.sig-line'), h('span.sig-x', '✕')), h('div.row.gap', h('button.btn.sm', { onclick: () => { strokes = []; redraw(); } }, 'Clear'), h('button.btn.sm', { onclick: () => { strokes.pop(); redraw(); } }, 'Undo stroke'), h('span.muted.small', 'Draw with your mouse, finger or stylus.')));
-        getCanvas = () => (strokes.length ? trim(cv, 6 * dpr) : null);
+        body.innerHTML = ''; const cv = h('canvas.sig-cv'); const dpr = 2, cw = 640, ch = 200; cv.width = cw * dpr; cv.height = ch * dpr;
+        const g = cv.getContext('2d'); let strokes = [], cur = null, base = null;
+        const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * cw, y: ((e.clientY - r.top) / r.height) * ch, t: e.timeStamp, p: e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : -1 }; };
+        const opts = (ink) => ({ pen: st.pen, color: st.ink, thick: st.thick, width: cw, height: ch, dpr, ink });
+        const paint = (live) => { g.clearRect(0, 0, cv.width, cv.height); if (base) g.drawImage(base, 0, 0); if (live && cur) g.drawImage(W.pens.render([cur], opts(false)), 0, 0); };
+        const settle = () => { base = strokes.length ? W.pens.render(strokes, opts(true)) : null; paint(false); };
+        redrawPad = settle; body._pad = true;
+        cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); paint(true); e.preventDefault(); });
+        cv.addEventListener('pointermove', (e) => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (evs.length ? evs : [e]).forEach((ev) => cur.push(pos(ev))); paint(true); });
+        const end = () => { if (!cur) return; cur = null; settle(); }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+        const pens = choice('pen', Object.fromEntries(Object.entries(W.pens.PENS).map(([k, p]) => [k, p.label])), settle);
+        const thick = h('input', { type: 'range', min: 0.6, max: 1.9, step: 0.05, value: st.thick, 'aria-label': 'Pen thickness', oninput: () => { st.thick = +thick.value; settle(); } });
+        body.append(h('div.row.gap.wrap', h('span.lbl', 'Pen'), pens, h('label.small.row.gap', 'Thickness', thick)),
+          h('div.sig-pad', cv, h('div.sig-line'), h('span.sig-x', '✕')),
+          h('div.row.gap', h('button.btn.sm', { onclick: () => { strokes = []; settle(); } }, 'Clear'), h('button.btn.sm', { onclick: () => { strokes.pop(); settle(); } }, 'Undo stroke'), h('span.muted.small', 'Draw with your mouse, finger or stylus. Slower strokes come out thicker, like a real pen; a pressure-sensitive stylus is used too.')));
+        getCanvas = () => (strokes.length ? trim(base || W.pens.render(strokes, opts(true)), 6 * dpr) : null);
       } else if (st.tab === 'type') {
         body._pad = false; body.innerHTML = '';
         const inp = h('input.in', { value: st.text, placeholder: 'Type your name', oninput: () => { st.text = inp.value; preview(); }, style: 'max-width:420px' });
+        const ini = h('input', { type: 'checkbox', checked: st.initials, onchange: () => { st.initials = ini.checked; preview(); } });
         const list = h('div.sig-fonts'); const pv = h('canvas.sig-prev');
         W.hwFonts.forEach((f) => list.appendChild(h('button.sig-font' + (f.id === st.font ? '.on' : ''), { dataset: { f: f.id }, title: f.label, onclick: () => { st.font = f.id; $$('.sig-font', list).forEach((b) => b.classList.toggle('on', b.dataset.f === f.id)); preview(); } }, h('span', { style: `font-family:'${f.family}'` }, 'Signature'), h('small', f.label))));
         Promise.all(W.hwFonts.map((f) => W.loadFont(f.id).catch(() => { }))).then(() => { list.classList.add('ready'); preview(); });
-        const preview = async () => { const fam = (W.hwFonts.find((f) => f.id === st.font) || {}).family; await W.loadFont(st.font); const txt = st.text || 'Your Name'; const c = W.canvas(10, 10); const g0 = c.getContext('2d'); const size = 110; g0.font = `${size}px '${fam}'`; const w = Math.ceil(g0.measureText(txt).width) + 60; pv.width = w; pv.height = size * 1.6; const g = pv.getContext('2d'); g.font = `${size}px '${fam}'`; g.fillStyle = st.ink; g.textBaseline = 'alphabetic'; g.fillText(txt, 30, size * 1.1); pv.style.opacity = st.text ? 1 : 0.35; };
+        let tk = 0;
+        const preview = async () => {
+          const my = ++tk, fam = (W.hwFonts.find((f) => f.id === st.font) || {}).family; await W.loadFont(st.font); if (my !== tk) return;
+          const name = st.text.trim() || 'Your Name', txt = st.initials ? initialsOf(name) : name, size = 110, m = W.canvas(10, 10).getContext('2d'); m.font = `${size}px '${fam}'`;
+          const t = W.canvas(Math.ceil(m.measureText(txt).width) + 60, size * 1.6), g = t.getContext('2d'); g.font = `${size}px '${fam}'`; g.fillStyle = st.ink; g.textBaseline = 'alphabetic'; g.fillText(txt, 30, size * 1.1);
+          const out = W.pens.finishText(t, st.finish); pv.width = out.width; pv.height = out.height; pv.getContext('2d').drawImage(out, 0, 0); pv.style.opacity = st.text.trim() ? 1 : 0.35;
+        };
         redrawPad = preview; preview();
-        body.append(inp, list, h('div.sig-pad.typed', pv)); getCanvas = () => (st.text.trim() ? trim(pv, 8) : null);
+        body.append(inp, h('div.row.gap.wrap', h('span.lbl', 'Pen look'), choice('finish', Object.fromEntries(Object.entries(W.pens.FINISH).map(([k, f]) => [k, f.label])), preview), h('label.chk', ini, h('span.chk-box'), h('span.small', 'Initials only'))), list, h('div.sig-pad.typed', pv)); getCanvas = () => (st.text.trim() ? trim(pv, 8) : null);
       } else {
         body._pad = false; body.innerHTML = '';
         const pv = h('canvas.sig-prev'); const info = h('p.muted.small', 'Upload a photo or scan of your signature. A clean white background works best.');
@@ -112,8 +128,8 @@
     render: (root) => editorShell(root, {
       id: 'sign', mode: 'sign', suffix: '-signed', saveLabel: 'Save signed PDF', dzTitle: 'Drop a PDF to sign',
       makePanel(ed) {
-        const panel = W.sigPanel({ onUse: (url) => ed.addImage(url, { sig: true }) });
-        const wrap = h('div.card.pad.sig-card', h('div.row.gap', h('b', 'Add your signature'), h('span.muted.small', 'then drag it into place and resize it'), h('button.btn.sm.ghost', { style: 'margin-left:auto', onclick: () => { wrap.hidden = true; } }, 'Hide')), panel);
+        const panel = W.sigPanel({ onUse: (url) => { ed.armSignature(url, { vary: W.store.get('sigVary', false) }); wrap.hidden = true; } });
+        const wrap = h('div.card.pad.sig-card', h('div.row.gap', h('b', 'Add your signature'), h('span.muted.small', 'then click any page to place it, drag it anywhere (even onto another page) and resize it'), h('button.btn.sm.ghost', { style: 'margin-left:auto', onclick: () => { wrap.hidden = true; } }, 'Hide')), panel);
         ed.extra.appendChild(wrap); ed.onSign = () => { wrap.hidden = false; wrap.scrollIntoView({ block: 'nearest' }); };
         ed.setTool('sign');
       },

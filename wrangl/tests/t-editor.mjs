@@ -38,8 +38,10 @@ await T('sign', async () => {
   await page.waitForSelector('.sig-cv'); await page.waitForTimeout(500);
   const cv = await page.locator('.sig-cv').boundingBox();
   await page.mouse.move(cv.x + 60, cv.y + 120); await page.mouse.down(); for (let i = 0; i < 30; i++) await page.mouse.move(cv.x + 60 + i * 12, cv.y + 100 + Math.sin(i / 3) * 40); await page.mouse.up();
-  await page.click('button:has-text("Use this signature")'); await page.waitForTimeout(500);
-  check('signature placed', (await page.$$('.eo-img')).length === 1);
+  await page.click('button:has-text("Use this signature")'); await page.waitForSelector('.ed-hint'); await page.waitForTimeout(300);
+  await page.locator('.ep[data-p="1"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(200);
+  const pb2 = await page.locator('.ep[data-p="1"]').boundingBox(); await page.mouse.click(pb2.x + pb2.width * 0.5, Math.max(260, Math.min(pb2.y + pb2.height * 0.6, 850))); await page.waitForTimeout(500);
+  check('signature placed on the page that was clicked (page 2)', (await page.$$('.ep[data-p="1"] .eo-img')).length === 1 && (await page.$$('.eo-img')).length === 1);
   await page.screenshot({ path: OUT + '/sign.png' });
   const [o] = await runAndDownload(page, '.ed-save .btn.primary'); check('saved', inspect(o).n === 3);
   execFileSync('pdftoppm', ['-r', '40', '-png', '-f', '1', '-l', '1', o, OUT + '/signed']);

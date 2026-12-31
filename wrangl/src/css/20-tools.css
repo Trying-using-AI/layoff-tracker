@@ -132,3 +132,11 @@ code { font: 12.5px var(--mono); background: var(--surface3); padding: 1px 6px; 
 .wb-pal { display: flex; gap: 6px; align-items: center; }
 /* ===== workflow ===== */
 .wf-steps { display: grid; gap: 10px; } .wf-step { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); } .wf-step.bad { border-color: var(--err); } .wf-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; flex-wrap: wrap; } .wf-opts { padding: 4px 14px 16px 14px; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 14px; } .wf-state { display: inline-flex; }
+
+/* ---- sign: armed click-to-place, ghost preview, pen picker ---- */
+.ed-hint { flex: 1 1 100%; display: grid; gap: 8px;  padding: 8px 10px; margin-top: 4px; border-radius: 9px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); font-size: 13px; }
+.ed-hint .eh-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; } .ed-hint .eh-t { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; } .ed-hint .eh-pg:not([hidden]), .ed-hint .eh-end { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; } .ed-hint .eh-end { margin-left: auto; }
+.ed.armed .ep { cursor: copy; } .ed.armed .ep .eo-html > * { cursor: move; }
+.eo-ghost { position: fixed; z-index: 60; pointer-events: none; opacity: .55; display: none; filter: drop-shadow(0 2px 6px #0004); }
+.sig-card .seg { max-width: 100%; } .sig-card input[type=range] { width: 120px; accent-color: var(--accent); }
+.sig-card .lbl { margin: 0; }

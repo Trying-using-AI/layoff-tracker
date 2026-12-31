@@ -7,8 +7,15 @@ export const HTML = 'file://' + path.join(root, 'dist/wrangl.html');
 export const FIX = path.join(root, 'tests/fixtures');
 export const OUT = path.join(root, 'tests/out');
 fs.mkdirSync(OUT, { recursive: true });
+/** newest Chromium under PLAYWRIGHT_BROWSERS_PATH (the version folder changes between containers) */
+function findChrome() {
+  const base = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers';
+  const dirs = fs.readdirSync(base).filter((d) => /^chromium-\d+$/.test(d)).sort((a, b) => parseInt(b.slice(9)) - parseInt(a.slice(9)));
+  for (const d of dirs) for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome']) { const p = path.join(base, d, sub); if (fs.existsSync(p)) return p; }
+  throw new Error('No Chromium found under ' + base);
+}
 export async function launch({ width = 1360, height = 900, dark = false, extra = {} } = {}) {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(extra.args || [])] });
+  const browser = await chromium.launch({ executablePath: findChrome(), args: ['--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(extra.args || [])] });
   const ctx = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, colorScheme: dark ? 'dark' : 'light', ...extra.ctx });
   const page = await ctx.newPage();
   const errors = [];
