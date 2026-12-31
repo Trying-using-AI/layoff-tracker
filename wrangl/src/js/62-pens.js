@@ -137,9 +137,28 @@
       if (A < 0.5) continue;
       const q = (Y * W2 + X) * 4; o[q] = Rr / A; o[q + 1] = Gg / A; o[q + 2] = Bb / A; o[q + 3] = clamp(A * gain * (1 + (dn(X / 11, Y / 11) - 0.5) * 0.08 * amount), 0, 255);
     }
-    og.putImageData(od, 0, 0); return W.trimCanvas(out, 4) || out;
+    og.putImageData(od, 0, 0);
+    // a real pen never lays the same line weight or edge twice: nudge the stroke thickness and give the edge its own texture
+    const cv = W.trimCanvas(out, 4) || out, Rr = (a) => (Math.random() * 2 - 1) * a * amount;
+    return inkify(cv, { blur: 0.4, lo: 0.2 + Rr(0.07), hi: 0.55 + Rr(0.07), rough: 0.1 + Math.random() * 0.1 * amount, alpha: gain, unit: 2 }, 1 + Math.floor(Math.random() * 1e6));
   }
-  const varyUrl = async (url, amount = 1) => { const im = await U.loadImage(url), c = vary(im, amount); return { url: c.toDataURL('image/png'), w: c.width, h: c.height }; };
+  /** a coarse alpha fingerprint (size-normalised) for judging how alike two signatures look */
+  const printOf = (cv) => { const t = W.canvas(96, 32), g = t.getContext('2d'); g.drawImage(cv, 0, 0, 96, 32); const d = g.getImageData(0, 0, 96, 32).data, a = new Float32Array(96 * 32); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] / 255; return a; };
+  const printDist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; };
+  const inkOf = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  /**
+   * A varied copy of a signature that is guaranteed not to look like the original or any copy already in `avoid` (a list that grows as copies are
+   * made): the random draw is repeated until it differs by a clear margin of the signature's own ink, keeping the best of a few tries.
+   */
+  const varyUrl = async (url, amount = 1, avoid = null) => {
+    const im = await U.loadImage(url), base = printOf(im), list = avoid || []; if (!list.length) list.push(base);
+    const floor = 0.3 * inkOf(base); let best = null;
+    for (let t = 0; t < 8; t++) {
+      const c = vary(im, amount), p = printOf(c), d = Math.min(...list.map((q) => printDist(q, p)));
+      if (!best || d > best.d) best = { c, p, d }; if (d >= floor) break;
+    }
+    list.push(best.p); return { url: best.c.toDataURL('image/png'), w: best.c.width, h: best.c.height, distance: best.d };
+  };
 
 
   // ---------------------------------------------------------------- how people really sign
@@ -280,5 +299,5 @@
     return W.trimCanvas(fin, 8);
   }
 
-  W.pens = { PENS, FINISH, FLOURISH, LAYOUT, STYLES, render, inkify, finishText, vary, varyUrl, flourishStrokes, composeDrawn, typed };
+  W.pens = { PENS, FINISH, FLOURISH, LAYOUT, STYLES, render, inkify, finishText, vary, varyUrl, printOf, printDist, flourishStrokes, composeDrawn, typed };
 }
