@@ -3,7 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const HTML = 'file://' + path.join(root, 'dist/wrangl.html');
+export const HTML = 'file://' + (process.env.WRANGL_HTML ? path.resolve(process.env.WRANGL_HTML) : path.join(root, 'dist/wrangl.html'));   // WRANGL_HTML=other.html runs the suite against another build
 export const FIX = path.join(root, 'tests/fixtures');
 export const OUT = path.join(root, 'tests/out');
 fs.mkdirSync(OUT, { recursive: true });

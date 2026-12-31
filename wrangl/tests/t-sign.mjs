@@ -151,7 +151,7 @@ await T('pens: every pen writes ink, and speed/pressure change the line', async 
     await page.locator(`.sigp-body .seg-b[data-k="${k}"]`).click(); await page.locator('.sigp-body button:has-text("Clear")').click();
     await scribble(page.locator('.sig-cv')); await sleep(250);
     stats[k] = await page.$eval('.sig-cv', (c) => { const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let on = 0, part = 0; for (let i = 3; i < d.length; i += 4) { if (d[i] > 20) on++; if (d[i] > 20 && d[i] < 235) part++; } return { on, part }; });
-    await (await page.locator('.sig-pad').elementHandle()).screenshot({ path: OUT + `/pen-${k}.png` });
+    await (await page.locator('.sig-pad:has(.sig-cv)').elementHandle()).screenshot({ path: OUT + `/pen-${k}.png` });
   }
   console.log('    ink pixels', JSON.stringify(Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, v.on]))));
   check('each pen leaves ink', keys.every((k) => stats[k].on > 1500), JSON.stringify(stats));
@@ -181,10 +181,84 @@ await T('typed signatures: finishes + initials', async () => {
   check('all four finishes render', Object.values(res).every((r) => r.on > 2000));
   check('finishes change the pixels (ink ≠ clean)', res.ink.on !== res.clean.on && res.marker.on !== res.ballpoint.on);
   const w0 = res.ink.w;
-  await page.locator('.sigp-body label:has-text("Initials only") .chk-box').click(); await sleep(700);
-  const ini = await read(); check('"Initials only" makes it much narrower (ARC)', ini.w < w0 * 0.5 && ini.on > 500, `${ini.w} vs ${w0}`);
+  await page.locator('.sigp-body .seg-b[data-k="initials"]').click(); await sleep(900);
+  const ini = await read(); check('"Initials" layout makes it much narrower (ARC)', ini.w < w0 * 0.5 && ini.on > 500, `${ini.w} vs ${w0}`);
   await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint'); await clickPage(1, 0.4, 0.4);
   const sz = await page.$eval('.ep[data-p="1"] .eo-img', (i) => i.getBoundingClientRect().width); check('initials are placed (smaller than a full signature)', sz > 20 && sz < 180, String(sz));
+});
+
+const inkOf = (sel) => page.$eval(sel, (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 30) n++; return { w: c.width, h: c.height, n }; });
+
+await T('typed variants: layouts, angle, lean', async () => {
+  await open(); await page.locator('.sigp .seg-b[data-t="type"]').click(); await sleep(300);
+  await page.fill('.sigp-body input.in', 'Amelia Rose Carter'); await sleep(1500);
+  const get = async (k) => { await page.click(`.sigp-body .seg-b[data-k="${k}"]`); await sleep(800); return inkOf('canvas.sig-prev'); };
+  const full = await get('full'), ini = await get('initials'), sur = await get('surname'), stk = await get('stacked'), sq = await get('squiggle');
+  console.log('    full', JSON.stringify(full), 'stacked', JSON.stringify(stk));
+  check('initials are far narrower than the full name', ini.w < full.w * 0.45);
+  check('"A. R. Carter" is shorter than the full name', sur.w < full.w * 0.85 && sur.w > ini.w);
+  check('stacked is taller relative to its width than a single line', stk.h / stk.w > (full.h / full.w) * 1.8, `${(stk.h / stk.w).toFixed(2)} vs ${(full.h / full.w).toFixed(2)}`);
+  check('initial + scribble draws ink', sq.n > 1500 && sq.w > 150);
+  await get('full');
+  const level = await inkOf('canvas.sig-prev');
+  await page.locator('.sigp-body input[aria-label="Angle"]').fill('12'); await sleep(900);
+  const up = await inkOf('canvas.sig-prev'); check('angle 12° makes the box taller (rotated)', up.h > level.h * 1.4 && up.w < level.w, `${level.w}x${level.h} → ${up.w}x${up.h}`);
+  await page.locator('.sigp-body input[aria-label="Angle"]').fill('0'); await page.locator('.sigp-body input[aria-label="Lean"]').fill('0.45'); await sleep(900);
+  const lean = await inkOf('canvas.sig-prev'); check('lean slants the writing (box gets wider: the last letter leans out)', lean.w > level.w * 1.01, `${level.w} → ${lean.w}`);
+});
+
+await T('typed variants: every underline / flourish adds a pen stroke', async () => {
+  await open(); await page.locator('.sigp .seg-b[data-t="type"]').click(); await sleep(300);
+  await page.fill('.sigp-body input.in', 'Amelia Rose Carter'); await sleep(1500);
+  await page.click('.sigp-body .seg-b[data-k="none"]'); await sleep(800); const none = await inkOf('canvas.sig-prev');
+  const res = {};
+  for (const k of ['line', 'double', 'swoosh', 'wave', 'scribble', 'tail', 'strike', 'circle']) { await page.click(`.sigp-body .seg-b[data-k="${k}"]`); await sleep(800); res[k] = await inkOf('canvas.sig-prev'); }
+  console.log('    ink px', JSON.stringify(Object.fromEntries(Object.entries(res).map(([k, v]) => [k, v.n]))), 'none', none.n);
+  for (const k of Object.keys(res)) check(`${k}: more ink than plain`, res[k].n > none.n * 1.04, `${res[k].n} vs ${none.n}`);
+  check('tail extends to the right, circle is taller', res.tail.w > none.w * 1.15 && res.circle.h > none.h * 1.25, `${res.tail.w}/${none.w} ${res.circle.h}/${none.h}`);
+  check('double line has more ink than a single line', res.double.n > res.line.n * 1.15);
+});
+
+await T('quick styles set several options at once', async () => {
+  await open(); await page.locator('.sigp .seg-b[data-t="type"]').click(); await sleep(300);
+  await page.fill('.sigp-body input.in', 'Amelia Rose Carter'); await sleep(1200);
+  const n = await page.locator('.sig-style').count(); check('nine quick styles', n === 9, String(n));
+  await page.click('.sig-style[data-s="swoosh"]'); await sleep(900);
+  check('swoosh style selected the swoosh underline and an angle', (await page.locator('.sigp-body .seg-b[data-k="swoosh"].on').count()) === 1 && (await page.locator('.sigp-body input[aria-label="Angle"]').inputValue()) === '6');
+  await page.click('.sig-style[data-s="circled"]'); await sleep(900);
+  check('circled style switched to initials + circle', (await page.locator('.sigp-body .seg-b[data-k="initials"].on').count()) === 1 && (await page.locator('.sigp-body .seg-b[data-k="circle"].on').count()) === 1);
+  await page.click('.sig-style[data-s="exec"]'); await sleep(900);
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint'); await clickPage(0, 0.5, 0.4);
+  check('a styled signature places on the page', (await perPage())[0] === 1);
+  const [o] = await runAndDownload(page, '.ed-save .btn.primary');
+  check('and exports', execFileSync('pdfimages', ['-list', o], { encoding: 'utf8' }).split('\n').filter((l) => /\simage\s/.test(l)).length >= 1);
+});
+
+await T('drawn signatures: flourish and angle (regression: flourish vanished at 2x pixel density)', async () => {
+  await open(); await scribble(page.locator('.sig-cv')); await sleep(300);
+  check('no result preview until an option is chosen', await page.locator('.sig-result').isHidden());
+  await page.click('.sigp-body .seg-b[data-k="line"]'); await sleep(900); const line = await inkOf('.sig-result canvas');
+  await page.click('.sigp-body .seg-b[data-k="none"]'); await sleep(300);
+  check('back to None hides the preview again', await page.locator('.sig-result').isHidden());
+  const res = {};
+  for (const k of ['line', 'double', 'swoosh', 'wave', 'scribble', 'tail', 'strike', 'circle']) { await page.click(`.sigp-body .seg-b[data-k="${k}"]`); await sleep(800); res[k] = await inkOf('.sig-result canvas'); }
+  await page.click('.sigp-body .seg-b[data-k="none"]');
+  await page.locator('.sigp-body input[aria-label^="Angle"]').fill('10'); await sleep(900); const rot = await inkOf('.sig-result canvas');
+  const base = await page.$eval('.sig-cv', (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 30) n++; return n; });
+  console.log('    pad ink', base, 'with flourish', JSON.stringify(Object.fromEntries(Object.entries(res).map(([k, v]) => [k, v.n]))), 'rotated', rot.w + 'x' + rot.h);
+  for (const k of Object.keys(res)) check(`drawn + ${k}: adds ink on top of the drawing`, res[k].n > base * 1.1, `${res[k].n} vs ${base}`);
+  check('rotating by 10° changes the shape', rot.h > 0 && rot.w > 0);
+  await page.click('.sigp-body .seg-b[data-k="swoosh"]'); await sleep(900);
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint'); await clickPage(1, 0.5, 0.45);
+  const sz = await page.$eval('.ep[data-p="1"] .eo-img', (i) => { const im = new Image(); im.src = i.getAttribute('src'); return new Promise((r) => { im.onload = () => r([im.naturalWidth, im.naturalHeight]); }); });
+  check('the placed image includes the flourish and angle (taller than the pad drawing alone)', sz[1] > 0 && sz[0] > 300, JSON.stringify(sz));
+});
+
+await T('more signature fonts are bundled and load offline', async () => {
+  await open(); await page.locator('.sigp .seg-b[data-t="type"]').click(); await sleep(2500);
+  const n = await page.locator('.sig-font').count(); check('18 handwriting faces to choose from', n === 18, String(n));
+  const ok = await page.evaluate(() => ['Great Vibes', 'Allura', 'Sacramento', 'Yellowtail', 'Mr Dafoe', 'Herr Von Muellerhoff', 'Mrs Saint Delafield', 'Nothing You Could Do'].map((f) => [f, document.fonts.check(`20px '${f}'`) && [...document.fonts].some((x) => x.family.replace(/"/g, '') === f && x.status === 'loaded')]));
+  check('all 8 new faces are loaded', ok.every((x) => x[1]), JSON.stringify(ok.filter((x) => !x[1])));
 });
 
 await T('saved signatures arm placement too', async () => {

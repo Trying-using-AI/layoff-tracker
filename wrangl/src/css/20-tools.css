@@ -140,3 +140,7 @@ code { font: 12.5px var(--mono); background: var(--surface3); padding: 1px 6px; 
 .eo-ghost { position: fixed; z-index: 60; pointer-events: none; opacity: .55; display: none; filter: drop-shadow(0 2px 6px #0004); }
 .sig-card .seg { max-width: 100%; } .sig-card input[type=range] { width: 120px; accent-color: var(--accent); }
 .sig-card .lbl { margin: 0; }
+.sig-opt { display: grid; gap: 4px; } .sig-opt > .lbl { margin: 0; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.sl { display: inline-flex; align-items: center; gap: 8px; } .sl .sl-v { font: 600 12px var(--mono); color: var(--muted); min-width: 64px; }
+.sig-styles { display: flex; flex-wrap: wrap; gap: 6px; } .sig-style { border: 1.5px solid var(--line2); background: var(--surface); border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text); } .sig-style:hover { border-color: var(--accent); color: var(--accent); }
+.sig-result { border-style: solid; } .sig-result .sig-prev { max-height: 100px; }
