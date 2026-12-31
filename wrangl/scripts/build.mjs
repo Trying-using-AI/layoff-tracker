@@ -29,7 +29,9 @@ const LIBS = {
   tessdata: { file: nm('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'), raw: true },
 };
 // handwriting fonts (latin subset, woff2) — lazily registered in the page
-for (const f of ['caveat', 'kalam', 'homemade-apple', 'reenie-beanie', 'shadows-into-light', 'patrick-hand', 'indie-flower', 'dancing-script', 'la-belle-aurore', 'covered-by-your-grace']) {
+for (const f of ['caveat', 'kalam', 'homemade-apple', 'reenie-beanie', 'shadows-into-light', 'patrick-hand', 'indie-flower', 'dancing-script', 'la-belle-aurore', 'covered-by-your-grace',
+  // signature-style faces for the Sign tool
+  'great-vibes', 'allura', 'sacramento', 'yellowtail', 'mr-dafoe', 'herr-von-muellerhoff', 'mrs-saint-delafield', 'nothing-you-could-do']) {
   LIBS['hw-' + f] = { file: nm(`@fontsource/${f}/files/${f}-latin-400-normal.woff2`), raw: true };
 }
 // optional extras (added if present)

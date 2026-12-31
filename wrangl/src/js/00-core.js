@@ -169,9 +169,16 @@ W.hwFonts = [
   { id: 'indie-flower', family: 'Indie Flower', label: 'Rounded' }, { id: 'dancing-script', family: 'Dancing Script', label: 'Formal script' }, { id: 'la-belle-aurore', family: 'La Belle Aurore', label: 'Fountain pen' },
   { id: 'covered-by-your-grace', family: 'Covered By Your Grace', label: 'Playful' },
 ];
+/** faces for the Sign tool: the handwriting set plus a few that look like real signatures */
+W.sigFonts = [
+  ...W.hwFonts,
+  { id: 'great-vibes', family: 'Great Vibes', label: 'Elegant script' }, { id: 'allura', family: 'Allura', label: 'Formal copperplate' }, { id: 'sacramento', family: 'Sacramento', label: 'Thin signature' },
+  { id: 'yellowtail', family: 'Yellowtail', label: 'Retro brush' }, { id: 'mr-dafoe', family: 'Mr Dafoe', label: 'Bold brush' }, { id: 'herr-von-muellerhoff', family: 'Herr Von Muellerhoff', label: 'Classic flourish' },
+  { id: 'mrs-saint-delafield', family: 'Mrs Saint Delafield', label: 'Executive' }, { id: 'nothing-you-could-do', family: 'Nothing You Could Do', label: 'Pen scrawl' },
+];
 const _fonts = {};
 W.loadFont = (id) => (_fonts[id] ||= (async () => {
-  const f = W.hwFonts.find((x) => x.id === id); if (!f) throw new Error('Unknown font ' + id);
+  const f = W.sigFonts.find((x) => x.id === id); if (!f) throw new Error('Unknown font ' + id);
   const bytes = await unpackLib('hw-' + id);
   const ff = new FontFace(f.family, bytes.buffer); await ff.load(); document.fonts.add(ff); return f.family;
 })());

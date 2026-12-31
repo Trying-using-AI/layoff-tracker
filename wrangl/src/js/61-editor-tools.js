@@ -54,43 +54,81 @@
   const INKS = [['#111111', 'Black'], ['#1a3a8f', 'Blue'], ['#0b5b2e', 'Green'], ['#b3261e', 'Red']];
   /** signature maker panel. onUse(dataUrl, canvas) */
   W.sigPanel = function ({ onUse, title = 'Your signature', allowSave = true }) {
-    const st = { tab: 'draw', ink: '#1a3a8f', font: 'caveat', text: '', upload: null, sensitivity: 60, removeBg: true };
+    const P = W.pens;
+    const st = { tab: 'draw', ink: '#1a3a8f', pen: 'ballpoint', thick: 1, dFl: 'none', dRise: 0, font: 'caveat', text: '', layout: 'full', finish: 'ink', fl: 'none', rise: 0, lean: 0, upload: null, sensitivity: 60, removeBg: true };
     const wrap = h('div.sigp');
     const tabs = h('div.seg'); const body = h('div.sigp-body'); const savedRow = h('div.sig-saved'); const inkRow = h('div.sig-ink');
     ['draw', 'type', 'upload'].forEach((t) => tabs.appendChild(h('button.seg-b' + (t === st.tab ? '.on' : ''), { dataset: { t }, onclick: () => { st.tab = t; $$('.seg-b', tabs).forEach((b) => b.classList.toggle('on', b.dataset.t === t)); renderBody(); } }, { draw: 'Draw', type: 'Type', upload: 'Upload' }[t])));
     const saveChk = h('input', { type: 'checkbox', checked: true });
-    let getCanvas = () => null;
-    const use = h('button.btn.primary', { html: ic('check', 16) + '<span>Use this signature</span>', onclick: () => { const c = getCanvas(); if (!c) { W.toast('Add a signature first.', 'info'); return; } const url = c.toDataURL('image/png'); if (allowSave && saveChk.checked) { const s = W.store.get('sigs', []); s.unshift({ id: U.uid(), url, w: c.width, h: c.height }); W.store.set('sigs', s.slice(0, 8)); renderSaved(); } onUse(url, c); } });
-    INKS.forEach(([c, l]) => inkRow.appendChild(h('button.swatch' + (c === st.ink ? '.on' : ''), { style: `background:${c}`, title: l, 'aria-label': l + ' ink', onclick: () => { st.ink = c; $$('.swatch', inkRow).forEach((b) => b.classList.toggle('on', b === inkRow.children[INKS.findIndex((x) => x[0] === c)])); renderBody(true); } })));
+    let getCanvas = () => null, redraw = () => { };
+    const use = h('button.btn.primary', { html: ic('check', 16) + '<span>Use this signature</span>', onclick: async () => { const c = await getCanvas(); if (!c) { W.toast('Add a signature first.', 'info'); return; } const url = c.toDataURL('image/png'); if (allowSave && saveChk.checked) { const s = W.store.get('sigs', []); s.unshift({ id: U.uid(), url, w: c.width, h: c.height }); W.store.set('sigs', s.slice(0, 8)); renderSaved(); } onUse(url, c); } });
+    INKS.forEach(([c, l]) => inkRow.appendChild(h('button.swatch' + (c === st.ink ? '.on' : ''), { style: `background:${c}`, title: l, 'aria-label': l + ' ink', onclick: () => { st.ink = c; $$('.swatch', inkRow).forEach((b) => b.classList.toggle('on', b === inkRow.children[INKS.findIndex((x) => x[0] === c)])); if (body._live) redraw(); } })));
     function renderSaved() {
       const s = W.store.get('sigs', []); savedRow.innerHTML = ''; if (!s.length) return;
       savedRow.appendChild(h('span.lbl', 'Saved on this device'));
       const r = h('div.row.gap.wrap'); s.forEach((x) => r.appendChild(h('div.sig-chip', h('button.sig-use', { title: 'Place this signature', onclick: () => onUse(x.url, null) }, h('img', { src: x.url, alt: 'Saved signature' })), h('button.icon-btn', { title: 'Delete', 'aria-label': 'Delete saved signature', html: ic('x', 12), onclick: () => { W.store.set('sigs', W.store.get('sigs', []).filter((y) => y.id !== x.id)); renderSaved(); } })))); savedRow.appendChild(r);
     }
+    /** controls that stay in sync with st[...] (so a quick style can set several at once) */
+    const syncers = [], syncAll = () => syncers.forEach((f) => f());
+    const choice = (key, options, after, cls = '') => {
+      const row = h('div.seg' + cls); Object.entries(options).forEach(([k, label]) => row.appendChild(h('button.seg-b', { type: 'button', dataset: { k }, onclick: () => { st[key] = k; syncAll(); after(); } }, label)));
+      const sync = () => $$('.seg-b', row).forEach((b) => b.classList.toggle('on', b.dataset.k === st[key])); syncers.push(sync); sync(); return row;
+    };
+    const slider = (label, key, min, max, step, fmt, after) => {
+      const val = h('span.sl-v', fmt(st[key])), inp = h('input', { type: 'range', min, max, step, value: st[key], 'aria-label': label, oninput: () => { st[key] = +inp.value; val.textContent = fmt(st[key]); after(); } });
+      syncers.push(() => { inp.value = st[key]; val.textContent = fmt(st[key]); }); return h('label.sl', h('span.small', label), inp, val);
+    };
+    const deg = (v) => (v > 0 ? '+' : '') + v + '°', lean = (v) => (v > 0 ? 'right ' : v < 0 ? 'left ' : '') + Math.abs(Math.round(v * 100)) + '%';
+    const field = (label, ...kids) => h('div.sig-opt', h('span.lbl', label), ...kids);
+
     function renderBody(keep) {
+      if (keep && body._live) { redraw(); return; }
+      syncers.length = 0; body.innerHTML = ''; body._live = false;
       if (st.tab === 'draw') {
-        if (keep && body._pad) { redrawPad(); return; }
-        body.innerHTML = ''; const cv = h('canvas.sig-cv'); const dpr = 2; const cw = 640, ch = 200; cv.width = cw * dpr; cv.height = ch * dpr;
-        const g = cv.getContext('2d'); g.scale(dpr, dpr); g.lineCap = 'round'; g.lineJoin = 'round'; let strokes = [], cur = null;
-        const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cw, (e.clientY - r.top) / r.height * ch]; };
-        const redraw = () => { g.clearRect(0, 0, cw, ch); g.strokeStyle = st.ink; g.fillStyle = st.ink; for (const s of strokes) { if (s.length === 1) { g.beginPath(); g.arc(s[0][0], s[0][1], 1.6, 0, 7); g.fill(); continue; } g.lineWidth = 3; g.beginPath(); g.moveTo(s[0][0], s[0][1]); for (let i = 1; i < s.length - 1; i++) { const mx = (s[i][0] + s[i + 1][0]) / 2, my = (s[i][1] + s[i + 1][1]) / 2; g.quadraticCurveTo(s[i][0], s[i][1], mx, my); } const l = s[s.length - 1]; g.lineTo(l[0], l[1]); g.stroke(); } };
-        redrawPad = redraw; body._pad = true;
-        cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); redraw(); e.preventDefault(); });
-        cv.addEventListener('pointermove', (e) => { if (!cur) return; cur.push(pos(e)); redraw(); });
-        const end = () => { cur = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-        body.append(h('div.sig-pad', cv, h('div.sig-line'), h('span.sig-x', '✕')), h('div.row.gap', h('button.btn.sm', { onclick: () => { strokes = []; redraw(); } }, 'Clear'), h('button.btn.sm', { onclick: () => { strokes.pop(); redraw(); } }, 'Undo stroke'), h('span.muted.small', 'Draw with your mouse, finger or stylus.')));
-        getCanvas = () => (strokes.length ? trim(cv, 6 * dpr) : null);
+        const cv = h('canvas.sig-cv'); const dpr = 2, cw = 640, ch = 200; cv.width = cw * dpr; cv.height = ch * dpr;
+        const g = cv.getContext('2d'); let strokes = [], cur = null, base = null;
+        const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * cw, y: ((e.clientY - r.top) / r.height) * ch, t: e.timeStamp, p: e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : -1 }; };
+        const opts = (ink) => ({ pen: st.pen, color: st.ink, thick: st.thick, width: cw, height: ch, dpr, ink });
+        const paint = (live) => { g.clearRect(0, 0, cv.width, cv.height); if (base) g.drawImage(base, 0, 0); if (live && cur) g.drawImage(P.render([cur], opts(false)), 0, 0); };
+        const prev = h('canvas.sig-prev'), prevBox = h('div.sig-pad.typed.sig-result', { hidden: true }, prev);
+        const fancy = () => st.dFl !== 'none' || st.dRise !== 0;
+        const result = () => { if (!strokes.length) return null; if (!fancy()) return trim(base || P.render(strokes, opts(true)), 6 * dpr); return trim(P.composeDrawn(strokes, { pen: st.pen, color: st.ink, thick: st.thick, flourish: st.dFl, rise: st.dRise, dpr }), 6 * dpr); };
+        const showResult = () => { const c = strokes.length && fancy() ? result() : null; prevBox.hidden = !c; if (c) { prev.width = c.width; prev.height = c.height; prev.getContext('2d').drawImage(c, 0, 0); } };
+        const settle = () => { base = strokes.length ? P.render(strokes, opts(true)) : null; paint(false); showResult(); };
+        redraw = settle; body._live = true;
+        cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); paint(true); e.preventDefault(); });
+        cv.addEventListener('pointermove', (e) => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (evs.length ? evs : [e]).forEach((ev) => cur.push(pos(ev))); paint(true); });
+        const end = () => { if (!cur) return; cur = null; settle(); }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+        const pens = choice('pen', Object.fromEntries(Object.entries(P.PENS).map(([k, p]) => [k, p.label])), settle);
+        const thick = h('input', { type: 'range', min: 0.6, max: 1.9, step: 0.05, value: st.thick, 'aria-label': 'Pen thickness', oninput: () => { st.thick = +thick.value; settle(); } });
+        body.append(h('div.row.gap.wrap', h('span.lbl', 'Pen'), pens, h('label.small.row.gap', 'Thickness', thick)),
+          h('div.sig-pad', cv, h('div.sig-line'), h('span.sig-x', '✕')),
+          h('div.row.gap', h('button.btn.sm', { onclick: () => { strokes = []; settle(); } }, 'Clear'), h('button.btn.sm', { onclick: () => { strokes.pop(); settle(); } }, 'Undo stroke'), h('span.muted.small', 'Draw with your mouse, finger or stylus. Slower strokes come out thicker, like a real pen; a pressure-sensitive stylus is used too.')),
+          field('Add under / around it', choice('dFl', P.FLOURISH, settle)), h('div.row.gap.wrap', slider('Angle (people sign uphill)', 'dRise', -10, 25, 1, deg, settle)), prevBox);
+        getCanvas = () => result();
       } else if (st.tab === 'type') {
-        body._pad = false; body.innerHTML = '';
         const inp = h('input.in', { value: st.text, placeholder: 'Type your name', oninput: () => { st.text = inp.value; preview(); }, style: 'max-width:420px' });
-        const list = h('div.sig-fonts'); const pv = h('canvas.sig-prev');
-        W.hwFonts.forEach((f) => list.appendChild(h('button.sig-font' + (f.id === st.font ? '.on' : ''), { dataset: { f: f.id }, title: f.label, onclick: () => { st.font = f.id; $$('.sig-font', list).forEach((b) => b.classList.toggle('on', b.dataset.f === f.id)); preview(); } }, h('span', { style: `font-family:'${f.family}'` }, 'Signature'), h('small', f.label))));
-        Promise.all(W.hwFonts.map((f) => W.loadFont(f.id).catch(() => { }))).then(() => { list.classList.add('ready'); preview(); });
-        const preview = async () => { const fam = (W.hwFonts.find((f) => f.id === st.font) || {}).family; await W.loadFont(st.font); const txt = st.text || 'Your Name'; const c = W.canvas(10, 10); const g0 = c.getContext('2d'); const size = 110; g0.font = `${size}px '${fam}'`; const w = Math.ceil(g0.measureText(txt).width) + 60; pv.width = w; pv.height = size * 1.6; const g = pv.getContext('2d'); g.font = `${size}px '${fam}'`; g.fillStyle = st.ink; g.textBaseline = 'alphabetic'; g.fillText(txt, 30, size * 1.1); pv.style.opacity = st.text ? 1 : 0.35; };
-        redrawPad = preview; preview();
-        body.append(inp, list, h('div.sig-pad.typed', pv)); getCanvas = () => (st.text.trim() ? trim(pv, 8) : null);
+        const list = h('div.sig-fonts'); const pv = h('canvas.sig-prev'); let last = null, tk = 0, pending = Promise.resolve();
+        W.sigFonts.forEach((f) => list.appendChild(h('button.sig-font', { dataset: { f: f.id }, title: f.label, onclick: () => { st.font = f.id; syncAll(); preview(); } }, h('span', { style: `font-family:'${f.family}'` }, 'Signature'), h('small', f.label))));
+        syncers.push(() => $$('.sig-font', list).forEach((b) => b.classList.toggle('on', b.dataset.f === st.font)));
+        Promise.all(W.sigFonts.map((f) => W.loadFont(f.id).catch(() => { }))).then(() => { list.classList.add('ready'); preview(); });
+        const preview = () => {
+          const my = ++tk;
+          pending = (async () => {
+            const fam = (W.sigFonts.find((f) => f.id === st.font) || {}).family; await W.loadFont(st.font); if (my !== tk) return;
+            const c = await P.typed({ text: st.text, family: fam, color: st.ink, finish: st.finish, layout: st.layout, rise: st.rise, lean: st.lean, flourish: st.fl }); if (my !== tk || !c) return;
+            last = c; pv.width = c.width; pv.height = c.height; pv.getContext('2d').drawImage(c, 0, 0); pv.style.opacity = st.text.trim() ? 1 : 0.35;
+          })(); return pending;
+        };
+        redraw = preview; body._live = true;
+        const styles = h('div.sig-styles', ...P.STYLES.map((q) => h('button.sig-style', { type: 'button', dataset: { s: q.id }, onclick: () => { Object.assign(st, { layout: q.layout, rise: q.rise, fl: q.fl, lean: q.lean }); syncAll(); preview(); } }, q.label)));
+        body.append(inp, h('div.sig-pad.typed', pv), field('Quick styles', styles),
+          field('Write it as', choice('layout', P.LAYOUT, preview)), field('Underline / flourish', choice('fl', P.FLOURISH, preview)),
+          h('div.row.gap.wrap', slider('Angle', 'rise', -10, 25, 1, deg, preview), slider('Lean', 'lean', -0.3, 0.5, 0.05, lean, preview)),
+          field('Pen look', choice('finish', Object.fromEntries(Object.entries(P.FINISH).map(([k, f]) => [k, f.label])), preview)),
+          field('Handwriting', list));
+        preview(); getCanvas = async () => { await pending; return st.text.trim() ? last : null; };
       } else {
-        body._pad = false; body.innerHTML = '';
         const pv = h('canvas.sig-prev'); const info = h('p.muted.small', 'Upload a photo or scan of your signature. A clean white background works best.');
         const sens = h('input', { type: 'range', min: 5, max: 100, value: st.sensitivity, oninput: () => { st.sensitivity = +sens.value; render(); } });
         const rb = h('input', { type: 'checkbox', checked: st.removeBg, onchange: () => { st.removeBg = rb.checked; render(); } });
@@ -100,7 +138,6 @@
         getCanvas = () => (st.upload ? trim(pv, 6) : null);
       }
     }
-    let redrawPad = () => { };
     wrap.append(h('div.row.gap.wrap', h('b', title), tabs, inkRow), body, h('div.row.gap.wrap', use, allowSave ? h('label.chk', saveChk, h('span.chk-box'), h('span.small', 'Remember on this device')) : null), savedRow);
     renderBody(); renderSaved();
     return wrap;
@@ -112,8 +149,8 @@
     render: (root) => editorShell(root, {
       id: 'sign', mode: 'sign', suffix: '-signed', saveLabel: 'Save signed PDF', dzTitle: 'Drop a PDF to sign',
       makePanel(ed) {
-        const panel = W.sigPanel({ onUse: (url) => ed.addImage(url, { sig: true }) });
-        const wrap = h('div.card.pad.sig-card', h('div.row.gap', h('b', 'Add your signature'), h('span.muted.small', 'then drag it into place and resize it'), h('button.btn.sm.ghost', { style: 'margin-left:auto', onclick: () => { wrap.hidden = true; } }, 'Hide')), panel);
+        const panel = W.sigPanel({ onUse: (url) => { ed.armSignature(url, { vary: W.store.get('sigVary', false) }); wrap.hidden = true; } });
+        const wrap = h('div.card.pad.sig-card', h('div.row.gap', h('b', 'Add your signature'), h('span.muted.small', 'then click any page to place it, drag it anywhere (even onto another page) and resize it'), h('button.btn.sm.ghost', { style: 'margin-left:auto', onclick: () => { wrap.hidden = true; } }, 'Hide')), panel);
         ed.extra.appendChild(wrap); ed.onSign = () => { wrap.hidden = false; wrap.scrollIntoView({ block: 'nearest' }); };
         ed.setTool('sign');
       },

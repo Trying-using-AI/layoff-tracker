@@ -174,5 +174,26 @@ wr = PdfWriter()
 for pg in r.pages: wr.add_page(pg)
 wr.encrypt('', 'owner456', use_128bit=True, permissions_flag=0x0004); wr.write(P('restricted.pdf'))
 # damaged pdf
-data = open(P('a.pdf'), 'rb').read(); open(P('broken.pdf'), 'wb').write(data[:len(data)//2] + b'\n%%EOF')
+# truncated mid-file (report10 is big enough that the first pages survive the cut, which is what 'Repair' should recover)
+data = open(P('report10.pdf'), 'rb').read(); open(P('broken.pdf'), 'wb').write(data[:len(data) * 6 // 10] + b'\n%%EOF')
+
+# ---- personal-data and risky-content fixtures (Auto-redact, Privacy scanner) ----
+def verhoeff_ok(num):
+    d = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]]
+    pm = [[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]]
+    c = 0
+    for i, ch in enumerate(reversed(num)): c = d[c][pm[i % 8][int(ch)]]
+    return c == 0
+aad = next(f'{n}' for n in range(234567890120, 234567890220) if verhoeff_ok(str(n)))
+aad = f'{aad[:4]} {aad[4:8]} {aad[8:]}'
+from reportlab.pdfgen import canvas as _cv
+c = _cv.Canvas(P('pii.pdf'), pagesize=(595, 842)); c.setFont('Helvetica', 13); y = 780
+for line in ['Customer record', 'Name: Priya Sharma', 'Email: priya.sharma@example.com', 'Phone: +91 98765 43210', f'Aadhaar: {aad}', 'PAN: ABCDE1234F', 'Card: 4111 1111 1111 1111', 'SSN: 123-45-6789', 'Nothing sensitive in this line.']:
+    c.drawString(60, y, line); y -= 26
+c.save()
+c = _cv.Canvas(P('risky-base.pdf'), pagesize=(595, 842)); c.setFont('Helvetica', 13); c.drawString(60, 780, 'Quarterly notes'); c.drawString(60, 754, 'Contact: jane.doe@example.com'); c.save()
+rr = PdfReader(P('risky-base.pdf')); wr = PdfWriter()
+for pg in rr.pages: wr.add_page(pg)
+wr.add_js("app.alert('hello');"); wr.add_attachment('secret.txt', b'top secret')
+wr.add_metadata({'/Author': 'Jane Doe', '/Creator': 'Word', '/Producer': 'Acme Writer', '/Title': 'Quarterly notes'}); wr.write(P('risky.pdf')); os.remove(P('risky-base.pdf'))
 print('fixtures ready:', sorted(os.listdir(D)))

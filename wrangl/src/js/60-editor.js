@@ -52,7 +52,7 @@
         this.pageLbl = h('span.ed-page', ''));
       this.propsEl = h('div.ed-props');
       this.extra = h('div.ed-extra');
-      this.pagesEl = h('div.ed-pages', { tabindex: '0' });
+      this.pagesEl = h('div.ed-pages', { tabindex: '0', onpointerleave: () => { if (this.ghost) this.ghost.style.display = 'none'; } });
       this.root = h('div.ed', { dataset: { tool: this.tool } }, this.toolbar, this.propsEl, this.extra, this.pagesEl);
       this.host.appendChild(this.root);
       this.keyHandler = (e) => this.onKey(e); document.addEventListener('keydown', this.keyHandler);
@@ -60,7 +60,7 @@
       this.vis = new IntersectionObserver((es) => { es.forEach((en) => { en.target._pg.visible = en.intersectionRatio; }); this.updatePageLabel(); }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
       this.syncTools(); this.renderProps();
     }
-    destroy() { document.removeEventListener('keydown', this.keyHandler); this.io.disconnect(); this.vis.disconnect(); if (this.pdfjs) this.pdfjs.destroy && this.pdfjs.destroy(); this.root.remove(); }
+    destroy() { this.disarm(); document.removeEventListener('keydown', this.keyHandler); this.io.disconnect(); this.vis.disconnect(); if (this.pdfjs) this.pdfjs.destroy && this.pdfjs.destroy(); this.root.remove(); }
 
     // ---------- loading ----------
     async load(item) {
@@ -108,6 +108,7 @@
 
     // ---------- tools ----------
     setTool(t) {
+      this.disarm();
       if (t === 'image') { this.pickImage(); return; }
       if (t === 'sign' && this.onSign) { this.onSign(); }
       if (t === 'stamp') { this.openStamps(); return; }
@@ -120,15 +121,94 @@
       const im = await U.fileImage(fs[0]); const c = W.canvas(im.naturalWidth, im.naturalHeight); c.getContext('2d').drawImage(im, 0, 0);
       this.addImage(c.toDataURL('image/png'), { w: im.naturalWidth, h: im.naturalHeight });
     }
-    addImage(url, { w, h: hh, sig = false, width } = {}) {
-      return new Promise(async (res) => {
-        if (!w) { const im = await U.loadImage(url); w = im.naturalWidth; hh = im.naturalHeight; }
-        const pg = this.currentPage(); const id = U.uid(); this.imgs.set(id, { url, w, h: hh });
-        const tw = width || Math.min(pg.w * (sig ? 0.28 : 0.5), 300), th = tw * hh / w; const r = pg.el.getBoundingClientRect();
-        const cx = U.clamp(((innerWidth / 2 - r.left) / this.k), tw / 2, pg.w - tw / 2), cy = U.clamp(((innerHeight * 0.45 - r.top) / this.k), th / 2, pg.h - th / 2);
-        const o = { id: U.uid(), type: 'image', page: pg.i, x: cx - tw / 2, y: cy - th / 2, w: tw, h: th, imgId: id, opacity: 1, sig };
-        this.objs.push(o); this.draw(o); this.commit(); this.setTool('select'); this.select(o.id); res(o);
-      });
+    /** put an image on a page; without page/cx/cy it goes to the middle of the page in view. vary = redraw it slightly differently (signatures) */
+    async placeImage(url, { w, h: hh, sig = false, width, page, cx, cy, vary = false, silent = false } = {}) {
+      const src = url; if (vary) { const v = await W.pens.varyUrl(url); url = v.url; w = v.w; hh = v.h; }
+      if (!w) { const im = await U.loadImage(url); w = im.naturalWidth; hh = im.naturalHeight; }
+      const pg = page != null ? this.pages[page] : this.currentPage(); const id = U.uid(); this.imgs.set(id, { url, w, h: hh, src });
+      const tw = width || this.sigWidth(pg, w, hh, sig), th = tw * hh / w;
+      if (cx == null || cy == null) { const r = pg.el.getBoundingClientRect(); cx = (innerWidth / 2 - r.left) / this.k; cy = (innerHeight * 0.45 - r.top) / this.k; }
+      cx = U.clamp(cx, tw / 2, pg.w - tw / 2); cy = U.clamp(cy, th / 2, pg.h - th / 2);
+      const o = { id: U.uid(), type: 'image', page: pg.i, x: cx - tw / 2, y: cy - th / 2, w: tw, h: th, imgId: id, opacity: 1, sig };
+      this.objs.push(o); this.draw(o); if (!silent) this.commit(); return o;
+    }
+    async addImage(url, opts = {}) { const o = await this.placeImage(url, opts); this.setTool('select'); this.select(o.id); return o; }
+    /** default width in points: initials (squarish) are smaller than a full signature */
+    sigWidth(pg, w, hh, sig) { return Math.min(pg.w * (sig ? (w / hh < 2.2 ? 0.16 : 0.28) : 0.5), 300); }
+
+    // ---------- click-to-place signatures ----------
+    /** arm a signature: a click or tap on any page drops it there; "Keep placing" repeats; placeOnPages does several pages at once */
+    async armSignature(url, { vary = false } = {}) {
+      const im = await U.loadImage(url); this.disarm();
+      this.arm = { url, w: im.naturalWidth, h: im.naturalHeight, keep: false, vary };
+      this.tool = 'sign'; this.root.dataset.tool = 'sign'; this.root.classList.add('armed'); this.select(null); this.syncTools(); this.renderProps(); this.buildHint();
+    }
+    disarm() {
+      if (!this.arm) return; this.arm = null; this.tap = null; this.root.classList.remove('armed');
+      this.hint && this.hint.remove(); this.hint = null; this.ghost && this.ghost.remove(); this.ghost = null;
+    }
+    buildHint() {
+      const a = this.arm, tick = (label, tip, on, fn) => { const c = h('input', { type: 'checkbox', checked: on, onchange: () => fn(c.checked) }); return h('label.chk', { title: tip }, c, h('span.chk-box'), h('span.small', label)); };
+      const pages = h('input.in.sm', { placeholder: 'e.g. 2-4, 7 or all', 'aria-label': 'Pages to sign', style: 'width:132px' });
+      const pos = h('select.in.sm', { 'aria-label': 'Position on the page' }, [['br', 'Bottom right'], ['bl', 'Bottom left'], ['bc', 'Bottom centre'], ['mc', 'Centre'], ['tr', 'Top right'], ['tl', 'Top left']].map(([v, l]) => h('option', { value: v }, l)));
+      const several = h('div.eh-pg', { hidden: true }, h('span.muted.small', 'Sign these pages in one go:'), pages, pos, h('button.btn.sm.primary', { onclick: () => this.placeOnPages(pages.value, pos.value) }, 'Place'));
+      const more = h('button.btn.sm', { 'aria-expanded': 'false', onclick: () => { several.hidden = !several.hidden; more.setAttribute('aria-expanded', String(!several.hidden)); if (!several.hidden) pages.focus(); } }, 'Several pages…');
+      this.hint = h('div.ed-hint', { role: 'status' },
+        h('div.eh-row',
+          h('span.eh-t', { html: ic('mouse-pointer-click', 16) + '<span>Click or tap a page to place your signature</span>' }),
+          tick('Keep placing', 'Stay in placing mode so you can click on several pages', false, (v) => { a.keep = v; }),
+          tick('Vary slightly each time', 'Every copy gets a tiny random change in size, slant and line, so repeated signatures look hand-signed', a.vary, (v) => { a.vary = v; W.store.set('sigVary', v); }),
+          h('span.eh-end', more, h('button.btn.sm', { onclick: () => this.onSign && this.onSign() }, 'Change signature'), h('button.btn.sm.ghost', { onclick: () => { this.disarm(); this.setTool('select'); } }, 'Done'))),
+        several);
+      this.toolbar.appendChild(this.hint);
+    }
+    /** translucent preview of the armed signature under the pointer */
+    moveGhost(e) {
+      const a = this.arm; if (!a || a.busy || e.pointerType === 'touch') return;
+      const pg = this.pageAtY(e.clientY, this.currentPage()), tw = this.sigWidth(pg, a.w, a.h, true), th = tw * a.h / a.w;
+      if (!this.ghost) { this.ghost = h('img.eo-ghost', { src: a.url, alt: '' }); document.body.appendChild(this.ghost); }
+      Object.assign(this.ghost.style, { display: 'block', width: tw * this.k + 'px', height: th * this.k + 'px', left: e.clientX - (tw * this.k) / 2 + 'px', top: e.clientY - (th * this.k) / 2 + 'px' });
+    }
+    async placeArmed(pg, x, y) {
+      const a = this.arm; if (!a || a.busy) return; a.busy = true;
+      try {
+        const o = await this.placeImage(a.url, { sig: true, page: pg.i, cx: x, cy: y, vary: a.vary });
+        if (this.arm === a && !a.keep) { this.disarm(); this.setTool('select'); }
+        this.select(o.id);
+      } finally { a.busy = false; }
+    }
+    /** put the armed signature on every page in `spec` (e.g. "2-4, 7" or "all") at a corner/centre preset */
+    async placeOnPages(spec, pos) {
+      const a = this.arm; if (!a || a.busy) return; let idx;
+      try { idx = W.parseRanges(spec, this.pages.length, { allowEmpty: false }); } catch (e) { W.toast(e.message || 'Check the page numbers.', 'err'); return; }
+      if (!idx.length) { W.toast('No pages match that.', 'info'); return; }
+      a.busy = true; let last;
+      try {
+        for (const i of idx) {
+          const pg = this.pages[i], tw = this.sigWidth(pg, a.w, a.h, true), th = tw * a.h / a.w, m = 36;
+          const cx = pos.includes('l') ? m + tw / 2 : pos.includes('r') ? pg.w - m - tw / 2 : pg.w / 2, cy = pos.includes('t') ? m + th / 2 : pos.includes('b') ? pg.h - m - th / 2 : pg.h / 2;
+          last = await this.placeImage(a.url, { sig: true, page: i, cx, cy, vary: a.vary, silent: true });
+        }
+        this.commit(); this.disarm(); this.setTool('select'); last && this.select(last.id); W.toast(`Signed ${U.plural(idx.length, 'page')}.`, 'ok');
+      } finally { a.busy = false; }
+    }
+    /** give a duplicated signature its own slightly different look */
+    async revary(o) {
+      const im = this.imgs.get(o.imgId); if (!im) return; const src = im.src || im.url, v = await W.pens.varyUrl(src), id = U.uid();
+      this.imgs.set(id, { url: v.url, w: v.w, h: v.h, src }); o.imgId = id; o.h = (o.w * v.h) / v.w; this.draw(o); this.drawSel(); this.commit();
+    }
+    /** the page whose area contains clientY (or the nearest one when the pointer is in a gap); `from` is where to start looking */
+    pageAtY(y, from) {
+      const rect = (p) => p.el.getBoundingClientRect(); let i = (from || this.pages[0]).i, r = rect(this.pages[i]);
+      while (y < r.top && i > 0) { i--; r = rect(this.pages[i]); }
+      while (y > r.bottom && i < this.pages.length - 1) { const nr = rect(this.pages[i + 1]); if (y < nr.top) { if (y - r.bottom > nr.top - y) i++; break; } i++; r = nr; }
+      return this.pages[i];
+    }
+    /** while dragging, carry an object onto another page (coordinates are re-based so it does not jump) */
+    hopPage(d, np) {
+      const o = d.o, a = d.pg.el.getBoundingClientRect(), b = np.el.getBoundingClientRect(), sx = (a.left - b.left) / this.k, sy = (a.top - b.top) / this.k;
+      const orig = clone(d.orig); this.moveObj(orig, d.orig, sx, sy); d.orig = orig; d.start = [d.start[0] + sx, d.start[1] + sy];
+      o.node && o.node.remove(); o.node = null; o.page = np.i; d.pg = np; this.draw(o); this.drawSel();
     }
     openStamps() {
       const items = [['✓', 'Check mark'], ['✗', 'Cross'], ['●', 'Dot'], ['—', 'Dash']];
@@ -156,6 +236,7 @@
       if (selectLike && oid && !oid.classList.contains('locked')) {
         const o = this.get(oid.dataset.oid); this.select(o.id); this.drag = { kind: 'move', o, start: [x, y], orig: clone(o), pg, moved: false }; pg.el.setPointerCapture(e.pointerId); e.preventDefault(); return;
       }
+      if (selectLike && this.arm) { this.tap = { pg, x, y, cx: e.clientX, cy: e.clientY }; return; } // placed on pointer-up, so a scroll-drag on touch screens does not drop it
       if (selectLike) { this.select(null); return; }
       if (this.tool === 'text') { const o = this.addTextAt('', {}, { page: pg.i, x, y: y - this.style.size * 0.5 }); this.editText(o.id); e.preventDefault(); return; }
       if (['rect', 'ellipse', 'highlight', 'whiteout', 'redact'].includes(this.tool)) {
@@ -175,7 +256,9 @@
       }
     }
     onMove(e, pg) {
-      const d = this.drag; if (!d) return; const [x, y] = this.pt(e, d.pg); const o = d.o;
+      const d = this.drag; if (!d) { if (this.arm) this.moveGhost(e); return; }
+      if (d.kind === 'move' && !d.o.cover) { const np = this.pageAtY(e.clientY, d.pg); if (np !== d.pg) this.hopPage(d, np); }
+      const [x, y] = this.pt(e, d.pg); const o = d.o;
       if (d.kind === 'move') {
         const dx = x - d.start[0], dy = y - d.start[1]; if (Math.abs(dx) + Math.abs(dy) > 0.5) d.moved = true;
         this.moveObj(o, d.orig, dx, dy); this.draw(o); this.drawSel();
@@ -185,6 +268,7 @@
       else if (d.kind === 'draw') { const l = o.pts[o.pts.length - 1]; if (Math.hypot(x - l[0], y - l[1]) > 0.6) { o.pts.push([x, y]); this.draw(o); } }
     }
     onUp(e, pg) {
+      if (this.tap) { const t = this.tap; this.tap = null; if (this.arm && e.type === 'pointerup' && Math.hypot(e.clientX - t.cx, e.clientY - t.cy) < 8) this.placeArmed(t.pg, t.x, t.y); return; }
       const d = this.drag; if (!d) return; this.drag = null; const o = d.o;
       if (d.kind === 'move' || d.kind === 'resize') { if (d.moved) this.commit(); return; }
       if (d.kind === 'create') { if (o.w < 3 || o.h < 3) { this.removeObj(o.id, true); return; } this.commit(); if (this.tool !== 'highlight' && this.tool !== 'redact') { this.setTool('select'); this.select(o.id); } return; }
@@ -198,7 +282,7 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); this.redo(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && this.sel) { e.preventDefault(); this.duplicate(); return; }
       if ((e.key === 'Delete' || e.key === 'Backspace') && this.sel) { e.preventDefault(); this.removeObj(this.sel); return; }
-      if (e.key === 'Escape') { this.select(null); this.setTool(MODES[this.mode][0] === 'sign' ? 'select' : 'select'); return; }
+      if (e.key === 'Escape') { this.select(null); this.setTool('select'); return; }
       if (this.sel && e.key.startsWith('Arrow')) { e.preventDefault(); const o = this.get(this.sel); const st = e.shiftKey ? 10 : 1; const dx = e.key === 'ArrowLeft' ? -st : e.key === 'ArrowRight' ? st : 0, dy = e.key === 'ArrowUp' ? -st : e.key === 'ArrowDown' ? st : 0; this.moveObj(o, clone(o), dx, dy); this.draw(o); this.drawSel(); this.commit(); return; }
       if (!e.ctrlKey && !e.metaKey && !e.altKey) { const t = Object.keys(TOOLS).find((k) => TOOLS[k].key.toLowerCase() === e.key.toLowerCase() && MODES[this.mode].includes(k)); if (t) { e.preventDefault(); this.setTool(t); } }
     }
@@ -255,7 +339,7 @@
       gone.forEach((g) => { g.node && g.node.remove(); g.hit && g.hit.remove(); this.objs.splice(this.objs.indexOf(g), 1); });
       if (this.sel === id) this.sel = null; this.drawSel(); this.renderProps(); if (!silent) this.commit(); else this.syncTools();
     }
-    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); }
+    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); if (c.sig && W.store.get('sigVary', false)) this.revary(c); }
 
     // ---------- drawing objects to DOM ----------
     draw(o) {

@@ -8,7 +8,7 @@ await page.evaluate((files) => { window.__F = files; window.__call = async (id, 
   const t = W.byId[id]; const items = []; for (const n of names) { const f = window.__F[n]; const u = Uint8Array.from(atob(f.b64), (c) => c.charCodeAt(0)); const it = new W.Item(new File([u], n, { type: W.mime(n) })); if (it.kind === 'pdf') await W.pdf.prepare(it); items.push(it); }
   const spec = typeof t.opts === 'function' ? t.opts(items, {}, {}) : (t.opts || []); const fields = W.fields(spec); const vals = Object.assign({}, fields.vals, over);
   const res = await t.run(items, vals, { progress() { }, check() { }, tool: t, api: {} }); const outs = Array.isArray(res) ? res : res.outputs;
-  const info = []; for (const o of outs) { let pages = null; if (/\.pdf$/.test(o.name)) { const d = await PDFLib.PDFDocument.load(await o.blob.arrayBuffer()); pages = d.getPageCount(); } info.push([o.name, o.blob.size, pages]); } return info; }; }, files);
+  const info = []; for (const o of outs) { let pages = null; if (/\.pdf$/.test(o.name)) { const d = await PDFLib.PDFDocument.load(await o.blob.arrayBuffer(), { ignoreEncryption: true }); pages = d.getPageCount(); } info.push([o.name, o.blob.size, pages]); } return info; }; }, files);
 const V = [
   ['alternate-mix', ['a.pdf', 'b.pdf'], { take: 2, tail: 'stop' }, (r) => r[0][2] === 6],
   ['nup', ['report10.pdf'], { booklet: true }, (r) => r[0][2] === 6],
