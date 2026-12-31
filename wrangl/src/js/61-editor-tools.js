@@ -149,7 +149,7 @@
     render: (root) => editorShell(root, {
       id: 'sign', mode: 'sign', suffix: '-signed', saveLabel: 'Save signed PDF', dzTitle: 'Drop a PDF to sign',
       makePanel(ed) {
-        const panel = W.sigPanel({ onUse: (url) => { ed.armSignature(url, { vary: W.store.get('sigVary', false) }); wrap.hidden = true; } });
+        const panel = W.sigPanel({ onUse: (url) => { ed.armSignature(url, { vary: W.store.get('sigVary', true) }); wrap.hidden = true; } });
         const wrap = h('div.card.pad.sig-card', h('div.row.gap', h('b', 'Add your signature'), h('span.muted.small', 'then click any page to place it, drag it anywhere (even onto another page) and resize it'), h('button.btn.sm.ghost', { style: 'margin-left:auto', onclick: () => { wrap.hidden = true; } }, 'Hide')), panel);
         ed.extra.appendChild(wrap); ed.onSign = () => { wrap.hidden = false; wrap.scrollIntoView({ block: 'nearest' }); };
         ed.setTool('sign');

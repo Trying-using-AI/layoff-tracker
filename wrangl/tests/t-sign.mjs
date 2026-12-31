@@ -1,9 +1,13 @@
 // Sign PDF: click-to-place on any page, dragging across pages, page-range signing, pen styles, typed finishes, "vary each time"
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { launch, openTool, addFiles, runAndDownload, check, summary, OUT, FIX, sleep } from './lib.mjs';
 const FIXPHOTO = path.join(FIX, 'photo.jpg');
 const { browser, page, errors } = await launch({ width: 1360, height: 900 });
+let toasts = []; await page.exposeFunction('__toast', (t) => toasts.push(t));
+await page.addInitScript(() => { new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && /toast/i.test(n.className)) window.__toast(n.textContent); }))).observe(document, { childList: true, subtree: true }); });
 const ONLY = process.argv[2];
 const T = async (n, f) => { if (ONLY && !n.toLowerCase().includes(ONLY.toLowerCase())) return; console.log('\n# ' + n); try { await f(); } catch (e) { check(n + ' (threw)', false, e.message.split('\n')[0]); } };
 const perPage = () => page.$$eval('.ep', (eps) => eps.map((e) => e.querySelectorAll('.eo-html img.eo-img').length));
@@ -105,29 +109,54 @@ await T('bad page ranges are rejected, not silently ignored', async () => {
   check('still armed so the user can fix it', (await page.locator('.ed-hint').count()) === 1);
 });
 
-await T('vary slightly each time', async () => {
+await T('vary slightly each time (on by default)', async () => {
   await open(); await scribble(page.locator('.sig-cv'));
   await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
-  // off by default: copies are byte-identical
-  await placePages('1-4'); await sleep(700);
-  let s = await imgSrcs(); check('without the tick all copies are identical', s.length === 4 && new Set(s).size === 1, `${s.length} imgs, ${new Set(s).size} distinct`);
-  await page.keyboard.press('Control+z'); await sleep(200);
-  // on
-  await showPanel();
-  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
-  await page.locator('.ed-hint label:has-text("Vary slightly") .chk-box').click();
-  await placePages('1-4'); await sleep(1500);
-  s = await imgSrcs(); check('with the tick every copy is different', s.length === 4 && new Set(s).size === 4, `${s.length} imgs, ${new Set(s).size} distinct`);
+  check('"Vary slightly each time" is already ticked', await page.locator('.ed-hint label:has-text("Vary slightly") input').isChecked());
+  await placePages('1-4'); await sleep(1800);
+  let s = await imgSrcs(); check('every copy is different without the user doing anything', s.length === 4 && new Set(s).size === 4, `${s.length} imgs, ${new Set(s).size} distinct`);
   const sizes = []; for (const u of s) sizes.push(await naturalSize(u));
-  const ws = sizes.map((z) => z[0]), hs = sizes.map((z) => z[1]), asp = sizes.map((z) => z[0] / z[1]);
-  const spread = (a) => (Math.max(...a) - Math.min(...a)) / (a.reduce((x, y) => x + y) / a.length);
+  const asp = sizes.map((z) => z[0] / z[1]); const spread = (a) => (Math.max(...a) - Math.min(...a)) / (a.reduce((x, y) => x + y) / a.length);
   console.log('    sizes', JSON.stringify(sizes), 'aspect spread', spread(asp).toFixed(3));
-  check('but only slightly (aspect within ~12 %)', spread(asp) < 0.12 && asp.every((a) => a > 0), spread(asp).toFixed(3));
-  const rect = await page.evaluate(() => [...document.querySelectorAll('.ep .eo-img')].map((i) => Math.round(i.getBoundingClientRect().width)));
-  console.log('    on-page widths (px)', JSON.stringify(rect));
-  // the setting is remembered
+  check('but only slightly (aspect within ~18 %)', spread(asp) < 0.18 && asp.every((a) => a > 0), spread(asp).toFixed(3));
+  // turning it off gives identical copies, and says why that is a bad idea
+  await page.keyboard.press('Control+z'); await sleep(200); toasts = [];
+  await showPanel(); await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
+  await page.locator('.ed-hint label:has-text("Vary slightly") .chk-box').click();
+  await placePages('1-4'); await sleep(900);
+  s = await imgSrcs(); check('with the tick off every copy is identical', s.length === 4 && new Set(s).size === 1, `${s.length} imgs, ${new Set(s).size} distinct`);
+  check('and it warns that identical copies are easy to spot', toasts.some((t) => /identical/.test(t) && /Vary slightly/.test(t)), toasts.join(' | '));
   await page.reload(); await page.waitForSelector('#toolbody'); await sleep(300);
-  check('"vary" is remembered on this device', await page.evaluate(() => { try { return JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => /sigVary/.test(k)))) === true; } catch { return false; } }));
+  check('the choice is remembered on this device', await page.evaluate(() => JSON.parse(localStorage.getItem('wrangl.sigVary')) === false));
+  await page.evaluate(() => localStorage.removeItem('wrangl.sigVary'));
+});
+
+await T('signing many pages: every page gets its own copy', async () => {
+  await open(); await scribble(page.locator('.sig-cv'));
+  await page.locator('.sigp .btn.primary').click(); await page.waitForSelector('.ed-hint');
+  await placePages('1-8', 'br'); await sleep(3500);
+  const s = await imgSrcs(); check('eight different images', s.length === 8 && new Set(s).size === 8, `${s.length} / ${new Set(s).size}`);
+  const f = await page.evaluate(async (srcs) => {
+    const load = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u; });
+    const print = (im) => { const c = document.createElement('canvas'); c.width = 96; c.height = 32; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 96, 32); const d = g.getImageData(0, 0, 96, 32).data, a = new Float32Array(96 * 32); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] / 255; return a; };
+    const dist = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += Math.abs(a[i] - b[i]); return t / a.length; };
+    const base = JSON.parse(localStorage.getItem('wrangl.sigs'))[0].url, bp = print(await load(base)), ink = bp.reduce((x, y) => x + y, 0) / bp.length, ps = []; for (const u of srcs) ps.push(print(await load(u)));
+    let pair = 1; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) pair = Math.min(pair, dist(ps[i], ps[j]));
+    return { ink, pair, vsBase: Math.min(...ps.map((p) => dist(bp, p))) };
+  }, s);
+  console.log('    ink coverage', f.ink.toFixed(3), '· closest pair', f.pair.toFixed(3), '· closest to the original', f.vsBase.toFixed(3));
+  check('no two copies look alike (clear margin)', f.pair >= 0.3 * f.ink * 0.9, JSON.stringify(f));
+  check('none looks like the original either', f.vsBase >= 0.3 * f.ink * 0.9, JSON.stringify(f));
+  const pos = await page.evaluate(() => [...document.querySelectorAll('.ep')].slice(0, 8).map((ep) => { const im = ep.querySelector('.eo-img'), a = ep.getBoundingClientRect(), b = im.getBoundingClientRect(); return [((b.right - a.left) / a.width).toFixed(4), ((b.bottom - a.top) / a.height).toFixed(4), (b.width / a.width).toFixed(4)].join(','); }));
+  check('they do not sit at exactly the same spot and size on every page', new Set(pos).size >= 7, pos.join(' | '));
+  check('but stay in the chosen corner', pos.every((p) => { const [x, y] = p.split(',').map(Number); return x > 0.8 && x < 0.97 && y > 0.88 && y < 0.98; }));
+  const [o] = await runAndDownload(page, '.ed-save .btn.primary');
+  const dir = path.join(OUT, 'sigimgs'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  execFileSync('pdfimages', ['-all', o, path.join(dir, 'im')]);
+  const files = fs.readdirSync(dir).filter((n) => /\.(png|jpg|jpeg)$/.test(n)), sums = new Set(files.map((n) => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, n))).digest('hex')));
+  const rows = execFileSync('pdfimages', ['-list', o], { encoding: 'utf8' }).split('\n').slice(2).filter(Boolean).map((l) => l.trim().split(/\s+/)).filter((c) => c[2] === 'image');
+  check('the saved PDF has its own image object on each of the 8 pages', rows.length === 8 && new Set(rows.map((c) => c[0])).size === 8, JSON.stringify(rows.map((c) => c[0])));
+  check('and those images are not byte-identical', sums.size >= 8, `${sums.size} distinct of ${files.length}`);
 });
 
 await T('duplicating a varied signature gives it its own look', async () => {

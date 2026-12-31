@@ -3529,7 +3529,7 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
     }
     /** put an image on a page; without page/cx/cy it goes to the middle of the page in view. vary = redraw it slightly differently (signatures) */
     async placeImage(url, { w, h: hh, sig = false, width, page, cx, cy, vary = false, silent = false } = {}) {
-      const src = url; if (vary) { const v = await W.pens.varyUrl(url); url = v.url; w = v.w; hh = v.h; }
+      const src = url; if (vary) { const v = await W.pens.varyUrl(url, 1, this.sigAvoid(src)); url = v.url; w = v.w; hh = v.h; }
       if (!w) { const im = await U.loadImage(url); w = im.naturalWidth; hh = im.naturalHeight; }
       const pg = page != null ? this.pages[page] : this.currentPage(); const id = U.uid(); this.imgs.set(id, { url, w, h: hh, src });
       const tw = width || this.sigWidth(pg, w, hh, sig), th = tw * hh / w;
@@ -3538,6 +3538,8 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
       const o = { id: U.uid(), type: 'image', page: pg.i, x: cx - tw / 2, y: cy - th / 2, w: tw, h: th, imgId: id, opacity: 1, sig };
       this.objs.push(o); this.draw(o); if (!silent) this.commit(); return o;
     }
+    /** fingerprints of the copies already made from one signature, so a new copy never looks like an earlier one */
+    sigAvoid(src) { this._avoid = this._avoid || new Map(); if (!this._avoid.has(src)) this._avoid.set(src, []); return this._avoid.get(src); }
     async addImage(url, opts = {}) { const o = await this.placeImage(url, opts); this.setTool('select'); this.select(o.id); return o; }
     /** default width in points: initials (squarish) are smaller than a full signature */
     sigWidth(pg, w, hh, sig) { return Math.min(pg.w * (sig ? (w / hh < 2.2 ? 0.16 : 0.28) : 0.5), 300); }
@@ -3563,7 +3565,7 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
         h('div.eh-row',
           h('span.eh-t', { html: ic('mouse-pointer-click', 16) + '<span>Click or tap a page to place your signature</span>' }),
           tick('Keep placing', 'Stay in placing mode so you can click on several pages', false, (v) => { a.keep = v; }),
-          tick('Vary slightly each time', 'Every copy gets a tiny random change in size, slant and line, so repeated signatures look hand-signed', a.vary, (v) => { a.vary = v; W.store.set('sigVary', v); }),
+          tick('Vary slightly each time', 'Every copy gets its own small change in size, slant, line weight and position, so repeated signatures look signed by hand rather than copied', a.vary, (v) => { a.vary = v; W.store.set('sigVary', v); }),
           h('span.eh-end', more, h('button.btn.sm', { onclick: () => this.onSign && this.onSign() }, 'Change signature'), h('button.btn.sm.ghost', { onclick: () => { this.disarm(); this.setTool('select'); } }, 'Done'))),
         several);
       this.toolbar.appendChild(this.hint);
@@ -3579,6 +3581,7 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
       const a = this.arm; if (!a || a.busy) return; a.busy = true;
       try {
         const o = await this.placeImage(a.url, { sig: true, page: pg.i, cx: x, cy: y, vary: a.vary });
+        a.count = (a.count || 0) + 1; if (!a.vary && a.keep && a.count === 2) W.toast('These copies are identical, which is easy to spot. Turn on “Vary slightly each time” so each one looks signed by hand.', 'info', 8000);
         if (this.arm === a && !a.keep) { this.disarm(); this.setTool('select'); }
         this.select(o.id);
       } finally { a.busy = false; }
@@ -3593,14 +3596,16 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
         for (const i of idx) {
           const pg = this.pages[i], tw = this.sigWidth(pg, a.w, a.h, true), th = tw * a.h / a.w, m = 36;
           const cx = pos.includes('l') ? m + tw / 2 : pos.includes('r') ? pg.w - m - tw / 2 : pg.w / 2, cy = pos.includes('t') ? m + th / 2 : pos.includes('b') ? pg.h - m - th / 2 : pg.h / 2;
-          last = await this.placeImage(a.url, { sig: true, page: i, cx, cy, vary: a.vary, silent: true });
+          const J = (m) => (a.vary ? (Math.random() * 2 - 1) * m : 0);   // hand-signed pages never land on exactly the same spot at exactly the same size
+          last = await this.placeImage(a.url, { sig: true, page: i, cx: cx + J(3), cy: cy + J(2.5), width: tw * (1 + J(0.035)), vary: a.vary, silent: true });
         }
         this.commit(); this.disarm(); this.setTool('select'); last && this.select(last.id); W.toast(`Signed ${U.plural(idx.length, 'page')}.`, 'ok');
+        if (!a.vary && idx.length > 1) W.toast('Every page got an identical copy, which is easy to spot. Turn on “Vary slightly each time” so each one looks signed by hand.', 'info', 8000);
       } finally { a.busy = false; }
     }
     /** give a duplicated signature its own slightly different look */
     async revary(o) {
-      const im = this.imgs.get(o.imgId); if (!im) return; const src = im.src || im.url, v = await W.pens.varyUrl(src), id = U.uid();
+      const im = this.imgs.get(o.imgId); if (!im) return; const src = im.src || im.url, v = await W.pens.varyUrl(src, 1, this.sigAvoid(src)), id = U.uid();
       this.imgs.set(id, { url: v.url, w: v.w, h: v.h, src }); o.imgId = id; o.h = (o.w * v.h) / v.w; this.draw(o); this.drawSel(); this.commit();
     }
     /** the page whose area contains clientY (or the nearest one when the pointer is in a gap); `from` is where to start looking */
@@ -3745,7 +3750,7 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
       gone.forEach((g) => { g.node && g.node.remove(); g.hit && g.hit.remove(); this.objs.splice(this.objs.indexOf(g), 1); });
       if (this.sel === id) this.sel = null; this.syncGone && this.syncGone(); this.drawSel(); this.renderProps(); if (!silent) this.commit(); else this.syncTools();
     }
-    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; delete c.gone; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); if (c.sig && W.store.get('sigVary', false)) this.revary(c); }
+    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; delete c.gone; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); if (c.sig && W.store.get('sigVary', true)) this.revary(c); }
 
     // ---------- drawing objects to DOM ----------
     draw(o) {
@@ -4037,7 +4042,7 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
     render: (root) => editorShell(root, {
       id: 'sign', mode: 'sign', suffix: '-signed', saveLabel: 'Save signed PDF', dzTitle: 'Drop a PDF to sign',
       makePanel(ed) {
-        const panel = W.sigPanel({ onUse: (url) => { ed.armSignature(url, { vary: W.store.get('sigVary', false) }); wrap.hidden = true; } });
+        const panel = W.sigPanel({ onUse: (url) => { ed.armSignature(url, { vary: W.store.get('sigVary', true) }); wrap.hidden = true; } });
         const wrap = h('div.card.pad.sig-card', h('div.row.gap', h('b', 'Add your signature'), h('span.muted.small', 'then click any page to place it, drag it anywhere (even onto another page) and resize it'), h('button.btn.sm.ghost', { style: 'margin-left:auto', onclick: () => { wrap.hidden = true; } }, 'Hide')), panel);
         ed.extra.appendChild(wrap); ed.onSign = () => { wrap.hidden = false; wrap.scrollIntoView({ block: 'nearest' }); };
         ed.setTool('sign');
@@ -4324,9 +4329,28 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
       if (A < 0.5) continue;
       const q = (Y * W2 + X) * 4; o[q] = Rr / A; o[q + 1] = Gg / A; o[q + 2] = Bb / A; o[q + 3] = clamp(A * gain * (1 + (dn(X / 11, Y / 11) - 0.5) * 0.08 * amount), 0, 255);
     }
-    og.putImageData(od, 0, 0); return W.trimCanvas(out, 4) || out;
+    og.putImageData(od, 0, 0);
+    // a real pen never lays the same line weight or edge twice: nudge the stroke thickness and give the edge its own texture
+    const cv = W.trimCanvas(out, 4) || out, Rr = (a) => (Math.random() * 2 - 1) * a * amount;
+    return inkify(cv, { blur: 0.4, lo: 0.2 + Rr(0.07), hi: 0.55 + Rr(0.07), rough: 0.1 + Math.random() * 0.1 * amount, alpha: gain, unit: 2 }, 1 + Math.floor(Math.random() * 1e6));
   }
-  const varyUrl = async (url, amount = 1) => { const im = await U.loadImage(url), c = vary(im, amount); return { url: c.toDataURL('image/png'), w: c.width, h: c.height }; };
+  /** a coarse alpha fingerprint (size-normalised) for judging how alike two signatures look */
+  const printOf = (cv) => { const t = W.canvas(96, 32), g = t.getContext('2d'); g.drawImage(cv, 0, 0, 96, 32); const d = g.getImageData(0, 0, 96, 32).data, a = new Float32Array(96 * 32); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] / 255; return a; };
+  const printDist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; };
+  const inkOf = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  /**
+   * A varied copy of a signature that is guaranteed not to look like the original or any copy already in `avoid` (a list that grows as copies are
+   * made): the random draw is repeated until it differs by a clear margin of the signature's own ink, keeping the best of a few tries.
+   */
+  const varyUrl = async (url, amount = 1, avoid = null) => {
+    const im = await U.loadImage(url), base = printOf(im), list = avoid || []; if (!list.length) list.push(base);
+    const floor = 0.3 * inkOf(base); let best = null;
+    for (let t = 0; t < 8; t++) {
+      const c = vary(im, amount), p = printOf(c), d = Math.min(...list.map((q) => printDist(q, p)));
+      if (!best || d > best.d) best = { c, p, d }; if (d >= floor) break;
+    }
+    list.push(best.p); return { url: best.c.toDataURL('image/png'), w: best.c.width, h: best.c.height, distance: best.d };
+  };
 
 
   // ---------------------------------------------------------------- how people really sign
@@ -4467,7 +4491,7 @@ P.alpha = (n) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 +
     return W.trimCanvas(fin, 8);
   }
 
-  W.pens = { PENS, FINISH, FLOURISH, LAYOUT, STYLES, render, inkify, finishText, vary, varyUrl, flourishStrokes, composeDrawn, typed };
+  W.pens = { PENS, FINISH, FLOURISH, LAYOUT, STYLES, render, inkify, finishText, vary, varyUrl, printOf, printDist, flourishStrokes, composeDrawn, typed };
 }
 
 

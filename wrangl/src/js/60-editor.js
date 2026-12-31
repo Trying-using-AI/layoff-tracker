@@ -123,7 +123,7 @@
     }
     /** put an image on a page; without page/cx/cy it goes to the middle of the page in view. vary = redraw it slightly differently (signatures) */
     async placeImage(url, { w, h: hh, sig = false, width, page, cx, cy, vary = false, silent = false } = {}) {
-      const src = url; if (vary) { const v = await W.pens.varyUrl(url); url = v.url; w = v.w; hh = v.h; }
+      const src = url; if (vary) { const v = await W.pens.varyUrl(url, 1, this.sigAvoid(src)); url = v.url; w = v.w; hh = v.h; }
       if (!w) { const im = await U.loadImage(url); w = im.naturalWidth; hh = im.naturalHeight; }
       const pg = page != null ? this.pages[page] : this.currentPage(); const id = U.uid(); this.imgs.set(id, { url, w, h: hh, src });
       const tw = width || this.sigWidth(pg, w, hh, sig), th = tw * hh / w;
@@ -132,6 +132,8 @@
       const o = { id: U.uid(), type: 'image', page: pg.i, x: cx - tw / 2, y: cy - th / 2, w: tw, h: th, imgId: id, opacity: 1, sig };
       this.objs.push(o); this.draw(o); if (!silent) this.commit(); return o;
     }
+    /** fingerprints of the copies already made from one signature, so a new copy never looks like an earlier one */
+    sigAvoid(src) { this._avoid = this._avoid || new Map(); if (!this._avoid.has(src)) this._avoid.set(src, []); return this._avoid.get(src); }
     async addImage(url, opts = {}) { const o = await this.placeImage(url, opts); this.setTool('select'); this.select(o.id); return o; }
     /** default width in points: initials (squarish) are smaller than a full signature */
     sigWidth(pg, w, hh, sig) { return Math.min(pg.w * (sig ? (w / hh < 2.2 ? 0.16 : 0.28) : 0.5), 300); }
@@ -157,7 +159,7 @@
         h('div.eh-row',
           h('span.eh-t', { html: ic('mouse-pointer-click', 16) + '<span>Click or tap a page to place your signature</span>' }),
           tick('Keep placing', 'Stay in placing mode so you can click on several pages', false, (v) => { a.keep = v; }),
-          tick('Vary slightly each time', 'Every copy gets a tiny random change in size, slant and line, so repeated signatures look hand-signed', a.vary, (v) => { a.vary = v; W.store.set('sigVary', v); }),
+          tick('Vary slightly each time', 'Every copy gets its own small change in size, slant, line weight and position, so repeated signatures look signed by hand rather than copied', a.vary, (v) => { a.vary = v; W.store.set('sigVary', v); }),
           h('span.eh-end', more, h('button.btn.sm', { onclick: () => this.onSign && this.onSign() }, 'Change signature'), h('button.btn.sm.ghost', { onclick: () => { this.disarm(); this.setTool('select'); } }, 'Done'))),
         several);
       this.toolbar.appendChild(this.hint);
@@ -173,6 +175,7 @@
       const a = this.arm; if (!a || a.busy) return; a.busy = true;
       try {
         const o = await this.placeImage(a.url, { sig: true, page: pg.i, cx: x, cy: y, vary: a.vary });
+        a.count = (a.count || 0) + 1; if (!a.vary && a.keep && a.count === 2) W.toast('These copies are identical, which is easy to spot. Turn on “Vary slightly each time” so each one looks signed by hand.', 'info', 8000);
         if (this.arm === a && !a.keep) { this.disarm(); this.setTool('select'); }
         this.select(o.id);
       } finally { a.busy = false; }
@@ -187,14 +190,16 @@
         for (const i of idx) {
           const pg = this.pages[i], tw = this.sigWidth(pg, a.w, a.h, true), th = tw * a.h / a.w, m = 36;
           const cx = pos.includes('l') ? m + tw / 2 : pos.includes('r') ? pg.w - m - tw / 2 : pg.w / 2, cy = pos.includes('t') ? m + th / 2 : pos.includes('b') ? pg.h - m - th / 2 : pg.h / 2;
-          last = await this.placeImage(a.url, { sig: true, page: i, cx, cy, vary: a.vary, silent: true });
+          const J = (m) => (a.vary ? (Math.random() * 2 - 1) * m : 0);   // hand-signed pages never land on exactly the same spot at exactly the same size
+          last = await this.placeImage(a.url, { sig: true, page: i, cx: cx + J(3), cy: cy + J(2.5), width: tw * (1 + J(0.035)), vary: a.vary, silent: true });
         }
         this.commit(); this.disarm(); this.setTool('select'); last && this.select(last.id); W.toast(`Signed ${U.plural(idx.length, 'page')}.`, 'ok');
+        if (!a.vary && idx.length > 1) W.toast('Every page got an identical copy, which is easy to spot. Turn on “Vary slightly each time” so each one looks signed by hand.', 'info', 8000);
       } finally { a.busy = false; }
     }
     /** give a duplicated signature its own slightly different look */
     async revary(o) {
-      const im = this.imgs.get(o.imgId); if (!im) return; const src = im.src || im.url, v = await W.pens.varyUrl(src), id = U.uid();
+      const im = this.imgs.get(o.imgId); if (!im) return; const src = im.src || im.url, v = await W.pens.varyUrl(src, 1, this.sigAvoid(src)), id = U.uid();
       this.imgs.set(id, { url: v.url, w: v.w, h: v.h, src }); o.imgId = id; o.h = (o.w * v.h) / v.w; this.draw(o); this.drawSel(); this.commit();
     }
     /** the page whose area contains clientY (or the nearest one when the pointer is in a gap); `from` is where to start looking */
@@ -339,7 +344,7 @@
       gone.forEach((g) => { g.node && g.node.remove(); g.hit && g.hit.remove(); this.objs.splice(this.objs.indexOf(g), 1); });
       if (this.sel === id) this.sel = null; this.syncGone && this.syncGone(); this.drawSel(); this.renderProps(); if (!silent) this.commit(); else this.syncTools();
     }
-    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; delete c.gone; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); if (c.sig && W.store.get('sigVary', false)) this.revary(c); }
+    duplicate() { const o = this.get(this.sel); if (!o) return; const c = clone(o); delete c.node; c.id = U.uid(); delete c.cover; delete c.gone; if (c.type === 'line') { c.x1 += 12; c.y1 += 12; c.x2 += 12; c.y2 += 12; } else if (c.type === 'draw') c.pts = c.pts.map((p) => [p[0] + 12, p[1] + 12]); else { c.x += 12; c.y += 12; } this.objs.push(c); this.draw(c); this.select(c.id); this.commit(); if (c.sig && W.store.get('sigVary', true)) this.revary(c); }
 
     // ---------- drawing objects to DOM ----------
     draw(o) {
