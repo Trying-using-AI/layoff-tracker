@@ -51,7 +51,10 @@
         frag.appendChild(sp); pg.spans.set(i, sp);
       });
       pg.tl.appendChild(frag); pg.textBuilt = true; this.syncGone();
-      if (!this.noTextShown && !data.items.some((t) => t.str.trim()) && this.txHasInk(pg)) { this.noTextShown = true; W.toast('This page has no selectable text; it looks scanned. Run “OCR PDF” first and its text becomes selectable and editable.', 'info', 7000); }
+      const hasText = data.items.some((t) => t.str.trim()), picture = !hasText && this.txHasInk(pg);
+      if (hasText) this.textPages = (this.textPages || 0) + 1; else if (picture) this.picturePages = (this.picturePages || 0) + 1;
+      const was = this.picturePdf; this.picturePdf = !!this.picturePages && !this.textPages; if (this.picturePdf !== was) this.renderProps();   // the hint line below the toolbar says it too, not just a toast that disappears
+      if (!this.noTextShown && picture) { this.noTextShown = true; W.toast('This page has no selectable text; it looks scanned. Run “OCR PDF” first and its text becomes selectable and editable.', 'info', 7000); }
     } finally { pg.textBuilding = false; }
   };
   E.prototype.txHasInk = function (pg) {
