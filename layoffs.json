@@ -268,6 +268,21 @@
     ]
   },
   {
+    "company": "Bay Area Tech Companies",
+    "date": "2026-12-08",
+    "number": 447,
+    "roles": "Unknown",
+    "id": 1798826735785,
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQVF1YkgyZW5iRHRLVUFRQUxPczNwMjZMbzFEdlpTSTg1THJzN2JWc1RwcUhTWEJnU1FHcUZickZUR3FBWnE1ZkJuUzFwYVJRYkNSWld0UEVqcHBielFfWkw0RXd1cjlPQkhZZ20tODlFMHdNTElyX3U1ODdON0tLLU4yaGl3SDBTTGFXbm85V1FpbjduY2c?oc=5",
+    "source": "KQED",
+    "links": [
+      {
+        "source": "KQED",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQVF1YkgyZW5iRHRLVUFRQUxPczNwMjZMbzFEdlpTSTg1THJzN2JWc1RwcUhTWEJnU1FHcUZickZUR3FBWnE1ZkJuUzFwYVJRYkNSWld0UEVqcHBielFfWkw0RXd1cjlPQkhZZ20tODlFMHdNTElyX3U1ODdON0tLLU4yaGl3SDBTTGFXbm85V1FpbjduY2c?oc=5"
+      }
+    ]
+  },
+  {
     "company": "Magic Leap",
     "date": "2026-12-07",
     "number": 350,
@@ -576,7 +591,7 @@
   {
     "company": "Santander",
     "date": "2026-12-01",
-    "number": null,
+    "number": 2308,
     "roles": "technology unit",
     "id": 1796210171026,
     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ2l5QXZwV0kxeXdvOHZFTTdZUlV1WjIyamFzaXMweWpPSF9SY19KNVh4MGxVNG92clBfTzJfLWRsNkhHUVM2TC1neHRiT2duRUx1RGJCOXZyRDNGc29iMFRHdUZKeGF4N2dMa085Rzg5VE9OR2s4QV95MXVrNVlKenJRXzNWTnNHQ0htMy1VQk45dW5yem5Bb1BGM0FTZWczZ1FYZUY0c3BaXzdaU1Ffd3ZB?oc=5",
@@ -585,6 +600,10 @@
       {
         "source": "TradingView",
         "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ2l5QXZwV0kxeXdvOHZFTTdZUlV1WjIyamFzaXMweWpPSF9SY19KNVh4MGxVNG92clBfTzJfLWRsNkhHUVM2TC1neHRiT2duRUx1RGJCOXZyRDNGc29iMFRHdUZKeGF4N2dMa085Rzg5VE9OR2s4QV95MXVrNVlKenJRXzNWTnNHQ0htMy1VQk45dW5yem5Bb1BGM0FTZWczZ1FYZUY0c3BaXzdaU1Ffd3ZB?oc=5"
+      },
+      {
+        "source": "Metaintro",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNb1VwSFNJdFpuQTFRMGw2NjJSUUVEcDBtQXNPUUNsSDMxU1RsakZ2WEVIYnBRaDhQME00eW9lSWprcU1nSF9fbWFhMDVwNFFqeDA4ZW55OFFkbVlzWUxubmhUWi14SG9OelJaRWUwVU5heEZoTlc4X2F3TU85eWQ3QkVFejAxS1M3Y2xuTw?oc=5"
       }
     ]
   },
@@ -600,6 +619,21 @@
       {
         "source": "Yahoo Finance",
         "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOXZOVlZ1end5UjdBOHBNc2hiSjBFVVpleU1VSEMwRG1XWmZxTXdkY0xQWndPNjBWSVZfM0hBdmxiakdNeTUxRmZaUmYyNWJfQnZUMnViX21kYm50THRxUk1xZTZGOUxhaFN2QVJDZzd5ZUMtYXlYWGkwQkhOVXlUa0hMWTdmR2lkcmxXMnNxRndoY0MzWHZEUw?oc=5"
+      }
+    ]
+  },
+  {
+    "company": "Meta",
+    "date": "2026-12-01",
+    "number": null,
+    "roles": "Unknown",
+    "id": 1798826926571,
+    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdS00SktSMVBWOTBvUGJiVFQxVnBsaWJUOVBRc2llY2djVlpQTExzNUhfZHlMVmQwak1BNDUyTUpkOUNIdGVVNTNBbjlJbENkYm51WHZqV2hPRG5fUHFESHh4T05kSWdJUjdjakZTR0N3S2w5VkNhTFlvWlhVSVgxbDcwTkRSQU1heUh5X2VKbmZlSlFmSEY1dUxWcjAzRFg4SW9UWg?oc=5",
+    "source": "Business Insider",
+    "links": [
+      {
+        "source": "Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdS00SktSMVBWOTBvUGJiVFQxVnBsaWJUOVBRc2llY2djVlpQTExzNUhfZHlMVmQwak1BNDUyTUpkOUNIdGVVNTNBbjlJbENkYm51WHZqV2hPRG5fUHFESHh4T05kSWdJUjdjakZTR0N3S2w5VkNhTFlvWlhVSVgxbDcwTkRSQU1heUh5X2VKbmZlSlFmSEY1dUxWcjAzRFg4SW9UWg?oc=5"
       }
     ]
   },
